@@ -1,0 +1,41 @@
+
+name: Update FantasiaStats Dashboard
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch FantasiaStats data
+        run: |
+          mkdir -p data
+
+          curl -fsSL https://fantasiastats.win/api/activity -o data/activity.json
+          curl -fsSL https://fantasiastats.win/api/level_distribution -o data/level_distribution.json
+          curl -fsSL https://fantasiastats.win/api/class_distribution -o data/class_distribution.json
+          curl -fsSL https://fantasiastats.win/api/snapshot_range -o data/snapshot_range.json
+
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data/
+
+          if git diff --cached --quiet; then
+            echo "No data changes."
+          else
+            git commit -m "Update dashboard data"
+            git push
+          fi
