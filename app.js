@@ -1,7 +1,7 @@
 
 /* =========================================
    FTNS — FANTASIA OBSERVATORY
-   Dashboard data is loaded from GitHub Pages
+   Dashboard + Character Rankings
 ========================================= */
 
 const DATA = "./data";
@@ -73,8 +73,6 @@ async function loadDashboard() {
 }
 
 function renderOverview(activity, levels, classes, snapshot) {
-  /* Total characters */
-
   const levelCounts = levels.counts || [];
   const levelLabels = levels.labels || [];
 
@@ -95,8 +93,6 @@ function renderOverview(activity, levels, classes, snapshot) {
     $("level-total").textContent = shortNumber(totalCharacters);
   }
 
-  /* Highest occupied level bracket */
-
   let highestLevel = 0;
 
   levelLabels.forEach((label, index) => {
@@ -116,27 +112,19 @@ function renderOverview(activity, levels, classes, snapshot) {
       highestLevel ? `${highestLevel} bracket` : "—";
   }
 
-  /* Active players */
-
   if ($("active-players")) {
     $("active-players").textContent =
       number(activity.active_count);
   }
-
-  /* New players */
 
   if ($("mini-new")) {
     $("mini-new").textContent =
       number(activity.new_count);
   }
 
-  /* Charts */
-
   renderLevelDistribution(levels);
   renderClassDistribution(classes);
   renderActivity(activity);
-
-  /* Snapshot date */
 
   if ($("updated-label")) {
     $("updated-label").textContent =
@@ -144,8 +132,6 @@ function renderOverview(activity, levels, classes, snapshot) {
         ? `SNAPSHOTS: ${snapshot.min} — ${snapshot.max}`
         : "DATA UPDATED";
   }
-
-  /* Guild count is not available from these endpoints */
 
   if ($("total-guilds")) {
     $("total-guilds").textContent = "—";
@@ -165,30 +151,10 @@ function renderLevelDistribution(data) {
   const labels = data.labels || [];
 
   const groups = [
-    {
-      label: "Level 1–50",
-      min: 1,
-      max: 50,
-      color: "#5488ff"
-    },
-    {
-      label: "Level 51–100",
-      min: 51,
-      max: 100,
-      color: "#36c9e8"
-    },
-    {
-      label: "Level 101–150",
-      min: 101,
-      max: 150,
-      color: "#9a7bff"
-    },
-    {
-      label: "Level 151–200",
-      min: 151,
-      max: 200,
-      color: "#e47bc3"
-    }
+    { label: "Level 1–50", min: 1, max: 50, color: "#5488ff" },
+    { label: "Level 51–100", min: 51, max: 100, color: "#36c9e8" },
+    { label: "Level 101–150", min: 101, max: 150, color: "#9a7bff" },
+    { label: "Level 151–200", min: 151, max: 200, color: "#e47bc3" }
   ];
 
   const values = groups.map(group => {
@@ -335,11 +301,7 @@ function renderActivity(data) {
 
   bars.innerHTML = points.map(point => {
     const count = Number(point.active_count || 0);
-
-    const height = Math.max(
-      3,
-      count / maximum * 100
-    );
+    const height = Math.max(3, count / maximum * 100);
 
     return `
       <span
@@ -360,33 +322,167 @@ function renderActivity(data) {
 }
 
 /* =========================================
+   CHARACTER RANKINGS
+========================================= */
+
+let allRankings = [];
+
+async function loadRankings() {
+  const tbody = $("ranking-body");
+
+  if (!tbody) return;
+
+  tbody.innerHTML = `
+    <tr><td colspan="7">Loading character rankings...</td></tr>
+  `;
+
+  try {
+    const response = await fetch("./data.json", {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error(`data.json returned HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    allRankings = Array.isArray(data)
+      ? data
+      : data.rankings || data.players || data.data || [];
+
+    if (!Array.isArray(allRankings) || !allRankings.length) {
+      throw new Error("No character records found in data.json");
+    }
+
+    console.log(`Loaded ${allRankings.length} character records.`);
+
+    renderRankings();
+
+  } catch (error) {
+    console.error("Rankings loading failed:", error);
+
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="7">
+          Unable to load character rankings. Check data.json.
+        </td>
+      </tr>
+    `;
+
+    if ($("record-count")) {
+      $("record-count").textContent = "0";
+    }
+
+    if ($("showing")) {
+      $("showing").textContent = "Rankings unavailable";
+    }
+  }
+}
+
+function renderRankings() {
+  const tbody = $("ranking-body");
+
+  if (!tbody) return;
+
+  const search = ($("search")?.value || "").trim().toLowerCase();
+  const classFilter = $("class-filter")?.value || "";
+  const sortFilter = $("sort-filter")?.value || "";
+
+  let filtered = allRankings.filter(player => {
+    const name = String(player.name || "").toLowerCase();
+    const job = String(player.job || player.job_name || "");
+
+    const matchesSearch = name.includes(search);
+
+    const matchesClass =
+      !classFilter ||
+      classFilter.toLowerCase() === "all" ||
+      job.toLowerCase() === classFilter.toLowerCase();
+
+    return matchesSearch && matchesClass;
+  });
+
+  const sortOptions = {
+    rank: "rank",
+    level: "level",
+    exp: "experience",
+    experience: "experience",
+    fame: "fame"
+  };
+
+  const sortKey = sortOptions[sortFilter.toLowerCase()];
+
+  if (sortKey) {
+    filtered.sort((a, b) => {
+      const difference =
+        Number(a[sortKey] || 0) - Number(b[sortKey] || 0);
+
+      return sortKey === "rank" ? difference : -difference;
+    });
+  } else {
+    filtered.sort((a, b) =>
+      Number(a.rank || 0) - Number(b.rank || 0)
+    );
+  }
+
+  if ($("record-count")) {
+    $("record-count").textContent = number(filtered.length);
+  }
+
+  if ($("showing")) {
+    $("showing").textContent =
+      `Showing ${number(filtered.length)} characters`;
+  }
+
+  if (!filtered.length) {
+    tbody.innerHTML = `
+      <tr><td colspan="7">No matching characters found.</td></tr>
+    `;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(player => `
+    <tr>
+      <td>${number(player.rank)}</td>
+      <td>${escapeHTML(player.name)}</td>
+      <td>${escapeHTML(player.job || player.job_name || "—")}</td>
+      <td>${number(player.level)}</td>
+      <td>${shortNumber(player.experience ?? player.exp)}</td>
+      <td>${number(player.fame)}</td>
+      <td>—</td>
+    </tr>
+  `).join("");
+}
+
+/* =========================================
    PLAYER SEARCH
-   Temporarily disabled until the search
-   endpoint is added to GitHub Actions.
 ========================================= */
 
 const searchInput = $("search");
 const suggestions = $("search-suggestions");
 
 if (searchInput) {
-  searchInput.addEventListener("focus", () => {
-    if ($("player-search-note")) {
-      $("player-search-note").textContent =
-        "Player search is being connected.";
-    }
-  });
-
   searchInput.addEventListener("input", () => {
     if (suggestions) {
       suggestions.hidden = true;
       suggestions.innerHTML = "";
     }
+
+    renderRankings();
   });
 }
 
+if ($("class-filter")) {
+  $("class-filter").addEventListener("change", renderRankings);
+}
+
+if ($("sort-filter")) {
+  $("sort-filter").addEventListener("change", renderRankings);
+}
+
 /* =========================================
-   PLAYER PROFILE
-   Kept ready for the next integration step.
+   PLAYER PROFILE / DASHBOARD NAVIGATION
 ========================================= */
 
 function showDashboard() {
@@ -460,3 +556,4 @@ window.addEventListener("popstate", () => {
 ========================================= */
 
 loadDashboard();
+loadRankings();
