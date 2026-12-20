@@ -1,0 +1,24 @@
+
+name: Test Stats.win API
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-api:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Test Stats.win player history
+        run: |
+          curl -fSs "https://fantasiastats.win/api/player/Kyro" -o kyro.json
+
+          node -e '
+            const fs = require("fs");
+            const data = JSON.parse(fs.readFileSync("kyro.json", "utf8"));
+
+            console.log("API connection successful");
+            console.log("Character:", data.name);
+            console.log("History points:", data.data_points?.length);
+            console.log("Available fields:", Object.keys(data).join(", "));
+          '
