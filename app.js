@@ -1,5 +1,10 @@
 
-const API = "https://fantasiastats.win/api";
+/* =========================================
+   FTNS — FANTASIA OBSERVATORY
+   Dashboard data is loaded from GitHub Pages
+========================================= */
+
+const DATA = "./data";
 
 const $ = (id) => document.getElementById(id);
 
@@ -17,7 +22,7 @@ const shortNumber = (value) => {
 };
 
 const escapeHTML = (value) =>
-  String(value ?? "").replace(/[&<>"']/g, (char) => ({
+  String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
@@ -25,19 +30,19 @@ const escapeHTML = (value) =>
     "'": "&#39;"
   })[char]);
 
-async function fetchAPI(endpoint) {
-  const response = await fetch(`${API}${endpoint}`);
+async function fetchData(filename) {
+  const response = await fetch(`${DATA}/${filename}`);
 
   if (!response.ok) {
-    throw new Error(`API error: ${response.status}`);
+    throw new Error(`${filename}: HTTP ${response.status}`);
   }
 
   return response.json();
 }
 
-/* ----------------------------------
+/* =========================================
    DASHBOARD
----------------------------------- */
+========================================= */
 
 async function loadDashboard() {
   try {
@@ -47,111 +52,202 @@ async function loadDashboard() {
       classes,
       snapshot
     ] = await Promise.all([
-      fetchAPI("/activity?hours=720"),
-      fetchAPI("/level_distribution"),
-      fetchAPI("/class_distribution"),
-      fetchAPI("/snapshot_range")
+      fetchData("activity.json"),
+      fetchData("level_distribution.json"),
+      fetchData("class_distribution.json"),
+      fetchData("snapshot_range.json")
     ]);
 
-    const activeCount = activity.active_count ?? 0;
-
-    $("active-players").textContent = number(activeCount);
-
-    const levelCounts = levels.counts || [];
-    const levelLabels = levels.labels || [];
-
-    const totalCharacters = levelCounts.reduce(
-      (sum, count) => sum + count,
-      0
-    );
-
-    $("total-characters").textContent = number(totalCharacters);
-    $("mini-ranked").textContent = number(totalCharacters);
-    $("level-total").textContent = shortNumber(totalCharacters);
-
-    const highestLevel = levelLabels.reduce(
-      (highest, label, index) => {
-        if (levelCounts[index] > 0) {
-          const end = Number(label.split(/[–-]/)[1]);
-          return Math.max(highest, end || 0);
-        }
-        return highest;
-      },
-      0
-    );
-
-    $("highest-level").textContent = highestLevel || "—";
-    $("mini-level").textContent = highestLevel || "—";
-
-    renderLevelDistribution(levels);
-    renderClassDistribution(classes);
-    renderActivity(activity);
-
-    $("mini-new").textContent = number(activity.new_count || 0);
-
-    $("updated-label").textContent =
-      `SNAPSHOTS: ${snapshot.min} — ${snapshot.max}`;
+    renderOverview(activity, levels, classes, snapshot);
 
   } catch (error) {
     console.error("Dashboard loading failed:", error);
-    $("activity-note").textContent =
-      "Unable to load dashboard data. Check API availability.";
+
+    const note = $("activity-note");
+
+    if (note) {
+      note.textContent =
+        "Unable to load dashboard data. Check that the GitHub Actions data update completed successfully.";
+    }
   }
 }
 
-/* ----------------------------------
+function renderOverview(activity, levels, classes, snapshot) {
+  /* Total characters */
+
+  const levelCounts = levels.counts || [];
+  const levelLabels = levels.labels || [];
+
+  const totalCharacters = levelCounts.reduce(
+    (sum, count) => sum + Number(count || 0),
+    0
+  );
+
+  if ($("total-characters")) {
+    $("total-characters").textContent = number(totalCharacters);
+  }
+
+  if ($("mini-ranked")) {
+    $("mini-ranked").textContent = number(totalCharacters);
+  }
+
+  if ($("level-total")) {
+    $("level-total").textContent = shortNumber(totalCharacters);
+  }
+
+  /* Highest occupied level bracket */
+
+  let highestLevel = 0;
+
+  levelLabels.forEach((label, index) => {
+    if (Number(levelCounts[index] || 0) > 0) {
+      const end = Number(label.split(/[–-]/)[1]) || 0;
+      highestLevel = Math.max(highestLevel, end);
+    }
+  });
+
+  if ($("highest-level")) {
+    $("highest-level").textContent =
+      highestLevel ? `${highestLevel} bracket` : "—";
+  }
+
+  if ($("mini-level")) {
+    $("mini-level").textContent =
+      highestLevel ? `${highestLevel} bracket` : "—";
+  }
+
+  /* Active players */
+
+  if ($("active-players")) {
+    $("active-players").textContent =
+      number(activity.active_count);
+  }
+
+  /* New players */
+
+  if ($("mini-new")) {
+    $("mini-new").textContent =
+      number(activity.new_count);
+  }
+
+  /* Charts */
+
+  renderLevelDistribution(levels);
+  renderClassDistribution(classes);
+  renderActivity(activity);
+
+  /* Snapshot date */
+
+  if ($("updated-label")) {
+    $("updated-label").textContent =
+      snapshot.min && snapshot.max
+        ? `SNAPSHOTS: ${snapshot.min} — ${snapshot.max}`
+        : "DATA UPDATED";
+  }
+
+  /* Guild count is not available from these endpoints */
+
+  if ($("total-guilds")) {
+    $("total-guilds").textContent = "—";
+  }
+
+  if ($("mini-guilds")) {
+    $("mini-guilds").textContent = "—";
+  }
+}
+
+/* =========================================
    LEVEL DISTRIBUTION
----------------------------------- */
+========================================= */
 
 function renderLevelDistribution(data) {
   const counts = data.counts || [];
   const labels = data.labels || [];
 
   const groups = [
-    { label: "Level 1–50", min: 1, max: 50, color: "#5488ff" },
-    { label: "Level 51–100", min: 51, max: 100, color: "#36c9e8" },
-    { label: "Level 101–150", min: 101, max: 150, color: "#9a7bff" },
-    { label: "Level 151+", min: 151, max: 200, color: "#e47bc3" }
+    {
+      label: "Level 1–50",
+      min: 1,
+      max: 50,
+      color: "#5488ff"
+    },
+    {
+      label: "Level 51–100",
+      min: 51,
+      max: 100,
+      color: "#36c9e8"
+    },
+    {
+      label: "Level 101–150",
+      min: 101,
+      max: 150,
+      color: "#9a7bff"
+    },
+    {
+      label: "Level 151–200",
+      min: 151,
+      max: 200,
+      color: "#e47bc3"
+    }
   ];
 
   const values = groups.map(group => {
     return counts.reduce((sum, count, index) => {
-      const start = Number(labels[index].split(/[–-]/)[0]);
+      const start = Number(
+        String(labels[index] || "").split(/[–-]/)[0]
+      );
+
       return start >= group.min && start <= group.max
-        ? sum + count
+        ? sum + Number(count || 0)
         : sum;
     }, 0);
   });
 
-  const total = values.reduce((sum, value) => sum + value, 0);
+  const total = values.reduce(
+    (sum, value) => sum + value,
+    0
+  );
 
   let current = 0;
 
   const gradient = groups.map((group, index) => {
     const start = current;
-    current += total ? values[index] / total * 100 : 0;
+
+    current += total
+      ? values[index] / total * 100
+      : 0;
 
     return `${group.color} ${start}% ${current}%`;
   });
 
-  $("level-donut").style.background =
-    `conic-gradient(${gradient.join(", ")})`;
+  const donut = $("level-donut");
 
-  $("level-legend").innerHTML = groups.map((group, index) => `
-    <div>
-      <i style="background:${group.color}"></i>
-      <span>${group.label}</span>
-      <b>${number(values[index])}</b>
-    </div>
-  `).join("");
+  if (donut) {
+    donut.style.background =
+      `conic-gradient(${gradient.join(", ")})`;
+  }
 
-  $("level-note").textContent =
-    `${number(total)} characters across all level ranges.`;
+  const legend = $("level-legend");
+
+  if (legend) {
+    legend.innerHTML = groups.map((group, index) => `
+      <div>
+        <i style="background:${group.color}"></i>
+        <span>${group.label}</span>
+        <b>${number(values[index])}</b>
+      </div>
+    `).join("");
+  }
+
+  if ($("level-note")) {
+    $("level-note").textContent =
+      `${number(total)} characters across all level ranges.`;
+  }
 }
 
-/* ----------------------------------
+/* =========================================
    CLASS DISTRIBUTION
----------------------------------- */
+========================================= */
 
 function renderClassDistribution(data) {
   const colors = {
@@ -167,7 +263,7 @@ function renderClassDistribution(data) {
 
   Object.entries(data).forEach(([className, jobs]) => {
     totals[className] = Object.values(jobs).reduce(
-      (sum, value) => sum + value,
+      (sum, value) => sum + Number(value || 0),
       0
     );
   });
@@ -177,7 +273,11 @@ function renderClassDistribution(data) {
     0
   );
 
-  $("class-chart").innerHTML = `
+  const chart = $("class-chart");
+
+  if (!chart) return;
+
+  chart.innerHTML = `
     <div class="mini-stat-list" style="width:100%">
       ${Object.entries(totals).map(([name, value]) => `
         <div>
@@ -187,7 +287,7 @@ function renderClassDistribution(data) {
               width:7px;
               height:7px;
               border-radius:50%;
-              background:${colors[name]};
+              background:${colors[name] || "#8495b3"};
               margin-right:8px
             "></i>
             ${escapeHTML(name)}
@@ -195,6 +295,7 @@ function renderClassDistribution(data) {
           <strong>${number(value)}</strong>
         </div>
       `).join("")}
+
       <div>
         <span>Total characters</span>
         <strong>${number(total)}</strong>
@@ -203,370 +304,147 @@ function renderClassDistribution(data) {
   `;
 }
 
-/* ----------------------------------
+/* =========================================
    ACTIVITY CHART
----------------------------------- */
+========================================= */
 
 function renderActivity(data) {
   const points = data.active || [];
 
+  const bars = $("activity-bars");
+  const labels = $("activity-labels");
+
+  if (!bars || !labels) return;
+
   if (!points.length) {
-    $("activity-note").textContent = "No activity data available.";
+    bars.innerHTML = "";
+    labels.innerHTML = "";
+
+    if ($("activity-note")) {
+      $("activity-note").textContent =
+        "No activity data available.";
+    }
+
     return;
   }
 
   const maximum = Math.max(
-    ...points.map(point => point.active_count || 0),
+    ...points.map(point => Number(point.active_count || 0)),
     1
   );
 
-  $("activity-bars").innerHTML = points.map(point => {
+  bars.innerHTML = points.map(point => {
+    const count = Number(point.active_count || 0);
+
     const height = Math.max(
       3,
-      (point.active_count / maximum) * 100
+      count / maximum * 100
     );
 
     return `
       <span
         style="height:${height}%"
-        title="${escapeHTML(point.label)}: ${number(point.active_count)} active"
+        title="${escapeHTML(point.label)}: ${number(count)} active"
       ></span>
     `;
   }).join("");
 
-  $("activity-labels").innerHTML = points.map(point => `
+  labels.innerHTML = points.map(point => `
     <span>${escapeHTML(point.label)}</span>
   `).join("");
 
-  $("activity-note").textContent =
-    `${points.length} activity snapshots recorded.`;
+  if ($("activity-note")) {
+    $("activity-note").textContent =
+      `${points.length} activity snapshots recorded.`;
+  }
 }
 
-/* ----------------------------------
-   LIVE PLAYER SEARCH
----------------------------------- */
-
-let searchTimeout;
-let searchRequest = 0;
+/* =========================================
+   PLAYER SEARCH
+   Temporarily disabled until the search
+   endpoint is added to GitHub Actions.
+========================================= */
 
 const searchInput = $("search");
 const suggestions = $("search-suggestions");
 
-searchInput.addEventListener("input", () => {
-  clearTimeout(searchTimeout);
-
-  const query = searchInput.value.trim();
-
-  if (query.length < 2) {
-    suggestions.hidden = true;
-    suggestions.innerHTML = "";
-    return;
-  }
-
-  searchTimeout = setTimeout(() => {
-    searchPlayers(query);
-  }, 250);
-});
-
-async function searchPlayers(query) {
-  const requestId = ++searchRequest;
-
-  try {
-    const results = await fetchAPI(
-      `/players/search?q=${encodeURIComponent(query)}`
-    );
-
-    if (requestId !== searchRequest) return;
-
-    if (!Array.isArray(results) || !results.length) {
-      suggestions.innerHTML = `
-        <div class="search-suggestion">
-          <span>No characters found.</span>
-        </div>
-      `;
-      suggestions.hidden = false;
-      return;
+if (searchInput) {
+  searchInput.addEventListener("focus", () => {
+    if ($("player-search-note")) {
+      $("player-search-note").textContent =
+        "Player search is being connected.";
     }
+  });
 
-    suggestions.innerHTML = results.map(player => `
-      <div
-        class="search-suggestion"
-        data-player="${escapeHTML(player.name)}"
-      >
-        <div>
-          <div class="search-suggestion-name">
-            ${escapeHTML(player.name)}
-          </div>
-          <div class="search-suggestion-job">
-            ${escapeHTML(player.job_name)}
-          </div>
-        </div>
-        <span class="search-suggestion-level">
-          Lv. ${number(player.level)}
-        </span>
-      </div>
-    `).join("");
-
-    suggestions.hidden = false;
-
-  } catch (error) {
-    console.error("Player search failed:", error);
-  }
+  searchInput.addEventListener("input", () => {
+    if (suggestions) {
+      suggestions.hidden = true;
+      suggestions.innerHTML = "";
+    }
+  });
 }
 
-suggestions.addEventListener("click", event => {
-  const item = event.target.closest("[data-player]");
-
-  if (!item) return;
-
-  openPlayer(item.dataset.player);
-});
-
-document.addEventListener("click", event => {
-  if (
-    !event.target.closest(".player-search-wrap")
-  ) {
-    suggestions.hidden = true;
-  }
-});
-
-/* ----------------------------------
+/* =========================================
    PLAYER PROFILE
----------------------------------- */
-
-async function openPlayer(name) {
-  suggestions.hidden = true;
-  $("search").value = name;
-
-  $("dashboard-view").hidden = true;
-  $("player-profile").hidden = false;
-
-  $("profile-loading").hidden = false;
-  $("profile-error").hidden = true;
-  $("profile-content").hidden = true;
-
-  $("page-title").textContent = name;
-  window.scrollTo({ top: 0, behavior: "smooth" });
-
-  history.pushState(
-    { player: name },
-    "",
-    `#player/${encodeURIComponent(name)}`
-  );
-
-  try {
-    const player = await fetchAPI(
-      `/player/${encodeURIComponent(name)}`
-    );
-
-    renderPlayerProfile(player);
-
-    $("profile-loading").hidden = true;
-    $("profile-content").hidden = false;
-
-  } catch (error) {
-    console.error("Player profile failed:", error);
-
-    $("profile-loading").hidden = true;
-    $("profile-error").hidden = false;
-    $("profile-error").textContent =
-      "Unable to load this character profile.";
-  }
-}
-
-function renderPlayerProfile(player) {
-  $("profile-name").textContent = player.name;
-  $("profile-avatar").textContent =
-    player.name.charAt(0).toUpperCase();
-
-  $("profile-job").textContent =
-    `${player.job_name} · ${player.class}`;
-
-  $("profile-rank").textContent =
-    `#${number(player.rank)}`;
-
-  $("profile-level").textContent = number(player.level);
-  $("profile-exp").textContent = shortNumber(player.total_exp_gained);
-  $("profile-average-exp").textContent = shortNumber(player.avg_exp_per_day);
-  $("profile-levels-gained").textContent = number(player.levels_gained);
-
-  $("profile-fame").textContent = number(player.fame);
-  $("profile-quests").textContent = number(player.quests);
-  $("profile-cards").textContent = number(player.cards);
-  $("profile-days").textContent = number(player.days_tracked);
-
-  $("profile-first-seen").textContent =
-    formatTimestamp(player.first_seen);
-
-  $("profile-last-active").textContent =
-    formatTimestamp(player.last_active);
-
-  $("profile-updated").textContent =
-    `Last recorded: ${formatTimestamp(player.last_active)}`;
-
-  const points = player.data_points || [];
-
-  renderPlayerChart(
-    "profile-level-chart",
-    points,
-    "level",
-    "#5488ff",
-    false
-  );
-
-  renderPlayerChart(
-    "profile-exp-chart",
-    points,
-    "exp_gained",
-    "#36c9e8",
-    false
-  );
-
-  renderPlayerChart(
-    "profile-rank-chart",
-    points,
-    "rank",
-    "#9a7bff",
-    true
-  );
-}
-
-/* ----------------------------------
-   PLAYER CHARTS
----------------------------------- */
-
-function renderPlayerChart(id, points, key, color, reverse) {
-  const container = $(id);
-
-  const valid = points.filter(point =>
-    Number.isFinite(Number(point[key]))
-  );
-
-  if (valid.length < 2) {
-    container.textContent = "Not enough historical data.";
-    return;
-  }
-
-  const width = 600;
-  const height = 180;
-  const padding = 25;
-
-  const values = valid.map(point => Number(point[key]));
-
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const range = max - min || 1;
-
-  const coordinates = values.map((value, index) => {
-    const x = padding +
-      (index / (values.length - 1)) * (width - padding * 2);
-
-    let normalized = (value - min) / range;
-
-    if (reverse) normalized = 1 - normalized;
-
-    const y = height - padding -
-      normalized * (height - padding * 2);
-
-    return `${x},${y}`;
-  });
-
-  const pointsString = coordinates.join(" ");
-
-  container.innerHTML = `
-    <svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="${id}-gradient" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="${color}" stop-opacity="0.3"/>
-          <stop offset="100%" stop-color="${color}" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-
-      <line x1="${padding}" y1="${height - padding}"
-        x2="${width - padding}" y2="${height - padding}"
-        stroke="#2a3a55" stroke-dasharray="4 4"/>
-
-      <polyline
-        points="${padding},${height - padding} ${pointsString} ${width - padding},${height - padding}"
-        fill="url(#${id}-gradient)"
-        stroke="none"
-      />
-
-      <polyline
-        points="${pointsString}"
-        fill="none"
-        stroke="${color}"
-        stroke-width="2.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      />
-
-      <text x="${padding}" y="12">${shortNumber(max)}</text>
-      <text x="${padding}" y="${height - 5}">${shortNumber(min)}</text>
-    </svg>
-  `;
-}
-
-function formatTimestamp(timestamp) {
-  if (!timestamp) return "—";
-
-  const date = new Date(
-    timestamp.replace(
-      /^(\d{4}-\d{2}-\d{2})_(\d{2}-\d{2}-\d{2})$/,
-      "$1T$2"
-    ).replace(/-/g, (match, offset, string) =>
-      offset > 9 ? ":" : match
-    )
-  );
-
-  if (Number.isNaN(date.getTime())) return timestamp;
-
-  return date.toLocaleDateString("en-SG", {
-    day: "numeric",
-    month: "short",
-    year: "numeric"
-  });
-}
-
-/* ----------------------------------
-   NAVIGATION
----------------------------------- */
+   Kept ready for the next integration step.
+========================================= */
 
 function showDashboard() {
-  $("dashboard-view").hidden = false;
-  $("player-profile").hidden = true;
-  $("page-title").textContent = "Server Overview";
+  if ($("dashboard-view")) {
+    $("dashboard-view").hidden = false;
+  }
+
+  if ($("player-profile")) {
+    $("player-profile").hidden = true;
+  }
+
+  if ($("page-title")) {
+    $("page-title").textContent = "Server Overview";
+  }
 
   history.pushState({}, "", "#overview");
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
 
-$("back-to-dashboard").addEventListener(
-  "click",
-  showDashboard
-);
+if ($("back-to-dashboard")) {
+  $("back-to-dashboard").addEventListener(
+    "click",
+    showDashboard
+  );
+}
 
-$("home-link").addEventListener("click", event => {
-  event.preventDefault();
-  showDashboard();
-});
+/* =========================================
+   NAVIGATION
+========================================= */
+
+if ($("home-link")) {
+  $("home-link").addEventListener("click", event => {
+    event.preventDefault();
+    showDashboard();
+  });
+}
 
 document.querySelectorAll(".nav-link").forEach(link => {
-  link.addEventListener("click", () => {
+  link.addEventListener("click", event => {
+    const view = link.dataset.view;
+
+    if (view === "overview") {
+      event.preventDefault();
+      showDashboard();
+      return;
+    }
+
     document.querySelectorAll(".nav-link").forEach(item => {
       item.classList.remove("active");
     });
 
     link.classList.add("active");
 
-    const view = link.dataset.view;
-
-    if (view === "overview") {
-      showDashboard();
-    } else {
-      $("dashboard-view").hidden = false;
-      $("player-profile").hidden = true;
+    if ($("page-title")) {
       $("page-title").textContent =
         view.charAt(0).toUpperCase() + view.slice(1);
     }
@@ -574,29 +452,11 @@ document.querySelectorAll(".nav-link").forEach(link => {
 });
 
 window.addEventListener("popstate", () => {
-  const match = location.hash.match(/^#player\/(.+)$/);
-
-  if (match) {
-    openPlayer(decodeURIComponent(match[1]));
-  } else {
-    $("dashboard-view").hidden = false;
-    $("player-profile").hidden = true;
-    $("page-title").textContent = "Server Overview";
-  }
+  showDashboard();
 });
 
-/* ----------------------------------
-   INITIAL LOAD
----------------------------------- */
+/* =========================================
+   INITIALIZE
+========================================= */
 
-async function initialize() {
-  await loadDashboard();
-
-  const match = location.hash.match(/^#player\/(.+)$/);
-
-  if (match) {
-    openPlayer(decodeURIComponent(match[1]));
-  }
-}
-
-initialize();
+loadDashboard();
