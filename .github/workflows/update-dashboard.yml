@@ -17,14 +17,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch FantasiaStats data
+      - name: Fetch FantasiaStats dashboard data
         run: |
           mkdir -p data
+          mkdir -p data/players
 
           curl -fsSL https://fantasiastats.win/api/activity -o data/activity.json
           curl -fsSL https://fantasiastats.win/api/level_distribution -o data/level_distribution.json
           curl -fsSL https://fantasiastats.win/api/class_distribution -o data/class_distribution.json
           curl -fsSL https://fantasiastats.win/api/snapshot_range -o data/snapshot_range.json
+
+      - name: Fetch player profiles
+        run: |
+          curl -fsSL https://fantasiastats.win/api/player/Kyro -o data/players/Kyro.json
 
       - name: Commit updated data
         run: |
