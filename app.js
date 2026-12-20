@@ -1,7 +1,7 @@
 
 /* =========================================
    FTNS — FANTASIA OBSERVATORY
-   Dashboard + Infinite Character Rankings
+   Dashboard + Sticky Infinite Rankings
 ========================================= */
 
 const DATA = "./data";
@@ -28,6 +28,81 @@ const escapeHTML = (value) =>
     '"': "&quot;",
     "'": "&#39;"
   })[char]);
+
+/* =========================================
+   STICKY RANKINGS HEADER
+========================================= */
+
+function installRankingStickyStyles() {
+  const style = document.createElement("style");
+
+  style.textContent = `
+    .leaderboard-panel .leaderboard-heading {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--panel);
+      padding-top: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 0;
+    }
+
+    .leaderboard-panel .filters {
+      position: sticky;
+      top: var(--ranking-heading-height, 80px);
+      z-index: 29;
+      background: var(--panel);
+      padding-top: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 0;
+    }
+
+    .leaderboard-panel .table-wrapper {
+      overflow: visible;
+    }
+
+    .leaderboard-panel thead th {
+      position: sticky;
+      top: var(--ranking-table-top, 140px);
+      z-index: 28;
+      background: #192944;
+    }
+
+    @media (max-width: 760px) {
+      .leaderboard-panel .table-wrapper {
+        overflow-x: auto;
+        overflow-y: visible;
+      }
+    }
+  `;
+
+  document.head.appendChild(style);
+
+  updateRankingStickyOffsets();
+
+  window.addEventListener("resize", updateRankingStickyOffsets);
+}
+
+function updateRankingStickyOffsets() {
+  const panel = document.querySelector(".leaderboard-panel");
+  const heading = document.querySelector(".leaderboard-heading");
+  const filters = document.querySelector(".leaderboard-panel .filters");
+
+  if (!panel || !heading || !filters) return;
+
+  const headingHeight = heading.offsetHeight;
+  const filtersHeight = filters.offsetHeight;
+
+  panel.style.setProperty(
+    "--ranking-heading-height",
+    `${headingHeight}px`
+  );
+
+  panel.style.setProperty(
+    "--ranking-table-top",
+    `${headingHeight + filtersHeight}px`
+  );
+}
 
 /* =========================================
    DASHBOARD DATA
@@ -326,10 +401,11 @@ function renderActivity(data) {
 
 /* =========================================
    CHARACTER RANKINGS
-   Infinite scrolling: 50 characters at a time
+   50 characters per batch
 ========================================= */
 
 const RANKING_BATCH_SIZE = 50;
+const RANKING_SCROLL_THRESHOLD = 250;
 
 let allRankings = [];
 let filteredRankings = [];
@@ -342,7 +418,7 @@ async function loadRankings() {
   if (!tbody) return;
 
   tbody.innerHTML = `
-    <tr><td colspan="7">Loading character rankings...</td></tr>
+    <tr><td colspan="6">Loading character rankings...</td></tr>
   `;
 
   try {
@@ -373,14 +449,14 @@ async function loadRankings() {
 
     tbody.innerHTML = `
       <tr>
-        <td colspan="7">
+        <td colspan="6">
           Unable to load character rankings. Check data.json.
         </td>
       </tr>
     `;
 
     if ($("record-count")) {
-      $("record-count").textContent = "0";
+      $("record-count").textContent = "0 RECORDS";
     }
 
     if ($("showing")) {
@@ -389,7 +465,9 @@ async function loadRankings() {
   }
 }
 
-/* Get filtered and sorted results */
+/* =========================================
+   FILTER AND SORT
+========================================= */
 
 function getFilteredRankings() {
   const search = ($("search")?.value || "").trim().toLowerCase();
@@ -436,7 +514,9 @@ function getFilteredRankings() {
   return filtered;
 }
 
-/* Create one character row */
+/* =========================================
+   CREATE CHARACTER ROW
+========================================= */
 
 function createRankingRow(player) {
   return `
@@ -446,18 +526,19 @@ function createRankingRow(player) {
       <td>${escapeHTML(player.job || player.job_name || "—")}</td>
       <td>${number(player.level)}</td>
       <td>${shortNumber(player.experience ?? player.exp)}</td>
-      <td>${number(player.fame)}</td>
       <td>—</td>
     </tr>
   `;
 }
 
-/* Update the rankings counter */
+/* =========================================
+   RANKING COUNTER
+========================================= */
 
 function updateRankingCounter() {
   if ($("record-count")) {
     $("record-count").textContent =
-      number(filteredRankings.length);
+      `${number(filteredRankings.length)} RECORDS`;
   }
 
   if ($("showing")) {
@@ -466,7 +547,9 @@ function updateRankingCounter() {
   }
 }
 
-/* Render the first 50 characters */
+/* =========================================
+   RENDER FIRST BATCH
+========================================= */
 
 function renderRankings() {
   const tbody = $("ranking-body");
@@ -480,7 +563,7 @@ function renderRankings() {
 
   if (!filteredRankings.length) {
     tbody.innerHTML = `
-      <tr><td colspan="7">No matching characters found.</td></tr>
+      <tr><td colspan="6">No matching characters found.</td></tr>
     `;
 
     updateRankingCounter();
@@ -490,13 +573,14 @@ function renderRankings() {
   loadMoreRankings();
 }
 
-/* Append the next 50 characters */
+/* =========================================
+   LOAD NEXT 50
+========================================= */
 
 function loadMoreRankings() {
   const tbody = $("ranking-body");
 
   if (!tbody || isAppendingRankings) return;
-
   if (visibleRankings >= filteredRankings.length) return;
 
   isAppendingRankings = true;
@@ -516,28 +600,27 @@ function loadMoreRankings() {
 
   isAppendingRankings = false;
 
-  // If the page is still short, load another batch
-  // so the user can scroll naturally.
-  requestAnimationFrame(checkRankingScroll);
+  // No automatic recursive loading here.
+  // The next batch waits for the user's scroll.
 }
 
-/* Load more when approaching the bottom */
+/* =========================================
+   SCROLL TO LOAD MORE
+========================================= */
+
+let rankingScrollScheduled = false;
 
 function checkRankingScroll() {
   if (visibleRankings >= filteredRankings.length) return;
 
   const nearBottom =
     window.innerHeight + window.scrollY >=
-    document.documentElement.scrollHeight - 800;
+    document.documentElement.scrollHeight - RANKING_SCROLL_THRESHOLD;
 
   if (nearBottom) {
     loadMoreRankings();
   }
 }
-
-/* Scroll listener */
-
-let rankingScrollScheduled = false;
 
 window.addEventListener("scroll", () => {
   if (rankingScrollScheduled) return;
@@ -650,5 +733,6 @@ window.addEventListener("popstate", () => {
    INITIALIZE
 ========================================= */
 
+installRankingStickyStyles();
 loadDashboard();
 loadRankings();
