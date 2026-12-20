@@ -1,11 +1,10 @@
 
 /* =========================================
    FTNS — FANTASIA OBSERVATORY
-   Dashboard + Character Rankings
+   Dashboard + Infinite Character Rankings
 ========================================= */
 
 const DATA = "./data";
-
 const $ = (id) => document.getElementById(id);
 
 const number = (value) =>
@@ -30,6 +29,10 @@ const escapeHTML = (value) =>
     "'": "&#39;"
   })[char]);
 
+/* =========================================
+   DASHBOARD DATA
+========================================= */
+
 async function fetchData(filename) {
   const response = await fetch(`${DATA}/${filename}`);
 
@@ -39,10 +42,6 @@ async function fetchData(filename) {
 
   return response.json();
 }
-
-/* =========================================
-   DASHBOARD
-========================================= */
 
 async function loadDashboard() {
   try {
@@ -71,6 +70,10 @@ async function loadDashboard() {
     }
   }
 }
+
+/* =========================================
+   DASHBOARD OVERVIEW
+========================================= */
 
 function renderOverview(activity, levels, classes, snapshot) {
   const levelCounts = levels.counts || [];
@@ -323,9 +326,15 @@ function renderActivity(data) {
 
 /* =========================================
    CHARACTER RANKINGS
+   Infinite scrolling: 50 characters at a time
 ========================================= */
 
+const RANKING_BATCH_SIZE = 50;
+
 let allRankings = [];
+let filteredRankings = [];
+let visibleRankings = 0;
+let isAppendingRankings = false;
 
 async function loadRankings() {
   const tbody = $("ranking-body");
@@ -380,11 +389,9 @@ async function loadRankings() {
   }
 }
 
-function renderRankings() {
-  const tbody = $("ranking-body");
+/* Get filtered and sorted results */
 
-  if (!tbody) return;
-
+function getFilteredRankings() {
   const search = ($("search")?.value || "").trim().toLowerCase();
   const classFilter = $("class-filter")?.value || "";
   const sortFilter = $("sort-filter")?.value || "";
@@ -426,23 +433,13 @@ function renderRankings() {
     );
   }
 
-  if ($("record-count")) {
-    $("record-count").textContent = number(filtered.length);
-  }
+  return filtered;
+}
 
-  if ($("showing")) {
-    $("showing").textContent =
-      `Showing ${number(filtered.length)} characters`;
-  }
+/* Create one character row */
 
-  if (!filtered.length) {
-    tbody.innerHTML = `
-      <tr><td colspan="7">No matching characters found.</td></tr>
-    `;
-    return;
-  }
-
-  tbody.innerHTML = filtered.map(player => `
+function createRankingRow(player) {
+  return `
     <tr>
       <td>${number(player.rank)}</td>
       <td>${escapeHTML(player.name)}</td>
@@ -452,11 +449,109 @@ function renderRankings() {
       <td>${number(player.fame)}</td>
       <td>—</td>
     </tr>
-  `).join("");
+  `;
 }
 
+/* Update the rankings counter */
+
+function updateRankingCounter() {
+  if ($("record-count")) {
+    $("record-count").textContent =
+      number(filteredRankings.length);
+  }
+
+  if ($("showing")) {
+    $("showing").textContent =
+      `Showing ${number(visibleRankings)} of ${number(filteredRankings.length)} characters`;
+  }
+}
+
+/* Render the first 50 characters */
+
+function renderRankings() {
+  const tbody = $("ranking-body");
+
+  if (!tbody) return;
+
+  filteredRankings = getFilteredRankings();
+  visibleRankings = 0;
+
+  tbody.innerHTML = "";
+
+  if (!filteredRankings.length) {
+    tbody.innerHTML = `
+      <tr><td colspan="7">No matching characters found.</td></tr>
+    `;
+
+    updateRankingCounter();
+    return;
+  }
+
+  loadMoreRankings();
+}
+
+/* Append the next 50 characters */
+
+function loadMoreRankings() {
+  const tbody = $("ranking-body");
+
+  if (!tbody || isAppendingRankings) return;
+
+  if (visibleRankings >= filteredRankings.length) return;
+
+  isAppendingRankings = true;
+
+  const nextBatch = filteredRankings.slice(
+    visibleRankings,
+    visibleRankings + RANKING_BATCH_SIZE
+  );
+
+  const html = nextBatch.map(createRankingRow).join("");
+
+  tbody.insertAdjacentHTML("beforeend", html);
+
+  visibleRankings += nextBatch.length;
+
+  updateRankingCounter();
+
+  isAppendingRankings = false;
+
+  // If the page is still short, load another batch
+  // so the user can scroll naturally.
+  requestAnimationFrame(checkRankingScroll);
+}
+
+/* Load more when approaching the bottom */
+
+function checkRankingScroll() {
+  if (visibleRankings >= filteredRankings.length) return;
+
+  const nearBottom =
+    window.innerHeight + window.scrollY >=
+    document.documentElement.scrollHeight - 800;
+
+  if (nearBottom) {
+    loadMoreRankings();
+  }
+}
+
+/* Scroll listener */
+
+let rankingScrollScheduled = false;
+
+window.addEventListener("scroll", () => {
+  if (rankingScrollScheduled) return;
+
+  rankingScrollScheduled = true;
+
+  requestAnimationFrame(() => {
+    checkRankingScroll();
+    rankingScrollScheduled = false;
+  });
+});
+
 /* =========================================
-   PLAYER SEARCH
+   SEARCH AND FILTERS
 ========================================= */
 
 const searchInput = $("search");
@@ -482,7 +577,7 @@ if ($("sort-filter")) {
 }
 
 /* =========================================
-   PLAYER PROFILE / DASHBOARD NAVIGATION
+   DASHBOARD NAVIGATION
 ========================================= */
 
 function showDashboard() {
@@ -514,7 +609,7 @@ if ($("back-to-dashboard")) {
 }
 
 /* =========================================
-   NAVIGATION
+   NAVIGATION LINKS
 ========================================= */
 
 if ($("home-link")) {
