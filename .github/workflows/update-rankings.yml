@@ -26,10 +26,10 @@ jobs:
       - name: Collect rankings
         run: node collect-rankings.js
 
-      - name: Commit updated rankings
+      - name: Commit updated rankings and history
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json
-          git diff --cached --quiet || git commit -m "Update rankings data"
+          git add data.json history.json
+          git diff --cached --quiet || git commit -m "Update rankings and history"
           git push
