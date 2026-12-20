@@ -4,48 +4,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fantasia Observatory</title>
+    <title>FTNS | Fantasia Rankings</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
-        <h1>FANTASIA <span>OBSERVATORY</span></h1>
-        <p>MAPLESTORY COMMUNITY STATISTICS</p>
-    </header>
 
-    <main>
-        <h2>SERVER OVERVIEW</h2>
+<header class="topbar">
+    <div class="logo">
+        <span class="logo-mark">F</span>
+        <div>
+            <strong>FTNS</strong>
+            <small>FANTASIA TRACKING SYSTEM</small>
+        </div>
+    </div>
+    <div class="server-status">
+        <span class="dot"></span> COMMUNITY TRACKER
+    </div>
+</header>
 
-        <div class="stats">
-            <div class="card">
-                <h3>TOTAL CHARACTERS</h3>
-                <strong>—</strong>
+<main>
+
+    <section class="hero">
+        <div class="eyebrow">MAPLESTORY / FANTASIA</div>
+        <h1>CHARACTER <span>RANKINGS.</span></h1>
+        <p>Track characters, progression and server statistics.</p>
+    </section>
+
+    <section class="stats-grid">
+
+        <article class="stat-card">
+            <div class="stat-icon">◈</div>
+            <span>TOTAL CHARACTERS</span>
+            <strong id="total-characters">—</strong>
+            <small>Recorded characters</small>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon">▲</div>
+            <span>HIGHEST LEVEL</span>
+            <strong id="highest-level">—</strong>
+            <small>Top character level</small>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon">◆</div>
+            <span>TOTAL GUILDS</span>
+            <strong id="total-guilds">—</strong>
+            <small>Recorded guilds</small>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon">●</div>
+            <span>ACTIVE PLAYERS</span>
+            <strong id="active-players">—</strong>
+            <small>Players in selected period</small>
+        </article>
+
+    </section>
+
+    <section class="leaderboard">
+
+        <div class="table-heading">
+            <div>
+                <div class="eyebrow">THE LEADERBOARD</div>
+                <h2>CHARACTER RANKINGS</h2>
+                <p>Browse and compare character statistics.</p>
             </div>
 
-            <div class="card">
-                <h3>HIGHEST LEVEL</h3>
-                <strong>—</strong>
-            </div>
-
-            <div class="card">
-                <h3>TOTAL GUILDS</h3>
-                <strong>—</strong>
-            </div>
-
-            <div class="card">
-                <h3>ACTIVE PLAYERS</h3>
-                <strong>—</strong>
+            <div class="record-count" id="record-count">
+                0 CHARACTERS
             </div>
         </div>
 
-        <section class="ranking">
-            <h2>CHARACTER RANKINGS</h2>
-            <p>Character statistics will appear here.</p>
-        </section>
-    </main>
+        <div class="filters">
+            <input
+                type="search"
+                id="search"
+                placeholder="Search character..."
+            >
+
+            <select id="class-filter">
+                <option value="">All Classes</option>
+            </select>
+
+            <select id="sort-filter">
+                <option value="rank">Overall Rank</option>
+                <option value="level">Highest Level</option>
+                <option value="exp">Highest EXP</option>
+            </select>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>RANK</th>
+                        <th>CHARACTER</th>
+                        <th>CLASS</th>
+                        <th>LEVEL</th>
+                        <th>EXP</th>
+                        <th>GUILD</th>
+                    </tr>
+                </thead>
+
+                <tbody id="ranking-body">
+                    <tr>
+                        <td colspan="6" class="empty">
+                            Waiting for ranking data...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-footer">
+            <span id="showing">Showing 0 characters</span>
+            <span>DATA SOURCE: PENDING CONNECTION</span>
+        </div>
+
+    </section>
 
     <footer>
-        INDEPENDENT COMMUNITY PROJECT
+        <strong>FTNS</strong>
+        <span>INDEPENDENT FANTASIA COMMUNITY PROJECT</span>
     </footer>
+
+</main>
+
+<script src="app.js"></script>
 </body>
 </html>
