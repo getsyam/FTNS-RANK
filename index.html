@@ -9,16 +9,16 @@
 </head>
 <body>
   <aside class="sidebar">
-    <a class="brand" href="#">
+    <a class="brand" href="#" id="home-link">
       <span class="brand-mark">F</span>
       <span>FTNS<span class="brand-dot">.</span></span>
     </a>
 
     <div class="nav-label">WORKSPACE</div>
-    <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
-    <a class="nav-link" href="#activity"><span>◷</span> Activity</a>
-    <a class="nav-link" href="#distribution"><span>◫</span> Distributions</a>
-    <a class="nav-link" href="#rankings"><span>☷</span> Rankings</a>
+    <a class="nav-link active" href="#overview" data-view="overview"><span>▦</span> Overview</a>
+    <a class="nav-link" href="#activity" data-view="activity"><span>◷</span> Activity</a>
+    <a class="nav-link" href="#distribution" data-view="distribution"><span>◫</span> Distributions</a>
+    <a class="nav-link" href="#rankings" data-view="rankings"><span>☷</span> Rankings</a>
 
     <div class="sidebar-bottom">
       <div class="sidebar-status"><span class="status-dot"></span> Community tracker</div>
@@ -27,165 +27,299 @@
   </aside>
 
   <main class="main-content" id="overview">
+
+    <!-- DASHBOARD HEADER -->
     <header class="topbar">
       <div>
         <div class="breadcrumb">FANTASIA <span>/</span> ANALYTICS</div>
-        <h1>Server Overview</h1>
+        <h1 id="page-title">Server Overview</h1>
       </div>
       <div class="topbar-right">
         <span class="live-indicator"><span class="status-dot"></span> Dashboard</span>
-        <span class="updated-label">DATA OVERVIEW</span>
+        <span class="updated-label" id="updated-label">DATA OVERVIEW</span>
       </div>
     </header>
 
-    <section class="stats-grid">
-      <article class="stat-card">
-        <div class="stat-top"><span>Total Characters</span><span class="stat-icon blue">♙</span></div>
-        <div class="stat-number" id="total-characters">—</div>
-        <div class="stat-foot">Ranked characters</div>
-      </article>
-      <article class="stat-card">
-        <div class="stat-top"><span>Active Players</span><span class="stat-icon cyan">◉</span></div>
-        <div class="stat-number" id="active-players">—</div>
-        <div class="stat-foot">Activity overview</div>
-      </article>
-      <article class="stat-card">
-        <div class="stat-top"><span>Highest Level</span><span class="stat-icon purple">✦</span></div>
-        <div class="stat-number" id="highest-level">—</div>
-        <div class="stat-foot">Top character level</div>
-      </article>
-      <article class="stat-card">
-        <div class="stat-top"><span>Total Guilds</span><span class="stat-icon green">♧</span></div>
-        <div class="stat-number" id="total-guilds">—</div>
-        <div class="stat-foot">Guild overview</div>
-      </article>
-    </section>
+    <!-- MAIN DASHBOARD -->
+    <div id="dashboard-view">
 
-    <section class="dashboard-grid" id="activity">
-      <article class="panel activity-panel">
-        <div class="panel-heading">
-          <div>
-            <div class="panel-kicker">SERVER TRENDS</div>
-            <h2>Player Activity</h2>
+      <section class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-top"><span>Total Characters</span><span class="stat-icon blue">♙</span></div>
+          <div class="stat-number" id="total-characters">—</div>
+          <div class="stat-foot">Ranked characters</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top"><span>Active Players</span><span class="stat-icon cyan">◉</span></div>
+          <div class="stat-number" id="active-players">—</div>
+          <div class="stat-foot">Activity overview</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top"><span>Highest Level</span><span class="stat-icon purple">✦</span></div>
+          <div class="stat-number" id="highest-level">—</div>
+          <div class="stat-foot">Top character level</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top"><span>Total Guilds</span><span class="stat-icon green">♧</span></div>
+          <div class="stat-number" id="total-guilds">—</div>
+          <div class="stat-foot">Guild overview</div>
+        </article>
+      </section>
+
+      <section class="dashboard-grid" id="activity">
+        <article class="panel activity-panel">
+          <div class="panel-heading">
+            <div>
+              <div class="panel-kicker">SERVER TRENDS</div>
+              <h2>Player Activity</h2>
+            </div>
+            <select class="period-select" id="activity-period" aria-label="Activity time period">
+              <option value="168">Last 7 days</option>
+              <option value="720">Last 30 days</option>
+              <option value="all">All time</option>
+            </select>
           </div>
-          <select class="period-select" aria-label="Activity time period">
-            <option>Last 7 days</option>
-            <option>Last 30 days</option>
-            <option>All time</option>
+
+          <div class="chart-placeholder" id="activity-chart">
+            <div class="chart-y-labels"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+            <div class="chart-area">
+              <div class="chart-gridlines"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="chart-bars" id="activity-bars"></div>
+              <div class="chart-x-labels" id="activity-labels"></div>
+            </div>
+          </div>
+          <div class="chart-note" id="activity-note">Loading activity data...</div>
+        </article>
+
+        <article class="panel distribution-panel" id="distribution">
+          <div class="panel-heading">
+            <div>
+              <div class="panel-kicker">CHARACTER DATA</div>
+              <h2>Level Distribution</h2>
+            </div>
+          </div>
+
+          <div class="distribution-visual">
+            <div class="donut-chart" id="level-donut">
+              <div class="donut-hole">
+                <strong id="level-total">—</strong>
+                <span>PLAYERS</span>
+              </div>
+            </div>
+            <div class="legend" id="level-legend">
+              <div><i class="legend-blue"></i><span>Level 1–50</span><b>—</b></div>
+              <div><i class="legend-cyan"></i><span>Level 51–100</span><b>—</b></div>
+              <div><i class="legend-purple"></i><span>Level 101–150</span><b>—</b></div>
+              <div><i class="legend-pink"></i><span>Level 151+</span><b>—</b></div>
+            </div>
+          </div>
+          <div class="chart-note" id="level-note">Loading distribution data...</div>
+        </article>
+      </section>
+
+      <section class="dashboard-grid secondary-grid">
+        <article class="panel" id="class-distribution">
+          <div class="panel-heading">
+            <div>
+              <div class="panel-kicker">PLAYER BREAKDOWN</div>
+              <h2>Class Distribution</h2>
+            </div>
+          </div>
+          <div class="empty-chart" id="class-chart">
+            <div class="empty-chart-icon">◫</div>
+            <strong>Loading class statistics...</strong>
+            <span>Character breakdown</span>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <div class="panel-kicker">SERVER OVERVIEW</div>
+              <h2>Player Statistics</h2>
+            </div>
+          </div>
+          <div class="mini-stat-list">
+            <div><span>New characters</span><strong id="mini-new">—</strong></div>
+            <div><span>Ranked characters</span><strong id="mini-ranked">—</strong></div>
+            <div><span>Guilds recorded</span><strong id="mini-guilds">—</strong></div>
+            <div><span>Highest level</span><strong id="mini-level">—</strong></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- CHARACTER RANKINGS -->
+      <section class="panel leaderboard-panel" id="rankings">
+        <div class="panel-heading leaderboard-heading">
+          <div>
+            <div class="panel-kicker">CHARACTER DATABASE</div>
+            <h2>Character Rankings</h2>
+            <p class="panel-description">Browse and compare ranked characters across Fantasia.</p>
+          </div>
+          <div class="record-count" id="record-count">0 RECORDS</div>
+        </div>
+
+        <div class="filters">
+          <div class="player-search-wrap">
+            <input type="search" id="search" placeholder="Search character name..." autocomplete="off" aria-label="Search character">
+            <div id="search-suggestions" class="search-suggestions" hidden></div>
+          </div>
+
+          <select id="class-filter" aria-label="Filter by class">
+            <option value="all">All Classes</option>
+          </select>
+
+          <select id="sort-filter" aria-label="Sort rankings">
+            <option value="rank">Sort by Rank</option>
+            <option value="level">Sort by Level</option>
+            <option value="exp">Sort by EXP</option>
           </select>
         </div>
-        <div class="chart-placeholder">
-          <div class="chart-y-labels"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
-          <div class="chart-area">
-            <div class="chart-gridlines"><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="chart-bars">
-              <span style="height:32%"></span><span style="height:45%"></span>
-              <span style="height:38%"></span><span style="height:57%"></span>
-              <span style="height:48%"></span><span style="height:68%"></span>
-              <span style="height:54%"></span><span style="height:74%"></span>
-              <span style="height:62%"></span><span style="height:83%"></span>
-              <span style="height:71%"></span><span style="height:90%"></span>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>RANK</th>
+                <th>CHARACTER</th>
+                <th>CLASS</th>
+                <th>LEVEL</th>
+                <th>EXPERIENCE</th>
+                <th>GUILD</th>
+              </tr>
+            </thead>
+            <tbody id="ranking-body">
+              <tr><td colspan="6" class="empty-state">Loading rankings...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-footer">
+          <span id="showing">Showing 0 characters</span>
+          <span>RANKING DATA</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- PLAYER PROFILE -->
+    <section id="player-profile" hidden>
+
+      <button type="button" id="back-to-dashboard" class="profile-back">
+        ← Back to dashboard
+      </button>
+
+      <div id="profile-loading" class="panel" hidden>
+        Loading character profile...
+      </div>
+
+      <div id="profile-error" class="panel" hidden>
+        Character profile could not be loaded.
+      </div>
+
+      <div id="profile-content" hidden>
+
+        <section class="panel profile-header">
+          <div class="profile-identity">
+            <div class="profile-avatar" id="profile-avatar">?</div>
+            <div>
+              <div class="panel-kicker">CHARACTER PROFILE</div>
+              <h1 id="profile-name">Character</h1>
+              <p class="panel-description" id="profile-job">Class</p>
             </div>
-            <div class="chart-x-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
           </div>
-        </div>
-        <div class="chart-note">Chart preview — awaiting connected activity data.</div>
-      </article>
-
-      <article class="panel distribution-panel" id="distribution">
-        <div class="panel-heading">
-          <div>
-            <div class="panel-kicker">CHARACTER DATA</div>
-            <h2>Level Distribution</h2>
+          <div class="profile-rank">
+            <span>WORLD RANK</span>
+            <strong id="profile-rank">—</strong>
           </div>
-        </div>
-        <div class="distribution-visual">
-          <div class="donut-chart"><div class="donut-hole"><strong>—</strong><span>PLAYERS</span></div></div>
-          <div class="legend">
-            <div><i class="legend-blue"></i><span>Level range 1–50</span><b>—</b></div>
-            <div><i class="legend-cyan"></i><span>Level range 51–100</span><b>—</b></div>
-            <div><i class="legend-purple"></i><span>Level range 101–150</span><b>—</b></div>
-            <div><i class="legend-pink"></i><span>Level range 151+</span><b>—</b></div>
-          </div>
-        </div>
-        <div class="chart-note">Distribution preview — awaiting connected data.</div>
-      </article>
-    </section>
+        </section>
 
-    <section class="dashboard-grid secondary-grid">
-      <article class="panel" id="class-distribution">
-        <div class="panel-heading">
-          <div>
-            <div class="panel-kicker">PLAYER BREAKDOWN</div>
-            <h2>Class Distribution</h2>
-          </div>
-        </div>
-        <div class="empty-chart">
-          <div class="empty-chart-icon">◫</div>
-          <strong>Class statistics</strong>
-          <span>Class breakdown will appear when data is connected.</span>
-        </div>
-      </article>
+        <section class="stats-grid profile-stats">
+          <article class="stat-card">
+            <div class="stat-top"><span>Level</span><span class="stat-icon blue">✦</span></div>
+            <div class="stat-number" id="profile-level">—</div>
+            <div class="stat-foot">Current level</div>
+          </article>
 
-      <article class="panel">
-        <div class="panel-heading">
-          <div>
-            <div class="panel-kicker">SERVER OVERVIEW</div>
-            <h2>Player Statistics</h2>
-          </div>
-        </div>
-        <div class="mini-stat-list">
-          <div><span>New characters</span><strong>—</strong></div>
-          <div><span>Ranked characters</span><strong id="mini-ranked">—</strong></div>
-          <div><span>Guilds recorded</span><strong id="mini-guilds">—</strong></div>
-          <div><span>Highest level</span><strong id="mini-level">—</strong></div>
-        </div>
-      </article>
-    </section>
+          <article class="stat-card">
+            <div class="stat-top"><span>Total EXP Gained</span><span class="stat-icon cyan">◈</span></div>
+            <div class="stat-number" id="profile-exp">—</div>
+            <div class="stat-foot">Tracked experience</div>
+          </article>
 
-    <section class="panel leaderboard-panel" id="rankings">
-      <div class="panel-heading leaderboard-heading">
-        <div>
-          <div class="panel-kicker">CHARACTER DATABASE</div>
-          <h2>Character Rankings</h2>
-          <p class="panel-description">Browse and compare ranked characters across Fantasia.</p>
-        </div>
-        <div class="record-count" id="record-count">0 RECORDS</div>
-      </div>
+          <article class="stat-card">
+            <div class="stat-top"><span>Average Daily EXP</span><span class="stat-icon purple">↗</span></div>
+            <div class="stat-number" id="profile-average-exp">—</div>
+            <div class="stat-foot">Average per day</div>
+          </article>
 
-      <div class="filters">
-        <input type="search" id="search" placeholder="Search character or guild..." aria-label="Search character or guild">
-        <select id="class-filter" aria-label="Filter by class">
-          <option value="all">All Classes</option>
-        </select>
-        <select id="sort-filter" aria-label="Sort rankings">
-          <option value="rank">Sort by Rank</option>
-          <option value="level">Sort by Level</option>
-          <option value="exp">Sort by EXP</option>
-        </select>
-      </div>
+          <article class="stat-card">
+            <div class="stat-top"><span>Levels Gained</span><span class="stat-icon green">↑</span></div>
+            <div class="stat-number" id="profile-levels-gained">—</div>
+            <div class="stat-foot">Since first recorded</div>
+          </article>
+        </section>
 
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th>RANK</th>
-              <th>CHARACTER</th>
-              <th>CLASS</th>
-              <th>LEVEL</th>
-              <th>EXPERIENCE</th>
-              <th>GUILD</th>
-            </tr>
-          </thead>
-          <tbody id="ranking-body">
-            <tr><td colspan="6" class="empty-state">No ranking data connected yet.</td></tr>
-          </tbody>
-        </table>
-      </div>
+        <section class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <div class="panel-kicker">CHARACTER PROGRESSION</div>
+                <h2>Level History</h2>
+              </div>
+            </div>
+            <div id="profile-level-chart" class="profile-chart">
+              Loading history...
+            </div>
+          </article>
 
-      <div class="table-footer">
-        <span id="showing">Showing 0 characters</span>
-        <span>RANKING DATA</span>
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <div class="panel-kicker">EXPERIENCE TRACKING</div>
+                <h2>EXP Gained</h2>
+              </div>
+            </div>
+            <div id="profile-exp-chart" class="profile-chart">
+              Loading history...
+            </div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid secondary-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <div class="panel-kicker">RANKING HISTORY</div>
+                <h2>World Rank</h2>
+              </div>
+            </div>
+            <div id="profile-rank-chart" class="profile-chart">
+              Loading history...
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <div class="panel-kicker">CHARACTER COLLECTION</div>
+                <h2>Additional Statistics</h2>
+              </div>
+            </div>
+            <div class="mini-stat-list">
+              <div><span>Fame</span><strong id="profile-fame">—</strong></div>
+              <div><span>Quests completed</span><strong id="profile-quests">—</strong></div>
+              <div><span>Monster cards</span><strong id="profile-cards">—</strong></div>
+              <div><span>Days tracked</span><strong id="profile-days">—</strong></div>
+              <div><span>First seen</span><strong id="profile-first-seen">—</strong></div>
+              <div><span>Last active</span><strong id="profile-last-active">—</strong></div>
+            </div>
+          </article>
+        </section>
+
+        <div class="chart-note" id="profile-updated"></div>
       </div>
     </section>
 
@@ -193,6 +327,7 @@
       <span>FTNS COMMUNITY ANALYTICS</span>
       <span>NOT AN OFFICIAL MAPLESTORY SERVICE</span>
     </footer>
+
   </main>
 
   <script src="app.js"></script>
