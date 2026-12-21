@@ -1,5 +1,5 @@
 
-name: Test Stats.win History
+name: Test Stats.win History Coverage
 
 on:
   workflow_dispatch:
@@ -12,7 +12,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Test multiple player histories
+      - name: Test history across rankings
         run: |
           node --input-type=module <<'EOF'
           import fs from "node:fs";
@@ -21,9 +21,19 @@ jobs:
             fs.readFileSync("data.json", "utf8")
           ).rankings;
 
-          const samples = rankings.slice(0, 5);
+          const indexes = [
+            100,
+            1000,
+            5000,
+            10000,
+            rankings.length - 1
+          ];
 
-          for (const player of samples) {
+          for (const index of indexes) {
+            const player = rankings[index];
+
+            if (!player) continue;
+
             try {
               const response = await fetch(
                 `https://fantasiastats.win/api/player/${encodeURIComponent(player.name)}`
@@ -31,16 +41,14 @@ jobs:
 
               if (!response.ok) {
                 console.log(player.name, "HTTP", response.status);
-                continue;
+              } else {
+                const data = await response.json();
+                console.log(
+                  player.name,
+                  "History points:",
+                  data.data_points?.length ?? 0
+                );
               }
-
-              const data = await response.json();
-              const points = data.data_points || [];
-
-              console.log("\nCharacter:", data.name);
-              console.log("History points:", points.length);
-              console.log("First point:", JSON.stringify(points[0] || null));
-              console.log("Latest point:", JSON.stringify(points.at(-1) || null));
             } catch (error) {
               console.log(player.name, "ERROR:", error.message);
             }
