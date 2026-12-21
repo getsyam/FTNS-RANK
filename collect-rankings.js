@@ -1,4 +1,3 @@
-
 const fs = require("fs");
 
 const RANKINGS_URL = "https://fantasia.ms/rankings";
@@ -11,6 +10,7 @@ const RANKINGS_DELAY_MS = 1000;
 const REQUEST_INTERVAL_MS = 250;
 const CONCURRENCY = 4;
 const MAX_RETRIES = 3;
+const CHART_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
 
 const PERIODS = {
   "12h": 12 * 60 * 60 * 1000,
@@ -247,13 +247,33 @@ function calculatePlayerHistory(data) {
     };
   }
 
+  /*
+    Store only the most recent 30 days for profile charts.
+    Each point is a compact array:
+    [Unix timestamp, level, exp_gained, rank]
+
+    This keeps player-history.json much smaller than saving
+    every original API field for every character.
+  */
+  const chartCutoff = latest.time - CHART_WINDOW_MS;
+
+  const chartPoints = points
+    .filter(point => point.time >= chartCutoff)
+    .map(point => [
+      Math.floor(point.time / 1000),
+      numericValue(point.level),
+      numericValue(point.exp_gained),
+      numericValue(point.rank)
+    ]);
+
   return {
     current,
     changes,
     firstSeen: points[0].timestamp,
     lastActive: data.last_active || null,
     lastHistoryPoint: latest.timestamp,
-    historyPoints: points.length
+    historyPoints: points.length,
+    chartPoints
   };
 }
 
@@ -444,6 +464,13 @@ async function main() {
     empty: result.empty,
     failed: result.failed,
     periods: Object.keys(PERIODS),
+    chartWindowDays: 30,
+    chartPointFormat: [
+      "unix_timestamp",
+      "level",
+      "exp_gained",
+      "rank"
+    ],
     players: result.players
   };
 
@@ -466,6 +493,7 @@ async function main() {
   console.log("Time taken:", elapsedMinutes, "minutes");
   console.log("Saved: data.json");
   console.log("Saved: player-history.json");
+  console.log("Chart history window: 30 days");
   console.log("=================================");
 }
 

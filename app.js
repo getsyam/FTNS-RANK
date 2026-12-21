@@ -850,29 +850,137 @@ if ($("ranking-period")) {
 
 function showChartPlaceholder(id, message) {
   const element = $(id);
+  if (element) element.textContent = message;
+}
 
+function formatChartDate(seconds) {
+  const date = new Date(Number(seconds) * 1000);
+  if (!Number.isFinite(date.getTime())) return "";
+  return date.toLocaleDateString("en-SG", {
+    day: "2-digit",
+    month: "short"
+  });
+}
+
+function renderProfileLineChart(id, chartPoints, valueIndex, options = {}) {
+  const element = $(id);
   if (!element) return;
 
-  if (element.tagName.toLowerCase() === "canvas") {
-    const context = element.getContext("2d");
-
-    if (!context) return;
-
-    context.clearRect(0, 0, element.width, element.height);
-    context.font = "12px sans-serif";
-    context.fillStyle = "#8495b3";
-    context.textAlign = "center";
-
-    context.fillText(
-      message,
-      element.width / 2,
-      element.height / 2
+  const points = (Array.isArray(chartPoints) ? chartPoints : [])
+    .map(point => ({
+      time: Number(point[0]),
+      value: point[valueIndex] === null ? null : Number(point[valueIndex])
+    }))
+    .filter(point =>
+      Number.isFinite(point.time) &&
+      point.value !== null &&
+      Number.isFinite(point.value)
     );
 
+  if (points.length < 2) {
+    showChartPlaceholder(
+      id,
+      points.length
+        ? "Not enough historical points to draw a chart."
+        : "No chart data available for the last 30 days."
+    );
     return;
   }
 
-  element.textContent = message;
+  const width = 800;
+  const height = 190;
+  const left = 48;
+  const right = 16;
+  const top = 16;
+  const bottom = 32;
+  const plotWidth = width - left - right;
+  const plotHeight = height - top - bottom;
+
+  let minValue = Math.min(...points.map(point => point.value));
+  let maxValue = Math.max(...points.map(point => point.value));
+
+  if (minValue === maxValue) {
+    const padding = Math.abs(minValue) * 0.05 || 1;
+    minValue -= padding;
+    maxValue += padding;
+  }
+
+  const range = maxValue - minValue;
+  const coordinates = points.map((point, index) => {
+    const x = left + (index / (points.length - 1)) * plotWidth;
+    const y = top + ((maxValue - point.value) / range) * plotHeight;
+    return { ...point, x, y };
+  });
+
+  const line = coordinates
+    .map(point => `${point.x.toFixed(1)},${point.y.toFixed(1)}`)
+    .join(" ");
+
+  const grid = [0, 0.5, 1].map(ratio => {
+    const y = top + ratio * plotHeight;
+    const value = maxValue - ratio * range;
+    return `
+      <line x1="${left}" y1="${y}" x2="${width - right}" y2="${y}"
+        stroke="rgba(132,149,179,0.18)" stroke-width="1" />
+      <text x="${left - 8}" y="${y + 3}" text-anchor="end">
+        ${escapeHTML(shortNumber(value))}
+      </text>
+    `;
+  }).join("");
+
+  const markers = coordinates.map(point => `
+    <circle cx="${point.x}" cy="${point.y}" r="2.8"
+      fill="${options.color || "#36c9e8"}">
+      <title>${formatChartDate(point.time)}: ${escapeHTML(number(point.value))}</title>
+    </circle>
+  `).join("");
+
+  const firstDate = formatChartDate(points[0].time);
+  const middleDate = formatChartDate(points[Math.floor(points.length / 2)].time);
+  const lastDate = formatChartDate(points[points.length - 1].time);
+
+  element.innerHTML = `
+    <svg viewBox="0 0 ${width} ${height}" role="img"
+      aria-label="${escapeHTML(options.label || "Character progression")} over the last 30 days">
+      ${grid}
+      <polyline points="${line}" fill="none"
+        stroke="${options.color || "#36c9e8"}"
+        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      ${markers}
+      <text x="${left}" y="${height - 8}" text-anchor="start">${firstDate}</text>
+      <text x="${width / 2}" y="${height - 8}" text-anchor="middle">${middleDate}</text>
+      <text x="${width - right}" y="${height - 8}" text-anchor="end">${lastDate}</text>
+    </svg>
+  `;
+}
+
+function renderProfileCharts(historyRecord) {
+  const points = historyRecord?.chartPoints || [];
+
+  if (!points.length) {
+    const message = historyRecord?.historyPoints
+      ? "No chart data available. Run the updated data collection workflow."
+      : "No historical data available.";
+    showChartPlaceholder("profile-level-chart", message);
+    showChartPlaceholder("profile-exp-chart", message);
+    showChartPlaceholder("profile-rank-chart", message);
+    return;
+  }
+
+  renderProfileLineChart("profile-level-chart", points, 1, {
+    label: "Level history",
+    color: "#36c9e8"
+  });
+
+  renderProfileLineChart("profile-exp-chart", points, 2, {
+    label: "EXP gained",
+    color: "#9a7bff"
+  });
+
+  renderProfileLineChart("profile-rank-chart", points, 3, {
+    label: "World rank history",
+    color: "#5488ff"
+  });
 }
 
 function openPlayerProfile(name) {
@@ -942,13 +1050,7 @@ function openPlayerProfile(name) {
     historyUpdated || "—"
   );
 
-  const chartMessage = historyRecord?.historyPoints
-    ? "Detailed chart data is not included in this dataset."
-    : "No historical data available.";
-
-  showChartPlaceholder("profile-level-chart", chartMessage);
-  showChartPlaceholder("profile-exp-chart", chartMessage);
-  showChartPlaceholder("profile-rank-chart", chartMessage);
+  renderProfileCharts(historyRecord);
 
   // Show the profile section.
   if ($("dashboard-view")) {
