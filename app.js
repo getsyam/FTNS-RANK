@@ -6,6 +6,7 @@
 
 const DATA = "./data";
 const $ = (id) => document.getElementById(id);
+let activeProfileName = null;
 
 const number = (value) =>
   Number(value || 0).toLocaleString("en-US");
@@ -42,6 +43,42 @@ function installRankingStickyStyles() {
   const style = document.createElement("style");
 
   style.textContent = `
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .global-period-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .global-period-control select {
+      min-width: 118px;
+      padding: 9px 30px 9px 12px;
+      border: 1px solid rgba(132,149,179,0.25);
+      border-radius: 8px;
+      background: #111f35;
+      color: var(--text, #edf3ff);
+      font: inherit;
+      font-size: 12px;
+      letter-spacing: normal;
+      cursor: pointer;
+    }
+
+    @media (max-width: 760px) {
+      .topbar-right { gap: 10px; }
+      .global-period-control { gap: 6px; }
+      .global-period-control > span { display: none; }
+    }
+
     .leaderboard-panel .leaderboard-heading {
       position: sticky;
       top: 0;
@@ -841,7 +878,27 @@ if ($("sort-filter")) {
 }
 
 if ($("ranking-period")) {
-  $("ranking-period").addEventListener("change", renderRankings);
+  // Always start with the 12 hour comparison window.
+  $("ranking-period").value = "12h";
+
+  $("ranking-period").addEventListener("change", () => {
+    renderRankings();
+
+    if (activeProfileName) {
+      const historyRecord = getHistoryRecord(activeProfileName);
+      const selectedPeriod = getSelectedPeriod();
+      const periodChanges = historyRecord?.changes?.[selectedPeriod] || {};
+
+      setText(
+        "profile-levels-gained",
+        periodChanges.level === null || periodChanges.level === undefined
+          ? "—"
+          : `${periodChanges.level > 0 ? "+" : ""}${number(periodChanges.level)}`
+      );
+
+      renderProfileCharts(historyRecord, selectedPeriod);
+    }
+  });
 }
 
 /* =========================================
@@ -941,7 +998,7 @@ function renderProfileLineChart(id, chartPoints, valueIndex, options = {}) {
 
   element.innerHTML = `
     <svg viewBox="0 0 ${width} ${height}" role="img"
-      aria-label="${escapeHTML(options.label || "Character progression")} over the last 30 days">
+      aria-label="${escapeHTML(options.label || "Character progression")} for ${escapeHTML(options.periodLabel || "the selected period")}">
       ${grid}
       <polyline points="${line}" fill="none"
         stroke="${options.color || "#36c9e8"}"
@@ -954,30 +1011,60 @@ function renderProfileLineChart(id, chartPoints, valueIndex, options = {}) {
   `;
 }
 
-function renderProfileCharts(historyRecord) {
-  const points = historyRecord?.chartPoints || [];
+function renderProfileCharts(historyRecord, period = getSelectedPeriod()) {
+  const allPoints = historyRecord?.chartPoints || [];
+  const periodDurations = {
+    "12h": 12 * 60 * 60,
+    "24h": 24 * 60 * 60,
+    "7d": 7 * 24 * 60 * 60,
+    "30d": 30 * 24 * 60 * 60
+  };
+  const periodLabels = {
+    "12h": "the last 12 hours",
+    "24h": "the last 24 hours",
+    "7d": "the last 7 days",
+    "30d": "the last 30 days",
+    "all": "all available history (up to 30 days)"
+  };
+
+  const latestTimestamp = allPoints.reduce(
+    (latest, point) => Math.max(latest, Number(point[0]) || 0),
+    0
+  );
+  const duration = periodDurations[period];
+  const points = duration
+    ? allPoints.filter(point => Number(point[0]) >= latestTimestamp - duration)
+    : allPoints;
+  const periodLabel = periodLabels[period] || periodLabels["12h"];
 
   if (!points.length) {
-    const message = historyRecord?.historyPoints
-      ? "No chart data available. Run the updated data collection workflow."
-      : "No historical data available.";
+    const message = allPoints.length
+      ? `No chart data available for ${periodLabel}.`
+      : historyRecord?.historyPoints
+        ? "No chart data available. Run the updated data collection workflow."
+        : "No historical data available.";
     showChartPlaceholder("profile-level-chart", message);
     showChartPlaceholder("profile-exp-chart", message);
     showChartPlaceholder("profile-rank-chart", message);
     return;
   }
 
+  const chartOptions = { periodLabel };
+
   renderProfileLineChart("profile-level-chart", points, 1, {
+    ...chartOptions,
     label: "Level history",
     color: "#36c9e8"
   });
 
   renderProfileLineChart("profile-exp-chart", points, 2, {
+    ...chartOptions,
     label: "EXP gained",
     color: "#9a7bff"
   });
 
   renderProfileLineChart("profile-rank-chart", points, 3, {
+    ...chartOptions,
     label: "World rank history",
     color: "#5488ff"
   });
@@ -989,6 +1076,8 @@ function openPlayerProfile(name) {
   );
 
   if (!player) return;
+
+  activeProfileName = player.name;
 
   const current = getPlayerCurrent(player);
   const historyRecord = getHistoryRecord(player.name);
@@ -1107,6 +1196,8 @@ if ($("ranking-body")) {
 ========================================= */
 
 function showDashboard() {
+  activeProfileName = null;
+
   if ($("dashboard-view")) {
     $("dashboard-view").hidden = false;
   }
