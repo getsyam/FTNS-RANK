@@ -456,33 +456,6 @@ function getPlayerChange(player, metric, period = getSelectedPeriod()) {
   return periodChanges[metric] ?? null;
 }
 
-function normalizeRankings(data) {
-  let rankings = [];
-
-  if (Array.isArray(data)) {
-    rankings = data;
-  } else {
-    rankings =
-      data.rankings ||
-      data.players ||
-      data.data ||
-      [];
-  }
-
-  if (!Array.isArray(rankings)) return [];
-
-  return rankings.map((player, index) => {
-    const name = player.name || player.username || player.character || "";
-
-    return {
-      ...player,
-      name: String(name),
-      job: player.job || player.job_name || player.class || "—",
-      rank: player.rank ?? index + 1
-    };
-  }).filter(player => player.name);
-}
-
 async function loadRankings() {
   const tbody = $("ranking-body");
 
@@ -551,6 +524,33 @@ async function loadRankings() {
     setText("record-count", "0 RECORDS");
     setText("showing", "Rankings unavailable");
   }
+}
+
+function normalizeRankings(data) {
+  let rankings = [];
+
+  if (Array.isArray(data)) {
+    rankings = data;
+  } else {
+    rankings =
+      data.rankings ||
+      data.players ||
+      data.data ||
+      [];
+  }
+
+  if (!Array.isArray(rankings)) return [];
+
+  return rankings.map((player, index) => {
+    const name = player.name || player.username || player.character || "";
+
+    return {
+      ...player,
+      name: String(name),
+      job: player.job || player.job_name || player.class || "—",
+      rank: player.rank ?? index + 1
+    };
+  }).filter(player => player.name);
 }
 
 /* =========================================
@@ -660,7 +660,6 @@ function getFilteredRankings() {
     const job = String(player.job || "");
 
     const matchesSearch = name.includes(search);
-
     const playerClass = getClassFromJob(job);
 
     const matchesClass =
@@ -707,28 +706,12 @@ function createRankingRow(player) {
   return `
     <tr data-player-name="${escapeHTML(player.name)}">
       <td>${number(current.rank)}</td>
-
-      <td>
-        <strong>${escapeHTML(player.name)}</strong>
-      </td>
-
+      <td><strong>${escapeHTML(player.name)}</strong></td>
       <td>${escapeHTML(player.job)}</td>
-
-      <td>
-        ${formatMetric(player, "level", current.level)}
-      </td>
-
-      <td>
-        ${formatMetric(player, "fame", current.fame)}
-      </td>
-
-      <td>
-        ${formatMetric(player, "quests", current.quests)}
-      </td>
-
-      <td>
-        ${formatMetric(player, "cards", current.cards)}
-      </td>
+      <td>${formatMetric(player, "level", current.level)}</td>
+      <td>${formatMetric(player, "fame", current.fame)}</td>
+      <td>${formatMetric(player, "quests", current.quests)}</td>
+      <td>${formatMetric(player, "cards", current.cards)}</td>
     </tr>
   `;
 }
@@ -792,9 +775,10 @@ function loadMoreRankings() {
     visibleRankings + RANKING_BATCH_SIZE
   );
 
-  const html = nextBatch.map(createRankingRow).join("");
-
-  tbody.insertAdjacentHTML("beforeend", html);
+  tbody.insertAdjacentHTML(
+    "beforeend",
+    nextBatch.map(createRankingRow).join("")
+  );
 
   visibleRankings += nextBatch.length;
 
@@ -878,6 +862,7 @@ function showChartPlaceholder(id, message) {
     context.font = "12px sans-serif";
     context.fillStyle = "#8495b3";
     context.textAlign = "center";
+
     context.fillText(
       message,
       element.width / 2,
@@ -898,9 +883,9 @@ function openPlayerProfile(name) {
   if (!player) return;
 
   const current = getPlayerCurrent(player);
-  const history = getHistoryRecord(player.name);
+  const historyRecord = getHistoryRecord(player.name);
   const selectedPeriod = getSelectedPeriod();
-  const periodChanges = history?.changes?.[selectedPeriod] || {};
+  const periodChanges = historyRecord?.changes?.[selectedPeriod] || {};
 
   const initials = player.name
     .split(/[\s_-]+/)
@@ -919,8 +904,8 @@ function openPlayerProfile(name) {
 
   setText(
     "profile-average-exp",
-    history?.avg_exp_per_day
-      ? number(history.avg_exp_per_day)
+    historyRecord?.avg_exp_per_day
+      ? number(historyRecord.avg_exp_per_day)
       : "—"
   );
 
@@ -937,19 +922,19 @@ function openPlayerProfile(name) {
 
   setText(
     "profile-days",
-    history?.historyPoints
-      ? `${number(history.historyPoints)} history points`
+    historyRecord?.historyPoints
+      ? `${number(historyRecord.historyPoints)} history points`
       : "—"
   );
 
   setText(
     "profile-first-seen",
-    history?.firstSeen || "—"
+    historyRecord?.firstSeen || "—"
   );
 
   setText(
     "profile-last-active",
-    history?.lastActive || "—"
+    historyRecord?.lastActive || "—"
   );
 
   setText(
@@ -957,7 +942,7 @@ function openPlayerProfile(name) {
     historyUpdated || "—"
   );
 
-  const chartMessage = history?.historyPoints
+  const chartMessage = historyRecord?.historyPoints
     ? "Detailed chart data is not included in this dataset."
     : "No historical data available.";
 
@@ -965,12 +950,26 @@ function openPlayerProfile(name) {
   showChartPlaceholder("profile-exp-chart", chartMessage);
   showChartPlaceholder("profile-rank-chart", chartMessage);
 
+  // Show the profile section.
   if ($("dashboard-view")) {
     $("dashboard-view").hidden = true;
   }
 
   if ($("player-profile")) {
     $("player-profile").hidden = false;
+  }
+
+  // IMPORTANT: reveal the actual profile content.
+  if ($("profile-content")) {
+    $("profile-content").hidden = false;
+  }
+
+  if ($("profile-loading")) {
+    $("profile-loading").hidden = true;
+  }
+
+  if ($("profile-error")) {
+    $("profile-error").hidden = true;
   }
 
   setText("page-title", player.name);
@@ -1012,6 +1011,19 @@ function showDashboard() {
 
   if ($("player-profile")) {
     $("player-profile").hidden = true;
+  }
+
+  // Hide profile content when returning to dashboard.
+  if ($("profile-content")) {
+    $("profile-content").hidden = true;
+  }
+
+  if ($("profile-loading")) {
+    $("profile-loading").hidden = true;
+  }
+
+  if ($("profile-error")) {
+    $("profile-error").hidden = true;
   }
 
   setText("page-title", "Server Overview");
