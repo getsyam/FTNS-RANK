@@ -1,7 +1,7 @@
 
 /* =========================================
    FTNS — FANTASIA OBSERVATORY
-   Dashboard + Sticky Infinite Rankings
+   Dashboard + Historical Character Rankings
 ========================================= */
 
 const DATA = "./data";
@@ -28,6 +28,11 @@ const escapeHTML = (value) =>
     '"': "&quot;",
     "'": "&#39;"
   })[char]);
+
+function setText(id, value) {
+  const element = $(id);
+  if (element) element.textContent = value;
+}
 
 /* =========================================
    STICKY RANKINGS HEADER
@@ -68,6 +73,33 @@ function installRankingStickyStyles() {
       background: #192944;
     }
 
+    .leaderboard-panel tbody tr[data-player-name] {
+      cursor: pointer;
+    }
+
+    .leaderboard-panel tbody tr[data-player-name]:hover {
+      background: rgba(84, 136, 255, 0.08);
+    }
+
+    .ranking-delta {
+      display: inline-block;
+      margin-left: 5px;
+      font-size: 0.78em;
+      white-space: nowrap;
+    }
+
+    .ranking-delta.positive {
+      color: #45d6a0;
+    }
+
+    .ranking-delta.negative {
+      color: #ff7777;
+    }
+
+    .ranking-delta.neutral {
+      color: #8495b3;
+    }
+
     @media (max-width: 760px) {
       .leaderboard-panel .table-wrapper {
         overflow-x: auto;
@@ -77,7 +109,6 @@ function installRankingStickyStyles() {
   `;
 
   document.head.appendChild(style);
-
   updateRankingStickyOffsets();
 
   window.addEventListener("resize", updateRankingStickyOffsets);
@@ -159,17 +190,9 @@ function renderOverview(activity, levels, classes, snapshot) {
     0
   );
 
-  if ($("total-characters")) {
-    $("total-characters").textContent = number(totalCharacters);
-  }
-
-  if ($("mini-ranked")) {
-    $("mini-ranked").textContent = number(totalCharacters);
-  }
-
-  if ($("level-total")) {
-    $("level-total").textContent = shortNumber(totalCharacters);
-  }
+  setText("total-characters", number(totalCharacters));
+  setText("mini-ranked", number(totalCharacters));
+  setText("level-total", shortNumber(totalCharacters));
 
   let highestLevel = 0;
 
@@ -180,44 +203,29 @@ function renderOverview(activity, levels, classes, snapshot) {
     }
   });
 
-  if ($("highest-level")) {
-    $("highest-level").textContent =
-      highestLevel ? `${highestLevel} bracket` : "—";
-  }
+  setText(
+    "highest-level",
+    highestLevel ? `${highestLevel} bracket` : "—"
+  );
 
-  if ($("mini-level")) {
-    $("mini-level").textContent =
-      highestLevel ? `${highestLevel} bracket` : "—";
-  }
+  setText(
+    "mini-level",
+    highestLevel ? `${highestLevel} bracket` : "—"
+  );
 
-  if ($("active-players")) {
-    $("active-players").textContent =
-      number(activity.active_count);
-  }
-
-  if ($("mini-new")) {
-    $("mini-new").textContent =
-      number(activity.new_count);
-  }
+  setText("active-players", number(activity.active_count));
+  setText("mini-new", number(activity.new_count));
 
   renderLevelDistribution(levels);
   renderClassDistribution(classes);
   renderActivity(activity);
 
-  if ($("updated-label")) {
-    $("updated-label").textContent =
-      snapshot.min && snapshot.max
-        ? `SNAPSHOTS: ${snapshot.min} — ${snapshot.max}`
-        : "DATA UPDATED";
-  }
-
-  if ($("total-guilds")) {
-    $("total-guilds").textContent = "—";
-  }
-
-  if ($("mini-guilds")) {
-    $("mini-guilds").textContent = "—";
-  }
+  setText(
+    "updated-label",
+    snapshot.min && snapshot.max
+      ? `SNAPSHOTS: ${snapshot.min} — ${snapshot.max}`
+      : "DATA UPDATED"
+  );
 }
 
 /* =========================================
@@ -283,10 +291,10 @@ function renderLevelDistribution(data) {
     `).join("");
   }
 
-  if ($("level-note")) {
-    $("level-note").textContent =
-      `${number(total)} characters across all level ranges.`;
-  }
+  setText(
+    "level-note",
+    `${number(total)} characters across all level ranges.`
+  );
 }
 
 /* =========================================
@@ -364,11 +372,7 @@ function renderActivity(data) {
     bars.innerHTML = "";
     labels.innerHTML = "";
 
-    if ($("activity-note")) {
-      $("activity-note").textContent =
-        "No activity data available.";
-    }
-
+    setText("activity-note", "No activity data available.");
     return;
   }
 
@@ -393,24 +397,91 @@ function renderActivity(data) {
     <span>${escapeHTML(point.label)}</span>
   `).join("");
 
-  if ($("activity-note")) {
-    $("activity-note").textContent =
-      `${points.length} activity snapshots recorded.`;
-  }
+  setText(
+    "activity-note",
+    `${points.length} activity snapshots recorded.`
+  );
 }
 
 /* =========================================
    CHARACTER RANKINGS
-   50 characters per batch
 ========================================= */
 
 const RANKING_BATCH_SIZE = 50;
 const RANKING_SCROLL_THRESHOLD = 250;
 
+const VALID_PERIODS = ["12h", "24h", "7d", "30d", "all"];
+
 let allRankings = [];
 let filteredRankings = [];
 let visibleRankings = 0;
 let isAppendingRankings = false;
+let playerHistory = {};
+let historyUpdated = "";
+let rankingScrollScheduled = false;
+
+function getSelectedPeriod() {
+  const selected = $("ranking-period")?.value || "12h";
+
+  return VALID_PERIODS.includes(selected)
+    ? selected
+    : "12h";
+}
+
+function getHistoryRecord(name) {
+  if (!name) return null;
+
+  return playerHistory[String(name).toLowerCase()] || null;
+}
+
+function getPlayerCurrent(player) {
+  const history = getHistoryRecord(player.name);
+  const historicalCurrent = history?.current || {};
+
+  return {
+    rank: player.rank ?? historicalCurrent.rank ?? null,
+    level: historicalCurrent.level ?? player.level ?? 0,
+    fame: historicalCurrent.fame ?? player.fame ?? 0,
+    quests: historicalCurrent.quests ?? player.quests ?? 0,
+    cards: historicalCurrent.cards ?? player.cards ?? 0,
+    experience: player.experience ?? player.exp ?? historicalCurrent.exp ?? 0
+  };
+}
+
+function getPlayerChange(player, metric, period = getSelectedPeriod()) {
+  const history = getHistoryRecord(player.name);
+  const changes = history?.changes || {};
+  const periodChanges = changes[period] || {};
+
+  return periodChanges[metric] ?? null;
+}
+
+function normalizeRankings(data) {
+  let rankings = [];
+
+  if (Array.isArray(data)) {
+    rankings = data;
+  } else {
+    rankings =
+      data.rankings ||
+      data.players ||
+      data.data ||
+      [];
+  }
+
+  if (!Array.isArray(rankings)) return [];
+
+  return rankings.map((player, index) => {
+    const name = player.name || player.username || player.character || "";
+
+    return {
+      ...player,
+      name: String(name),
+      job: player.job || player.job_name || player.class || "—",
+      rank: player.rank ?? index + 1
+    };
+  }).filter(player => player.name);
+}
 
 async function loadRankings() {
   const tbody = $("ranking-body");
@@ -418,26 +489,48 @@ async function loadRankings() {
   if (!tbody) return;
 
   tbody.innerHTML = `
-    <tr><td colspan="6">Loading character rankings...</td></tr>
+    <tr><td colspan="7">Loading character rankings...</td></tr>
   `;
 
   try {
-    const response = await fetch("./data.json", {
-      cache: "no-store"
-    });
+    const [rankingResponse, historyResponse] = await Promise.all([
+      fetch("./data.json", { cache: "no-store" }),
+      fetch("./player-history.json", { cache: "no-store" })
+    ]);
 
-    if (!response.ok) {
-      throw new Error(`data.json returned HTTP ${response.status}`);
+    if (!rankingResponse.ok) {
+      throw new Error(`data.json returned HTTP ${rankingResponse.status}`);
     }
 
-    const data = await response.json();
+    const rankingData = await rankingResponse.json();
 
-    allRankings = Array.isArray(data)
-      ? data
-      : data.rankings || data.players || data.data || [];
+    allRankings = normalizeRankings(rankingData);
 
-    if (!Array.isArray(allRankings) || !allRankings.length) {
+    if (!allRankings.length) {
       throw new Error("No character records found in data.json");
+    }
+
+    playerHistory = {};
+    historyUpdated = "";
+
+    if (historyResponse.ok) {
+      const historyData = await historyResponse.json();
+
+      const players = historyData.players || {};
+
+      Object.entries(players).forEach(([name, record]) => {
+        playerHistory[name.toLowerCase()] = record;
+      });
+
+      historyUpdated = historyData.lastUpdated || "";
+
+      console.log(
+        `Loaded history for ${Object.keys(playerHistory).length} characters.`
+      );
+    } else {
+      console.warn(
+        "player-history.json is not available yet. Showing current rankings without historical changes."
+      );
     }
 
     console.log(`Loaded ${allRankings.length} character records.`);
@@ -449,67 +542,157 @@ async function loadRankings() {
 
     tbody.innerHTML = `
       <tr>
-        <td colspan="6">
+        <td colspan="7">
           Unable to load character rankings. Check data.json.
         </td>
       </tr>
     `;
 
-    if ($("record-count")) {
-      $("record-count").textContent = "0 RECORDS";
+    setText("record-count", "0 RECORDS");
+    setText("showing", "Rankings unavailable");
+  }
+}
+
+/* =========================================
+   DELTA DISPLAY
+========================================= */
+
+function formatDelta(value, metric) {
+  if (value === null || value === undefined || value === "") {
+    return `<span class="ranking-delta neutral">—</span>`;
+  }
+
+  const delta = Number(value);
+
+  if (!Number.isFinite(delta) || delta === 0) {
+    return `<span class="ranking-delta neutral">—</span>`;
+  }
+
+  if (metric === "rank") {
+    if (delta < 0) {
+      return `
+        <span class="ranking-delta positive">
+          ↑${number(Math.abs(delta))}
+        </span>
+      `;
     }
 
-    if ($("showing")) {
-      $("showing").textContent = "Rankings unavailable";
-    }
+    return `
+      <span class="ranking-delta negative">
+        ↓${number(delta)}
+      </span>
+    `;
   }
+
+  const cssClass = delta > 0 ? "positive" : "negative";
+  const sign = delta > 0 ? "+" : "";
+
+  return `
+    <span class="ranking-delta ${cssClass}">
+      ${sign}${number(delta)}
+    </span>
+  `;
+}
+
+function formatMetric(player, metric, displayValue) {
+  const change = getPlayerChange(player, metric);
+
+  return `
+    ${number(displayValue)}
+    ${formatDelta(change, metric)}
+  `;
 }
 
 /* =========================================
    FILTER AND SORT
 ========================================= */
 
+function getClassFromJob(job) {
+  const value = String(job || "").toLowerCase();
+
+  if (value === "beginner") return "Beginner";
+
+  if (
+    value.includes("warrior") ||
+    ["fighter", "page", "spearman", "crusader", "white knight", "dragon knight", "hero", "paladin", "dark knight"].includes(value)
+  ) {
+    return "Warrior";
+  }
+
+  if (
+    value.includes("magician") ||
+    ["wizard", "cleric", "mage", "bishop", "arch mage"].includes(value)
+  ) {
+    return "Magician";
+  }
+
+  if (
+    value.includes("archer") ||
+    ["hunter", "crossbowman", "ranger", "sniper", "bowmaster", "marksman"].includes(value)
+  ) {
+    return "Archer";
+  }
+
+  if (
+    value.includes("thief") ||
+    ["assassin", "bandit", "hermit", "chief bandit", "night lord", "shadower"].includes(value)
+  ) {
+    return "Thief";
+  }
+
+  if (
+    value.includes("pirate") ||
+    ["brawler", "gunslinger", "marauder", "outlaw", "buccaneer", "corsair"].includes(value)
+  ) {
+    return "Pirate";
+  }
+
+  return value;
+}
+
 function getFilteredRankings() {
   const search = ($("search")?.value || "").trim().toLowerCase();
   const classFilter = $("class-filter")?.value || "";
-  const sortFilter = $("sort-filter")?.value || "";
+  const sortFilter = ($("sort-filter")?.value || "rank").toLowerCase();
 
   let filtered = allRankings.filter(player => {
     const name = String(player.name || "").toLowerCase();
-    const job = String(player.job || player.job_name || "");
+    const job = String(player.job || "");
 
     const matchesSearch = name.includes(search);
+
+    const playerClass = getClassFromJob(job);
 
     const matchesClass =
       !classFilter ||
       classFilter.toLowerCase() === "all" ||
+      playerClass.toLowerCase() === classFilter.toLowerCase() ||
       job.toLowerCase() === classFilter.toLowerCase();
 
     return matchesSearch && matchesClass;
   });
 
-  const sortOptions = {
+  const sortKeys = {
     rank: "rank",
     level: "level",
-    exp: "experience",
-    experience: "experience",
-    fame: "fame"
+    fame: "fame",
+    quests: "quests",
+    cards: "cards"
   };
 
-  const sortKey = sortOptions[sortFilter.toLowerCase()];
+  const sortKey = sortKeys[sortFilter] || "rank";
 
-  if (sortKey) {
-    filtered.sort((a, b) => {
-      const difference =
-        Number(a[sortKey] || 0) - Number(b[sortKey] || 0);
+  filtered.sort((a, b) => {
+    const aValues = getPlayerCurrent(a);
+    const bValues = getPlayerCurrent(b);
 
-      return sortKey === "rank" ? difference : -difference;
-    });
-  } else {
-    filtered.sort((a, b) =>
-      Number(a.rank || 0) - Number(b.rank || 0)
-    );
-  }
+    const aValue = Number(aValues[sortKey] || 0);
+    const bValue = Number(bValues[sortKey] || 0);
+
+    return sortKey === "rank"
+      ? aValue - bValue
+      : bValue - aValue;
+  });
 
   return filtered;
 }
@@ -519,14 +702,33 @@ function getFilteredRankings() {
 ========================================= */
 
 function createRankingRow(player) {
+  const current = getPlayerCurrent(player);
+
   return `
-    <tr>
-      <td>${number(player.rank)}</td>
-      <td>${escapeHTML(player.name)}</td>
-      <td>${escapeHTML(player.job || player.job_name || "—")}</td>
-      <td>${number(player.level)}</td>
-      <td>${shortNumber(player.experience ?? player.exp)}</td>
-      <td>—</td>
+    <tr data-player-name="${escapeHTML(player.name)}">
+      <td>${number(current.rank)}</td>
+
+      <td>
+        <strong>${escapeHTML(player.name)}</strong>
+      </td>
+
+      <td>${escapeHTML(player.job)}</td>
+
+      <td>
+        ${formatMetric(player, "level", current.level)}
+      </td>
+
+      <td>
+        ${formatMetric(player, "fame", current.fame)}
+      </td>
+
+      <td>
+        ${formatMetric(player, "quests", current.quests)}
+      </td>
+
+      <td>
+        ${formatMetric(player, "cards", current.cards)}
+      </td>
     </tr>
   `;
 }
@@ -536,15 +738,15 @@ function createRankingRow(player) {
 ========================================= */
 
 function updateRankingCounter() {
-  if ($("record-count")) {
-    $("record-count").textContent =
-      `${number(filteredRankings.length)} RECORDS`;
-  }
+  setText(
+    "record-count",
+    `${number(filteredRankings.length)} RECORDS`
+  );
 
-  if ($("showing")) {
-    $("showing").textContent =
-      `Showing ${number(visibleRankings)} of ${number(filteredRankings.length)} characters`;
-  }
+  setText(
+    "showing",
+    `Showing ${number(visibleRankings)} of ${number(filteredRankings.length)} characters`
+  );
 }
 
 /* =========================================
@@ -563,7 +765,7 @@ function renderRankings() {
 
   if (!filteredRankings.length) {
     tbody.innerHTML = `
-      <tr><td colspan="6">No matching characters found.</td></tr>
+      <tr><td colspan="7">No matching characters found.</td></tr>
     `;
 
     updateRankingCounter();
@@ -599,16 +801,11 @@ function loadMoreRankings() {
   updateRankingCounter();
 
   isAppendingRankings = false;
-
-  // No automatic recursive loading here.
-  // The next batch waits for the user's scroll.
 }
 
 /* =========================================
    SCROLL TO LOAD MORE
 ========================================= */
-
-let rankingScrollScheduled = false;
 
 function checkRankingScroll() {
   if (visibleRankings >= filteredRankings.length) return;
@@ -659,6 +856,151 @@ if ($("sort-filter")) {
   $("sort-filter").addEventListener("change", renderRankings);
 }
 
+if ($("ranking-period")) {
+  $("ranking-period").addEventListener("change", renderRankings);
+}
+
+/* =========================================
+   CHARACTER PROFILE
+========================================= */
+
+function showChartPlaceholder(id, message) {
+  const element = $(id);
+
+  if (!element) return;
+
+  if (element.tagName.toLowerCase() === "canvas") {
+    const context = element.getContext("2d");
+
+    if (!context) return;
+
+    context.clearRect(0, 0, element.width, element.height);
+    context.font = "12px sans-serif";
+    context.fillStyle = "#8495b3";
+    context.textAlign = "center";
+    context.fillText(
+      message,
+      element.width / 2,
+      element.height / 2
+    );
+
+    return;
+  }
+
+  element.textContent = message;
+}
+
+function openPlayerProfile(name) {
+  const player = allRankings.find(
+    item => item.name.toLowerCase() === String(name).toLowerCase()
+  );
+
+  if (!player) return;
+
+  const current = getPlayerCurrent(player);
+  const history = getHistoryRecord(player.name);
+  const selectedPeriod = getSelectedPeriod();
+  const periodChanges = history?.changes?.[selectedPeriod] || {};
+
+  const initials = player.name
+    .split(/[\s_-]+/)
+    .map(part => part.charAt(0))
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
+  setText("profile-avatar", initials);
+  setText("profile-name", player.name);
+  setText("profile-job", player.job);
+
+  setText("profile-rank", number(current.rank));
+  setText("profile-level", number(current.level));
+  setText("profile-exp", current.experience ? number(current.experience) : "—");
+
+  setText(
+    "profile-average-exp",
+    history?.avg_exp_per_day
+      ? number(history.avg_exp_per_day)
+      : "—"
+  );
+
+  setText(
+    "profile-levels-gained",
+    periodChanges.level === null || periodChanges.level === undefined
+      ? "—"
+      : `${periodChanges.level > 0 ? "+" : ""}${number(periodChanges.level)}`
+  );
+
+  setText("profile-fame", number(current.fame));
+  setText("profile-quests", number(current.quests));
+  setText("profile-cards", number(current.cards));
+
+  setText(
+    "profile-days",
+    history?.historyPoints
+      ? `${number(history.historyPoints)} history points`
+      : "—"
+  );
+
+  setText(
+    "profile-first-seen",
+    history?.firstSeen || "—"
+  );
+
+  setText(
+    "profile-last-active",
+    history?.lastActive || "—"
+  );
+
+  setText(
+    "profile-updated",
+    historyUpdated || "—"
+  );
+
+  const chartMessage = history?.historyPoints
+    ? "Detailed chart data is not included in this dataset."
+    : "No historical data available.";
+
+  showChartPlaceholder("profile-level-chart", chartMessage);
+  showChartPlaceholder("profile-exp-chart", chartMessage);
+  showChartPlaceholder("profile-rank-chart", chartMessage);
+
+  if ($("dashboard-view")) {
+    $("dashboard-view").hidden = true;
+  }
+
+  if ($("player-profile")) {
+    $("player-profile").hidden = false;
+  }
+
+  setText("page-title", player.name);
+
+  history.pushState(
+    { profile: player.name },
+    "",
+    `#player/${encodeURIComponent(player.name)}`
+  );
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+/* =========================================
+   RANKING ROW CLICK
+========================================= */
+
+if ($("ranking-body")) {
+  $("ranking-body").addEventListener("click", event => {
+    const row = event.target.closest("tr[data-player-name]");
+
+    if (!row) return;
+
+    openPlayerProfile(row.dataset.playerName);
+  });
+}
+
 /* =========================================
    DASHBOARD NAVIGATION
 ========================================= */
@@ -672,9 +1014,7 @@ function showDashboard() {
     $("player-profile").hidden = true;
   }
 
-  if ($("page-title")) {
-    $("page-title").textContent = "Server Overview";
-  }
+  setText("page-title", "Server Overview");
 
   history.pushState({}, "", "#overview");
 
