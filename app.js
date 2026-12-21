@@ -192,6 +192,52 @@ function installRankingStickyStyles() {
         overflow-y: visible;
       }
     }
+
+    .progression-stats {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    #activity.dashboard-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .level-class-filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 5px;
+      max-width: 100%;
+    }
+
+    .level-class-filters button {
+      border: 1px solid rgba(132,149,179,0.22);
+      border-radius: 6px;
+      padding: 6px 8px;
+      background: rgba(17,31,53,0.55);
+      color: var(--muted, #8495b3);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      cursor: pointer;
+    }
+
+    .level-class-filters button.active {
+      color: #fff;
+      border-color: rgba(84,136,255,.65);
+      background: rgba(84,136,255,.18);
+    }
+
+    @media (max-width: 1100px) {
+      .progression-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .level-class-filters { justify-content: flex-start; }
+    }
+
+    @media (max-width: 760px) {
+      .progression-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #activity.dashboard-grid { grid-template-columns: 1fr; }
+    }
   `;
 
   document.head.appendChild(style);
@@ -318,69 +364,115 @@ function renderOverview(activity, levels, classes, snapshot) {
    LEVEL DISTRIBUTION
 ========================================= */
 
-function renderLevelDistribution(data) {
-  const counts = data.counts || [];
-  const labels = data.labels || [];
-
+function renderLevelDistribution(data, classFilter = "all") {
   const groups = [
     { label: "Level 1–50", min: 1, max: 50, color: "#5488ff" },
     { label: "Level 51–100", min: 51, max: 100, color: "#36c9e8" },
     { label: "Level 101–150", min: 101, max: 150, color: "#9a7bff" },
-    { label: "Level 151–200", min: 151, max: 200, color: "#e47bc3" }
+    { label: "Level 151+", min: 151, max: 999, color: "#e47bc3" }
   ];
 
-  const values = groups.map(group => {
-    return counts.reduce((sum, count, index) => {
-      const start = Number(
-        String(labels[index] || "").split(/[–-]/)[0]
-      );
+  let values;
+  if (allRankings.length) {
+    const selectedPlayers = classFilter === "all"
+      ? allRankings
+      : allRankings.filter(player => getClassFromJob(player.job) === classFilter);
+    values = groups.map(group => selectedPlayers.filter(player => {
+      const level = Number(getPlayerCurrent(player).level || player.level || 0);
+      return level >= group.min && level <= group.max;
+    }).length);
+  } else {
+    const counts = data.counts || [];
+    const labels = data.labels || [];
+    values = groups.map(group => counts.reduce((sum, count, index) => {
+      const start = Number(String(labels[index] || "").split(/[–-]/)[0]);
+      return start >= group.min && start <= group.max ? sum + Number(count || 0) : sum;
+    }, 0));
+  }
 
-      return start >= group.min && start <= group.max
-        ? sum + Number(count || 0)
-        : sum;
-    }, 0);
-  });
-
-  const total = values.reduce(
-    (sum, value) => sum + value,
-    0
-  );
-
+  const total = values.reduce((sum, value) => sum + value, 0);
   let current = 0;
-
   const gradient = groups.map((group, index) => {
     const start = current;
-
-    current += total
-      ? values[index] / total * 100
-      : 0;
-
+    current += total ? values[index] / total * 100 : 0;
     return `${group.color} ${start}% ${current}%`;
   });
 
   const donut = $("level-donut");
-
-  if (donut) {
-    donut.style.background =
-      `conic-gradient(${gradient.join(", ")})`;
-  }
+  if (donut) donut.style.background = `conic-gradient(${gradient.join(", ")})`;
 
   const legend = $("level-legend");
-
   if (legend) {
     legend.innerHTML = groups.map((group, index) => `
-      <div>
-        <i style="background:${group.color}"></i>
-        <span>${group.label}</span>
-        <b>${number(values[index])}</b>
-      </div>
+      <div><i style="background:${group.color}"></i><span>${group.label}</span><b>${number(values[index])}</b></div>
     `).join("");
   }
 
-  setText(
-    "level-note",
-    `${number(total)} characters across all level ranges.`
-  );
+  setText("level-total", shortNumber(total));
+  setText("level-note", `${number(total)} characters${classFilter === "all" ? "" : ` in ${classFilter}`} across all level ranges.`);
+}
+
+function installLevelClassFilters() {
+  const container = $("level-class-filters");
+  if (!container) return;
+  container.addEventListener("click", event => {
+    const button = event.target.closest("button[data-level-class]");
+    if (!button) return;
+    container.querySelectorAll("button").forEach(item => item.classList.toggle("active", item === button));
+    renderLevelDistribution({}, button.dataset.levelClass || "all");
+  });
+}
+
+function parseFirstSeen(value) {
+  if (!value) return NaN;
+  const raw = String(value);
+  const normalized = raw.replace(/_(\d{2})-(\d{2})-(\d{2})$/, "T$1:$2:$3Z").replace(/_(\d{2})-(\d{2})$/, "T$1:$2:00Z");
+  const parsed = Date.parse(normalized);
+  return Number.isFinite(parsed) ? parsed : Date.parse(raw);
+}
+
+function renderProgressionCards() {
+  const period = getSelectedPeriod();
+  const durations = { "12h": 12 * 3600000, "24h": 24 * 3600000, "7d": 7 * 86400000, "30d": 30 * 86400000, "all": Infinity };
+  const cutoff = Date.now() - durations[period];
+  const totals = { level: 0, fame: 0, quests: 0, cards: 0, exp: 0 };
+  let newPlayers = 0;
+  let foundPeriodData = false;
+  let foundExpData = false;
+
+  Object.values(playerHistory).forEach(record => {
+    const firstSeen = parseFirstSeen(record.firstSeen);
+    if (Number.isFinite(firstSeen) && firstSeen >= cutoff) newPlayers++;
+    const changes = record.changes?.[period];
+    if (changes) {
+      ["level", "fame", "quests", "cards"].forEach(metric => {
+        const value = changes[metric];
+        if (value !== null && value !== undefined && Number.isFinite(Number(value))) {
+          totals[metric] += Number(value);
+          foundPeriodData = true;
+        }
+      });
+    }
+
+    // chartPoints store [Unix timestamp, level, EXP gained, rank].
+    // Sum the recorded EXP gains inside the selected comparison window.
+    const chartPoints = Array.isArray(record.chartPoints) ? record.chartPoints : [];
+    chartPoints.forEach(point => {
+      const timestamp = Number(point[0]) * 1000;
+      const exp = Number(point[2]);
+      if (Number.isFinite(timestamp) && timestamp >= cutoff && Number.isFinite(exp)) {
+        totals.exp += exp;
+        foundExpData = true;
+      }
+    });
+  });
+
+  setText("progress-new-players", number(newPlayers));
+  setText("progress-levels", foundPeriodData ? number(totals.level) : "—");
+  setText("progress-exp", foundExpData ? number(totals.exp) : "—");
+  setText("progress-fame", foundPeriodData ? number(totals.fame) : "—");
+  setText("progress-quests", foundPeriodData ? number(totals.quests) : "—");
+  setText("progress-cards", foundPeriodData ? number(totals.cards) : "—");
 }
 
 /* =========================================
@@ -595,6 +687,8 @@ async function loadRankings() {
     console.log(`Loaded ${allRankings.length} character records.`);
 
     renderRankings();
+    renderProgressionCards();
+    renderLevelDistribution({}, "all");
 
   } catch (error) {
     console.error("Rankings loading failed:", error);
@@ -610,6 +704,29 @@ async function loadRankings() {
     setText("record-count", "0 RECORDS");
     setText("showing", "Rankings unavailable");
   }
+}
+
+const JOB_ID_NAMES = {
+  0: "Beginner", 100: "Warrior", 110: "Fighter", 111: "Crusader", 112: "Hero",
+  120: "Page", 121: "White Knight", 122: "Paladin", 130: "Spearman", 131: "Dragon Knight", 132: "Dark Knight",
+  200: "Magician", 210: "Fire Poison Wizard", 211: "Fire Poison Mage", 212: "Arch Mage (Fire Poison)",
+  220: "Ice Lightning Wizard", 221: "Ice Lightning Mage", 222: "Arch Mage (Ice Lightning)", 230: "Cleric", 231: "Priest", 232: "Bishop",
+  300: "Archer", 310: "Hunter", 311: "Ranger", 312: "Bowmaster", 320: "Crossbowman", 321: "Sniper", 322: "Marksman",
+  400: "Thief", 410: "Assassin", 411: "Hermit", 412: "Night Lord", 420: "Bandit", 421: "Chief Bandit", 422: "Shadower",
+  500: "Pirate", 510: "Brawler", 511: "Marauder", 512: "Buccaneer", 520: "Gunslinger", 521: "Outlaw", 522: "Corsair"
+};
+
+function resolveJobName(player) {
+  const candidates = [player.job_name, player.jobName, player.job, player.class_name, player.class];
+  for (const candidate of candidates) {
+    if (candidate === null || candidate === undefined || candidate === "") continue;
+    const numeric = Number(candidate);
+    if (Number.isFinite(numeric) && String(candidate).trim() !== "") {
+      return JOB_ID_NAMES[numeric] || `Job ${numeric}`;
+    }
+    return String(candidate);
+  }
+  return "—";
 }
 
 function normalizeRankings(data) {
@@ -633,7 +750,7 @@ function normalizeRankings(data) {
     return {
       ...player,
       name: String(name),
-      job: player.job || player.job_name || player.class || "—",
+      job: resolveJobName(player),
       rank: player.rank ?? index + 1
     };
   }).filter(player => player.name);
@@ -936,6 +1053,7 @@ if ($("ranking-period")) {
 
   $("ranking-period").addEventListener("change", () => {
     renderRankings();
+    renderProgressionCards();
 
     if (activeProfileName) {
       const historyRecord = getHistoryRecord(activeProfileName);
@@ -1137,14 +1255,6 @@ function openPlayerProfile(name) {
   const selectedPeriod = getSelectedPeriod();
   const periodChanges = historyRecord?.changes?.[selectedPeriod] || {};
 
-  const initials = player.name
-    .split(/[\s_-]+/)
-    .map(part => part.charAt(0))
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-
-  setText("profile-avatar", initials);
   setText("profile-name", player.name);
   setText("profile-job", player.job);
 
@@ -1392,6 +1502,7 @@ function updateSidebarClocks() {
 ========================================= */
 
 installRankingStickyStyles();
+installLevelClassFilters();
 updateSidebarClocks();
 setInterval(updateSidebarClocks, 1000);
 loadDashboard();

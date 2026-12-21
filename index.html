@@ -62,21 +62,36 @@
     </header>
 
     <div id="dashboard-view">
-      <section class="stats-grid">
+      <section class="stats-grid progression-stats">
         <article class="stat-card">
-          <div class="stat-top"><span>Total Characters</span><span class="stat-icon blue">♙</span></div>
-          <div class="stat-number" id="total-characters">—</div>
-          <div class="stat-foot">Ranked characters</div>
+          <div class="stat-top"><span>New Players</span><span class="stat-icon blue">✦</span></div>
+          <div class="stat-number" id="progress-new-players">—</div>
+          <div class="stat-foot">First seen in selected period</div>
         </article>
         <article class="stat-card">
-          <div class="stat-top"><span>Active Players</span><span class="stat-icon cyan">◉</span></div>
-          <div class="stat-number" id="active-players">—</div>
-          <div class="stat-foot">Activity overview</div>
+          <div class="stat-top"><span>Levels Gained</span><span class="stat-icon cyan">↗</span></div>
+          <div class="stat-number" id="progress-levels">—</div>
+          <div class="stat-foot">Across tracked characters</div>
         </article>
         <article class="stat-card">
-          <div class="stat-top"><span>Highest Level</span><span class="stat-icon purple">✦</span></div>
-          <div class="stat-number" id="highest-level">—</div>
-          <div class="stat-foot">Top character level</div>
+          <div class="stat-top"><span>Experience Gained</span><span class="stat-icon cyan">◈</span></div>
+          <div class="stat-number" id="progress-exp">—</div>
+          <div class="stat-foot">EXP gained in selected period</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Fame Earned</span><span class="stat-icon purple">★</span></div>
+          <div class="stat-number" id="progress-fame">—</div>
+          <div class="stat-foot">Total fame gained</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Quests Completed</span><span class="stat-icon blue">✓</span></div>
+          <div class="stat-number" id="progress-quests">—</div>
+          <div class="stat-foot">Total quests gained</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Cards Gained</span><span class="stat-icon cyan">▤</span></div>
+          <div class="stat-number" id="progress-cards">—</div>
+          <div class="stat-foot">Total cards gained</div>
         </article>
       </section>
 
@@ -109,6 +124,15 @@
             <div>
               <div class="panel-kicker">CHARACTER DATA</div>
               <h2>Level Distribution</h2>
+            </div>
+            <div class="level-class-filters" id="level-class-filters" aria-label="Filter level distribution by class">
+              <button type="button" class="active" data-level-class="all">ALL</button>
+              <button type="button" data-level-class="Beginner">BEGINNER</button>
+              <button type="button" data-level-class="Warrior">WARRIOR</button>
+              <button type="button" data-level-class="Magician">MAGICIAN</button>
+              <button type="button" data-level-class="Archer">ARCHER</button>
+              <button type="button" data-level-class="Thief">THIEF</button>
+              <button type="button" data-level-class="Pirate">PIRATE</button>
             </div>
           </div>
           <div class="distribution-visual">
@@ -230,7 +254,6 @@
       <div id="profile-content" hidden>
         <section class="panel profile-header">
           <div class="profile-identity">
-            <div class="profile-avatar" id="profile-avatar">?</div>
             <div>
               <div class="panel-kicker">CHARACTER PROFILE</div>
               <h1 id="profile-name">Character</h1>
