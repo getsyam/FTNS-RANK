@@ -209,19 +209,19 @@ function calculatePlayerHistory(data) {
   const latest = points[points.length - 1];
   const current = extractValues(latest);
 
-  // Latest progression change, ignoring world rank changes.
-  let lastStatChange = null;
-  for (let index = points.length - 1; index > 0; index--) {
-    const newer = points[index];
-    const older = points[index - 1];
-    const changed = ["level", "fame", "quests", "cards"].some(key =>
-      numericValue(newer[key]) !== numericValue(older[key])
-    ) || numericValue(newer.exp_gained) > 0;
-    if (changed) {
-      lastStatChange = new Date(newer.time).toISOString();
-      break;
-    }
+  // Current in-level EXP is the sum of recorded EXP gains since the
+  // latest observed level change. Use the full API history, not only
+  // the shortened chart window, so long level intervals are retained.
+  let levelStartIndex = points.length - 1;
+  while (levelStartIndex > 0 && Number(points[levelStartIndex - 1].level) === Number(latest.level)) {
+    levelStartIndex--;
   }
+  let currentLevelExp = 0;
+  for (let i = levelStartIndex; i < points.length; i++) {
+    const gained = numericValue(points[i].exp_gained);
+    if (gained !== null && gained > 0) currentLevelExp += gained;
+  }
+  current.exp = Math.floor(currentLevelExp);
 
   const changes = {};
 
@@ -285,7 +285,6 @@ function calculatePlayerHistory(data) {
     changes,
     firstSeen: points[0].timestamp,
     lastActive: data.last_active || null,
-    lastStatChange,
     lastHistoryPoint: latest.timestamp,
     historyPoints: points.length,
     chartPoints

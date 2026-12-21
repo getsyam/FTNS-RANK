@@ -203,6 +203,11 @@ function installRankingStickyStyles() {
     .ranking-delta.neutral {
       color: #8495b3;
     }
+    .ranking-exp-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; white-space: nowrap; }
+    .ranking-exp-progress { color: #e8f4ff; font-size: 12px; font-weight: 800; }
+    .ranking-exp-progress.muted { color: var(--muted); }
+    .ranking-exp-cell .ranking-delta { font-size: 10px; }
+
 
     @media (max-width: 760px) {
       .leaderboard-panel .table-wrapper {
@@ -698,6 +703,12 @@ function getHistoryRecord(name) {
   return playerHistory[String(name).toLowerCase()] || null;
 }
 
+const FANTASIA_EXP_TO_LEVEL = [
+  0,
+  15, 34, 57, 92, 135, 372, 560, 840, 1242, 1716, 2302, 3063, 3907, 4964, 6267, 7687, 9396, 11430, 13616, 16173, 19139, 22292, 25902, 30009, 34339, 39214, 44678, 50400, 56759, 63800, 71134, 79200, 88042, 97213, 107210, 118080, 129313, 141471, 154598, 168123, 182670, 198287, 214334, 231503, 249840, 268642, 288665, 309957, 331747, 354858, 374304, 394816, 416451, 439273, 463345, 488736, 515518, 543768, 573566, 604997, 638151, 673121, 710008, 748916, 789957, 833246, 878908, 927072, 977875, 1031463, 1084597, 1140480, 1199253, 1261068, 1326081, 1394460, 1466378, 1542020, 1621578, 1705257, 1793271, 1885844, 1983215, 2085632, 2193357, 2306667, 2425853, 2551218, 2683087, 2821796, 2967702, 3121178, 3282621, 3452443, 3631081, 3818994, 4016666, 4224604, 4443344, 4673448, 4915509, 5170149, 5438024, 5719824, 6016275, 6328141, 6656225, 7001375, 7364479, 7746474, 8148346, 8571132, 9015924, 9483870, 9976179, 10494123, 11039039, 11612337, 12215498, 12850083, 13517733, 14220175, 14959228, 15736803, 16554915, 17415683, 18321335, 19274218, 20276803, 21331688, 22441607, 23609440, 24838216, 26131123, 27491515, 28922926, 30429070, 32013860, 33681411, 35436057, 37282357, 39225110, 41269367, 43420443, 45683934, 48065728, 50572023, 53209341, 55984548, 58904870, 61823738, 64888849, 68107591, 71487731, 75037428, 78765257, 82680233, 86791825, 91109989, 95645183, 100408404, 105411205, 110665731, 116184744, 121981660, 128070578, 134466316, 141184451, 148241352, 155654228, 163441166, 171621175, 180214239, 189241364, 198724626, 208687237, 219153592, 230149334, 241701424, 253838198, 266589447, 279986486, 294062235, 308851304, 324390073, 340716789, 357871664, 375896968, 394837142, 414738908, 437466600, 461439770, 486726669, 513399290, 541533571, 571209611, 602511898, 635529549, 670356568,
+  0
+];
+
 function getPlayerCurrent(player) {
   const history = getHistoryRecord(player.name);
   const historicalCurrent = history?.current || {};
@@ -708,8 +719,20 @@ function getPlayerCurrent(player) {
     fame: historicalCurrent.fame ?? player.fame ?? 0,
     quests: historicalCurrent.quests ?? player.quests ?? 0,
     cards: historicalCurrent.cards ?? player.cards ?? 0,
-    experience: player.experience ?? player.exp ?? historicalCurrent.exp ?? 0
+    experience: historicalCurrent.exp ?? player.experience ?? player.exp ?? 0
   };
+}
+
+function getCurrentLevelProgress(player) {
+  const current = getPlayerCurrent(player);
+  const level = Number(current.level || 0);
+  if (!Number.isFinite(level) || level < 1 || level >= 200) return null;
+
+  const required = FANTASIA_EXP_TO_LEVEL[level];
+  const gained = Number(current.experience);
+  if (!Number.isFinite(required) || required <= 0 || !Number.isFinite(gained) || gained < 0) return null;
+
+  return Math.max(0, Math.min(100, (gained / required) * 100));
 }
 
 function getPlayerChange(player, metric, period = getSelectedPeriod()) {
@@ -1129,11 +1152,16 @@ function createRankingRow(player, filteredIndex = 0) {
       <td><strong>${escapeHTML(player.name)}</strong></td>
       <td>${escapeHTML(player.job)}</td>
       <td>${formatMetric(player, "level", current.level)}</td>
-      <td>${expGained === null
-        ? `<span class="ranking-delta neutral">—</span>`
-        : expGained === 0
-          ? ""
-          : `<span class="ranking-delta ${expGained > 0 ? "positive" : "negative"}">${expGained > 0 ? "+" : ""}${shortNumber(expGained)}</span>`}</td>
+      <td>
+        <div class="ranking-exp-cell">
+          ${getCurrentLevelProgress(player) === null
+            ? `<span class="ranking-exp-progress muted">—</span>`
+            : `<span class="ranking-exp-progress">${getCurrentLevelProgress(player).toFixed(1)}%</span>`}
+          ${expGained === null || expGained === 0
+            ? ""
+            : `<span class="ranking-delta ${expGained > 0 ? "positive" : "negative"}">${expGained > 0 ? "+" : ""}${shortNumber(expGained)} EXP</span>`}
+        </div>
+      </td>
       <td>${formatMetric(player, "fame", current.fame)}</td>
       <td>${formatMetric(player, "quests", current.quests)}</td>
       <td>${formatMetric(player, "cards", current.cards)}</td>
