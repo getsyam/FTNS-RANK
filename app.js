@@ -454,18 +454,19 @@ function renderOverview(activity, levels, classes, snapshot) {
 ========================================= */
 
 function renderLevelDistribution(data, classFilter = "all") {
-  const groups = [
-    { label: "Level 1–50", min: 1, max: 50, color: "#5488ff" },
-    { label: "Level 51–100", min: 51, max: 100, color: "#36c9e8" },
-    { label: "Level 101–150", min: 101, max: 150, color: "#9a7bff" },
-    { label: "Level 151+", min: 151, max: 999, color: "#e47bc3" }
-  ];
+  const groups = Array.from({ length: 20 }, (_, index) => ({
+    label: `${index * 10 + 1}–${index * 10 + 10}`,
+    min: index * 10 + 1,
+    max: index * 10 + 10
+  }));
+  groups.push({ label: "201+", min: 201, max: Infinity });
+
+  const selectedPlayers = classFilter === "all"
+    ? allRankings
+    : allRankings.filter(player => getClassFromJob(player.job) === classFilter);
 
   let values;
   if (allRankings.length) {
-    const selectedPlayers = classFilter === "all"
-      ? allRankings
-      : allRankings.filter(player => getClassFromJob(player.job) === classFilter);
     values = groups.map(group => selectedPlayers.filter(player => {
       const level = Number(getPlayerCurrent(player).level || player.level || 0);
       return level >= group.min && level <= group.max;
@@ -480,25 +481,20 @@ function renderLevelDistribution(data, classFilter = "all") {
   }
 
   const total = values.reduce((sum, value) => sum + value, 0);
-  let current = 0;
-  const gradient = groups.map((group, index) => {
-    const start = current;
-    current += total ? values[index] / total * 100 : 0;
-    return `${group.color} ${start}% ${current}%`;
-  });
-
-  const donut = $("level-donut");
-  if (donut) donut.style.background = `conic-gradient(${gradient.join(", ")})`;
-
-  const legend = $("level-legend");
-  if (legend) {
-    legend.innerHTML = groups.map((group, index) => `
-      <div><i style="background:${group.color}"></i><span>${group.label}</span><b>${number(values[index])}</b></div>
+  const maxValue = Math.max(1, ...values);
+  const colors = ["#5488ff", "#36c9e8", "#9a7bff", "#e47bc3"];
+  const chart = $("level-bars");
+  if (chart) {
+    chart.innerHTML = groups.map((group, index) => `
+      <div class="distribution-row">
+        <span class="distribution-label">${group.label}</span>
+        <span class="distribution-track"><i class="distribution-fill" style="width:${values[index] / maxValue * 100}%;background:${colors[Math.floor(index / 5) % colors.length]}"></i></span>
+        <strong class="distribution-value">${number(values[index])}</strong>
+      </div>
     `).join("");
   }
 
-  setText("level-total", shortNumber(total));
-  setText("level-note", `${number(total)} characters${classFilter === "all" ? "" : ` in ${classFilter}`} across all level ranges.`);
+  setText("level-note", `${number(total)} characters${classFilter === "all" ? "" : ` in ${classFilter}`} across 21 level ranges.`);
 }
 
 function installLevelClassFilters() {
@@ -570,61 +566,57 @@ function renderProgressionCards() {
 
 function renderClassDistribution(data) {
   const colors = {
-    Warrior: "#ff5555",
+    Warrior: "#ff666f",
     Magician: "#bb77ff",
     Archer: "#51d6a0",
     Thief: "#5488ff",
     Pirate: "#ffaa55",
     Beginner: "#95a5a6"
   };
-
   const classOrder = ["Beginner", "Warrior", "Magician", "Archer", "Thief", "Pirate"];
   const totals = {};
-
   classOrder.forEach(className => {
     const jobs = data[className];
-    if (jobs) {
-      totals[className] = Object.values(jobs).reduce(
-        (sum, value) => sum + Number(value || 0),
-        0
-      );
-    }
+    if (jobs) totals[className] = Object.values(jobs).reduce((sum, value) => sum + Number(value || 0), 0);
   });
 
-  const total = Object.values(totals).reduce(
-    (sum, value) => sum + value,
-    0
-  );
-
+  const total = Object.values(totals).reduce((sum, value) => sum + value, 0);
   const chart = $("class-chart");
-
   if (!chart) return;
+  if (!total) {
+    chart.innerHTML = '<div class="distribution-loading">No class data available.</div>';
+    return;
+  }
 
-  chart.innerHTML = `
-    <div class="mini-stat-list" style="width:100%">
-      ${Object.entries(totals).map(([name, value]) => `
-        <div>
-          <span>
-            <i style="
-              display:inline-block;
-              width:7px;
-              height:7px;
-              border-radius:50%;
-              background:${colors[name] || "#8495b3"};
-              margin-right:8px
-            "></i>
-            ${escapeHTML(name)}
-          </span>
-          <strong>${number(value)}</strong>
-        </div>
-      `).join("")}
+  chart.innerHTML = classOrder.filter(name => totals[name] > 0).map(className => {
+    const jobs = data[className] || {};
+    const classTotal = totals[className];
+    const classPercent = classTotal / total * 100;
+    const jobRows = Object.entries(jobs)
+      .filter(([, value]) => Number(value) > 0)
+      .sort((a, b) => Number(b[1]) - Number(a[1]))
+      .map(([job, value]) => {
+        const count = Number(value);
+        const share = count / total * 100;
+        const relative = count / classTotal * 100;
+        return `
+          <div class="distribution-job-row">
+            <span class="distribution-label">${escapeHTML(job)}</span>
+            <span class="distribution-track"><i class="distribution-fill" style="width:${relative}%;background:${colors[className]}"></i></span>
+            <strong class="distribution-value">${share.toFixed(1)}%</strong>
+          </div>
+        `;
+      }).join("");
 
-      <div>
-        <span>Total characters</span>
-        <strong>${number(total)}</strong>
+    return `
+      <div class="distribution-subgroup">
+        <div class="distribution-group-title"><span>${escapeHTML(className)} <span style="font-weight:400;color:var(--muted)">(${number(classTotal)})</span></span><span>${classPercent.toFixed(1)}%</span></div>
+        ${jobRows}
       </div>
-    </div>
-  `;
+    `;
+  }).join("");
+
+  setText("class-note", `${number(total)} characters total. Each job percentage is its share of all characters; bars show its share within that class.`);
 }
 
 /* =========================================

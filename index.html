@@ -11,6 +11,30 @@
     .table-wrapper th.sortable:hover { color: var(--cyan, #27c9f5); }
     .sort-indicator { display: inline-block; min-width: 8px; margin-left: 3px; color: var(--cyan, #27c9f5); }
     .table-wrapper th.sortable:focus-visible { outline: 1px solid var(--cyan, #27c9f5); outline-offset: 3px; }
+
+    .distribution-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+    .distribution-panel { min-width: 0; }
+    .distribution-heading { margin-bottom: 14px; }
+    .level-class-filters { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 16px; }
+    .level-class-filters button { padding: 5px 7px; border: 1px solid var(--border); border-radius: 5px; background: #0d172a; color: var(--muted); font: inherit; font-size: 8px; font-weight: 800; cursor: pointer; }
+    .level-class-filters button.active, .level-class-filters button:hover { color: #fff; border-color: var(--blue); background: #20345e; }
+    .distribution-bars { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .distribution-row { display: grid; grid-template-columns: 54px minmax(0,1fr) 42px; align-items: center; gap: 9px; }
+    .distribution-label { color: #a8b7d1; font-size: 10px; white-space: nowrap; }
+    .distribution-track { height: 9px; overflow: hidden; border-radius: 99px; background: #0b1426; }
+    .distribution-fill { display: block; height: 100%; min-width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+    .distribution-value { color: #e2eaff; font-size: 10px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+    .distribution-subgroup { display: grid; gap: 7px; padding: 8px 0 10px; border-bottom: 1px solid var(--border); }
+    .distribution-subgroup:last-child { border-bottom: 0; }
+    .distribution-group-title { display: flex; justify-content: space-between; gap: 8px; color: #e2eaff; font-size: 10px; font-weight: 800; }
+    .distribution-group-title span:last-child { color: var(--cyan); font-variant-numeric: tabular-nums; }
+    .distribution-job-row { display: grid; grid-template-columns: minmax(65px, 1fr) minmax(45px, 1.4fr) 39px; align-items: center; gap: 7px; }
+    .distribution-job-row .distribution-label { font-size: 9px; }
+    .distribution-job-row .distribution-track { height: 6px; }
+    .distribution-job-row .distribution-value { font-size: 9px; }
+    .distribution-loading { padding: 22px 0; color: var(--muted); font-size: 10px; text-align: center; }
+    @media (max-width: 1050px) { .distribution-pair { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 700px) { .distribution-pair { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -127,57 +151,41 @@
         </div>
       </section>
 
-      <section class="dashboard-grid" id="activity">
-
+      <section class="dashboard-grid distribution-pair" id="activity">
         <article class="panel distribution-panel" id="distribution">
-          <div class="panel-heading">
+          <div class="panel-heading distribution-heading">
             <div>
               <div class="panel-kicker">CHARACTER DATA</div>
               <h2>Level Distribution</h2>
             </div>
-            <div class="level-class-filters" id="level-class-filters" aria-label="Filter level distribution by class">
-              <button type="button" class="active" data-level-class="all">ALL</button>
-              <button type="button" data-level-class="Beginner">BEGINNER</button>
-              <button type="button" data-level-class="Warrior">WARRIOR</button>
-              <button type="button" data-level-class="Magician">MAGICIAN</button>
-              <button type="button" data-level-class="Archer">ARCHER</button>
-              <button type="button" data-level-class="Thief">THIEF</button>
-              <button type="button" data-level-class="Pirate">PIRATE</button>
-            </div>
           </div>
-          <div class="distribution-visual">
-            <div class="donut-chart" id="level-donut">
-              <div class="donut-hole">
-                <strong id="level-total">—</strong>
-                <span>PLAYERS</span>
-              </div>
-            </div>
-            <div class="legend" id="level-legend">
-              <div><i class="legend-blue"></i><span>Level 1–50</span><b>—</b></div>
-              <div><i class="legend-cyan"></i><span>Level 51–100</span><b>—</b></div>
-              <div><i class="legend-purple"></i><span>Level 101–150</span><b>—</b></div>
-              <div><i class="legend-pink"></i><span>Level 151+</span><b>—</b></div>
-            </div>
+          <div class="level-class-filters" id="level-class-filters" aria-label="Filter level distribution by class">
+            <button type="button" class="active" data-level-class="all">ALL</button>
+            <button type="button" data-level-class="Beginner">BEGINNER</button>
+            <button type="button" data-level-class="Warrior">WARRIOR</button>
+            <button type="button" data-level-class="Magician">MAGICIAN</button>
+            <button type="button" data-level-class="Archer">ARCHER</button>
+            <button type="button" data-level-class="Thief">THIEF</button>
+            <button type="button" data-level-class="Pirate">PIRATE</button>
+          </div>
+          <div class="distribution-bars" id="level-bars">
+            <div class="distribution-loading">Loading level distribution...</div>
           </div>
           <div class="chart-note" id="level-note">Loading distribution data...</div>
         </article>
-      </section>
 
-      <section class="dashboard-grid secondary-grid">
-        <article class="panel" id="class-distribution">
-          <div class="panel-heading">
+        <article class="panel distribution-panel" id="class-distribution">
+          <div class="panel-heading distribution-heading">
             <div>
               <div class="panel-kicker">PLAYER BREAKDOWN</div>
               <h2>Class Distribution</h2>
             </div>
           </div>
-          <div class="empty-chart" id="class-chart">
-            <div class="empty-chart-icon">◫</div>
-            <strong>Loading class statistics...</strong>
-            <span>Character breakdown</span>
+          <div class="distribution-bars class-distribution-bars" id="class-chart">
+            <div class="distribution-loading">Loading class statistics...</div>
           </div>
+          <div class="chart-note" id="class-note">Job percentages are calculated against all ranked characters.</div>
         </article>
-
       </section>
 
       <section class="panel leaderboard-panel" id="rankings">
