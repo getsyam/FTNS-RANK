@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-21T05:34:03.252Z",
+  "lastUpdated": "2026-12-21T07:17:50.797Z",
   "totalPlayers": 17677,
   "totalPages": 177,
   "rankings": [
@@ -58,10 +58,10 @@
       "name": "Relax",
       "job": 412,
       "level": 194,
-      "experience": 506832869,
+      "experience": 506867591,
       "fame": 619,
-      "quests": 1060,
-      "cards": 1008
+      "quests": 1059,
+      "cards": 1009
     },
     {
       "rank": 7,
@@ -118,10 +118,10 @@
       "name": "tutu",
       "job": 412,
       "level": 181,
-      "experience": 240223222,
+      "experience": 241029407,
       "fame": 958,
-      "quests": 1106,
-      "cards": 1478
+      "quests": 1108,
+      "cards": 1480
     },
     {
       "rank": 13,
@@ -198,7 +198,7 @@
       "name": "Zion",
       "job": 412,
       "level": 177,
-      "experience": 21156623,
+      "experience": 29115071,
       "fame": 208,
       "quests": 621,
       "cards": 795
@@ -268,10 +268,10 @@
       "name": "joeisbro",
       "job": 232,
       "level": 174,
-      "experience": 51092998,
+      "experience": 51255713,
       "fame": 237,
       "quests": 564,
-      "cards": 606
+      "cards": 607
     },
     {
       "rank": 28,
@@ -1008,7 +1008,7 @@
       "name": "Boozy",
       "job": 512,
       "level": 152,
-      "experience": 60755934,
+      "experience": 64882793,
       "fame": 219,
       "quests": 893,
       "cards": 632
@@ -1078,7 +1078,7 @@
       "name": "Activity",
       "job": 412,
       "level": 151,
-      "experience": 39487622,
+      "experience": 43488935,
       "fame": 112,
       "quests": 363,
       "cards": 373
@@ -1158,10 +1158,10 @@
       "name": "Varda",
       "job": 132,
       "level": 150,
-      "experience": 7582786,
-      "fame": 310,
+      "experience": 8931526,
+      "fame": 312,
       "quests": 771,
-      "cards": 637
+      "cards": 639
     },
     {
       "rank": 117,
@@ -1855,6 +1855,16 @@
     },
     {
       "rank": 186,
+      "name": "Canary",
+      "job": 222,
+      "level": 137,
+      "experience": 15299285,
+      "fame": 321,
+      "quests": 869,
+      "cards": 399
+    },
+    {
+      "rank": 187,
       "name": "Mouse",
       "job": 522,
       "level": 137,
@@ -1864,7 +1874,7 @@
       "cards": 380
     },
     {
-      "rank": 187,
+      "rank": 188,
       "name": "psycholit",
       "job": 312,
       "level": 137,
@@ -1872,16 +1882,6 @@
       "fame": 269,
       "quests": 503,
       "cards": 496
-    },
-    {
-      "rank": 188,
-      "name": "Canary",
-      "job": 222,
-      "level": 137,
-      "experience": 13165873,
-      "fame": 321,
-      "quests": 869,
-      "cards": 399
     },
     {
       "rank": 189,
@@ -1948,9 +1948,9 @@
       "name": "Matasaburo",
       "job": 422,
       "level": 136,
-      "experience": 15619061,
+      "experience": 15642425,
       "fame": 443,
-      "quests": 1042,
+      "quests": 1039,
       "cards": 965
     },
     {
@@ -2338,7 +2338,7 @@
       "name": "Flouster",
       "job": 412,
       "level": 131,
-      "experience": 2631259,
+      "experience": 2637763,
       "fame": 282,
       "quests": 905,
       "cards": 366
@@ -2588,9 +2588,9 @@
       "name": "Metabee",
       "job": 322,
       "level": 128,
-      "experience": 3351165,
+      "experience": 3936860,
       "fame": 69,
-      "quests": 354,
+      "quests": 355,
       "cards": 176
     },
     {
@@ -3215,6 +3215,16 @@
     },
     {
       "rank": 322,
+      "name": "StarylM",
+      "job": 221,
+      "level": 115,
+      "experience": 8734821,
+      "fame": 216,
+      "quests": 758,
+      "cards": 575
+    },
+    {
+      "rank": 323,
       "name": "baguette",
       "job": 231,
       "level": 115,
@@ -3224,7 +3234,7 @@
       "cards": 1061
     },
     {
-      "rank": 323,
+      "rank": 324,
       "name": "DannyAmeri",
       "job": 311,
       "level": 115,
@@ -3232,16 +3242,6 @@
       "fame": 50,
       "quests": 181,
       "cards": 160
-    },
-    {
-      "rank": 324,
-      "name": "StarylM",
-      "job": 221,
-      "level": 115,
-      "experience": 4860705,
-      "fame": 216,
-      "quests": 759,
-      "cards": 575
     },
     {
       "rank": 325,
@@ -3508,7 +3508,7 @@
       "name": "misteon",
       "job": 411,
       "level": 111,
-      "experience": 1148641,
+      "experience": 1978921,
       "fame": 261,
       "quests": 884,
       "cards": 417
@@ -3795,6 +3795,16 @@
     },
     {
       "rank": 380,
+      "name": "akai",
+      "job": 231,
+      "level": 107,
+      "experience": 4610529,
+      "fame": 159,
+      "quests": 468,
+      "cards": 202
+    },
+    {
+      "rank": 381,
       "name": "DuckGoesQuak",
       "job": 231,
       "level": 107,
@@ -3804,7 +3814,7 @@
       "cards": 492
     },
     {
-      "rank": 381,
+      "rank": 382,
       "name": "FireMagician",
       "job": 211,
       "level": 107,
@@ -3814,7 +3824,7 @@
       "cards": 235
     },
     {
-      "rank": 382,
+      "rank": 383,
       "name": "nott",
       "job": 521,
       "level": 107,
@@ -3822,16 +3832,6 @@
       "fame": 156,
       "quests": 493,
       "cards": 262
-    },
-    {
-      "rank": 383,
-      "name": "akai",
-      "job": 231,
-      "level": 107,
-      "experience": 2867625,
-      "fame": 159,
-      "quests": 467,
-      "cards": 202
     },
     {
       "rank": 384,
@@ -4175,6 +4175,16 @@
     },
     {
       "rank": 418,
+      "name": "Damp",
+      "job": 111,
+      "level": 104,
+      "experience": 177088,
+      "fame": 148,
+      "quests": 759,
+      "cards": 308
+    },
+    {
+      "rank": 419,
       "name": "BabyFirer",
       "job": 311,
       "level": 104,
@@ -4182,16 +4192,6 @@
       "fame": 125,
       "quests": 182,
       "cards": 240
-    },
-    {
-      "rank": 419,
-      "name": "Damp",
-      "job": 111,
-      "level": 104,
-      "experience": 2211,
-      "fame": 148,
-      "quests": 757,
-      "cards": 308
     },
     {
       "rank": 420,
@@ -5165,6 +5165,16 @@
     },
     {
       "rank": 517,
+      "name": "Norwood3",
+      "job": 421,
+      "level": 93,
+      "experience": 1038975,
+      "fame": 33,
+      "quests": 341,
+      "cards": 206
+    },
+    {
+      "rank": 518,
       "name": "Leancleann",
       "job": 411,
       "level": 93,
@@ -5172,16 +5182,6 @@
       "fame": 350,
       "quests": 816,
       "cards": 399
-    },
-    {
-      "rank": 518,
-      "name": "Norwood3",
-      "job": 421,
-      "level": 93,
-      "experience": 936975,
-      "fame": 40,
-      "quests": 341,
-      "cards": 206
     },
     {
       "rank": 519,
@@ -5288,10 +5288,10 @@
       "name": "littlepingu",
       "job": 221,
       "level": 92,
-      "experience": 1083810,
+      "experience": 1392559,
       "fame": 319,
       "quests": 969,
-      "cards": 389
+      "cards": 390
     },
     {
       "rank": 530,
@@ -5445,6 +5445,16 @@
     },
     {
       "rank": 545,
+      "name": "Hapoi98",
+      "job": 111,
+      "level": 91,
+      "experience": 977133,
+      "fame": 322,
+      "quests": 970,
+      "cards": 352
+    },
+    {
+      "rank": 546,
       "name": "Mik3y",
       "job": 421,
       "level": 91,
@@ -5454,7 +5464,7 @@
       "cards": 355
     },
     {
-      "rank": 546,
+      "rank": 547,
       "name": "BleedinPup",
       "job": 111,
       "level": 91,
@@ -5464,7 +5474,7 @@
       "cards": 287
     },
     {
-      "rank": 547,
+      "rank": 548,
       "name": "EvilPimp",
       "job": 411,
       "level": 91,
@@ -5472,16 +5482,6 @@
       "fame": 29,
       "quests": 147,
       "cards": 146
-    },
-    {
-      "rank": 548,
-      "name": "Hapoi98",
-      "job": 111,
-      "level": 91,
-      "experience": 749625,
-      "fame": 322,
-      "quests": 970,
-      "cards": 352
     },
     {
       "rank": 549,
@@ -7325,6 +7325,16 @@
     },
     {
       "rank": 733,
+      "name": "Kikko",
+      "job": 411,
+      "level": 79,
+      "experience": 346018,
+      "fame": 196,
+      "quests": 843,
+      "cards": 406
+    },
+    {
+      "rank": 734,
       "name": "MrTommie",
       "job": 131,
       "level": 79,
@@ -7334,7 +7344,7 @@
       "cards": 244
     },
     {
-      "rank": 734,
+      "rank": 735,
       "name": "Grip",
       "job": 411,
       "level": 79,
@@ -7342,16 +7352,6 @@
       "fame": 108,
       "quests": 503,
       "cards": 196
-    },
-    {
-      "rank": 735,
-      "name": "Kikko",
-      "job": 411,
-      "level": 79,
-      "experience": 43942,
-      "fame": 196,
-      "quests": 843,
-      "cards": 406
     },
     {
       "rank": 736,
@@ -7375,6 +7375,16 @@
     },
     {
       "rank": 738,
+      "name": "HavocWing",
+      "job": 121,
+      "level": 78,
+      "experience": 1368381,
+      "fame": 126,
+      "quests": 504,
+      "cards": 430
+    },
+    {
+      "rank": 739,
       "name": "TrafalgarLaw",
       "job": 131,
       "level": 78,
@@ -7382,16 +7392,6 @@
       "fame": 213,
       "quests": 766,
       "cards": 462
-    },
-    {
-      "rank": 739,
-      "name": "HavocWing",
-      "job": 121,
-      "level": 78,
-      "experience": 1094124,
-      "fame": 126,
-      "quests": 504,
-      "cards": 430
     },
     {
       "rank": 740,
@@ -7645,6 +7645,16 @@
     },
     {
       "rank": 765,
+      "name": "H3rman",
+      "job": 411,
+      "level": 77,
+      "experience": 487619,
+      "fame": 145,
+      "quests": 541,
+      "cards": 328
+    },
+    {
+      "rank": 766,
       "name": "beanboy",
       "job": 231,
       "level": 77,
@@ -7654,7 +7664,7 @@
       "cards": 123
     },
     {
-      "rank": 766,
+      "rank": 767,
       "name": "stupefy",
       "job": 221,
       "level": 77,
@@ -7664,7 +7674,7 @@
       "cards": 190
     },
     {
-      "rank": 767,
+      "rank": 768,
       "name": "Buggy",
       "job": 111,
       "level": 77,
@@ -7674,7 +7684,7 @@
       "cards": 504
     },
     {
-      "rank": 768,
+      "rank": 769,
       "name": "Perseus",
       "job": 121,
       "level": 77,
@@ -7684,7 +7694,7 @@
       "cards": 103
     },
     {
-      "rank": 769,
+      "rank": 770,
       "name": "Shingami",
       "job": 411,
       "level": 77,
@@ -7694,7 +7704,7 @@
       "cards": 124
     },
     {
-      "rank": 770,
+      "rank": 771,
       "name": "UnitedWeSin",
       "job": 411,
       "level": 77,
@@ -7704,7 +7714,7 @@
       "cards": 157
     },
     {
-      "rank": 771,
+      "rank": 772,
       "name": "Motion",
       "job": 211,
       "level": 77,
@@ -7714,7 +7724,7 @@
       "cards": 270
     },
     {
-      "rank": 772,
+      "rank": 773,
       "name": "Real",
       "job": 311,
       "level": 77,
@@ -7724,7 +7734,7 @@
       "cards": 189
     },
     {
-      "rank": 773,
+      "rank": 774,
       "name": "FoxSIop",
       "job": 221,
       "level": 77,
@@ -7734,7 +7744,7 @@
       "cards": 125
     },
     {
-      "rank": 774,
+      "rank": 775,
       "name": "Clongus",
       "job": 311,
       "level": 77,
@@ -7744,7 +7754,7 @@
       "cards": 114
     },
     {
-      "rank": 775,
+      "rank": 776,
       "name": "Soapy",
       "job": 111,
       "level": 77,
@@ -7754,7 +7764,7 @@
       "cards": 222
     },
     {
-      "rank": 776,
+      "rank": 777,
       "name": "Haeko",
       "job": 511,
       "level": 77,
@@ -7764,7 +7774,7 @@
       "cards": 211
     },
     {
-      "rank": 777,
+      "rank": 778,
       "name": "nantywanty",
       "job": 411,
       "level": 77,
@@ -7772,16 +7782,6 @@
       "fame": 58,
       "quests": 558,
       "cards": 174
-    },
-    {
-      "rank": 778,
-      "name": "H3rman",
-      "job": 411,
-      "level": 76,
-      "experience": 1388015,
-      "fame": 113,
-      "quests": 528,
-      "cards": 323
     },
     {
       "rank": 779,
@@ -7865,6 +7865,16 @@
     },
     {
       "rank": 787,
+      "name": "Arhousus",
+      "job": 231,
+      "level": 76,
+      "experience": 811865,
+      "fame": 40,
+      "quests": 262,
+      "cards": 96
+    },
+    {
+      "rank": 788,
       "name": "Jononhi",
       "job": 111,
       "level": 76,
@@ -7874,7 +7884,7 @@
       "cards": 165
     },
     {
-      "rank": 788,
+      "rank": 789,
       "name": "love123",
       "job": 111,
       "level": 76,
@@ -7884,7 +7894,7 @@
       "cards": 279
     },
     {
-      "rank": 789,
+      "rank": 790,
       "name": "Hermit",
       "job": 411,
       "level": 76,
@@ -7894,7 +7904,7 @@
       "cards": 361
     },
     {
-      "rank": 790,
+      "rank": 791,
       "name": "Kimchigician",
       "job": 221,
       "level": 76,
@@ -7904,7 +7914,7 @@
       "cards": 297
     },
     {
-      "rank": 791,
+      "rank": 792,
       "name": "MAVEN",
       "job": 421,
       "level": 76,
@@ -7912,16 +7922,6 @@
       "fame": 24,
       "quests": 120,
       "cards": 157
-    },
-    {
-      "rank": 792,
-      "name": "Arhousus",
-      "job": 231,
-      "level": 76,
-      "experience": 557545,
-      "fame": 40,
-      "quests": 262,
-      "cards": 96
     },
     {
       "rank": 793,
@@ -8455,6 +8455,16 @@
     },
     {
       "rank": 846,
+      "name": "elwyhealheal",
+      "job": 231,
+      "level": 74,
+      "experience": 791887,
+      "fame": 38,
+      "quests": 190,
+      "cards": 111
+    },
+    {
+      "rank": 847,
       "name": "Fantastic",
       "job": 521,
       "level": 74,
@@ -8464,7 +8474,7 @@
       "cards": 224
     },
     {
-      "rank": 847,
+      "rank": 848,
       "name": "Elissa",
       "job": 511,
       "level": 74,
@@ -8474,7 +8484,7 @@
       "cards": 52
     },
     {
-      "rank": 848,
+      "rank": 849,
       "name": "Alister",
       "job": 231,
       "level": 74,
@@ -8484,7 +8494,7 @@
       "cards": 79
     },
     {
-      "rank": 849,
+      "rank": 850,
       "name": "Magifetta",
       "job": 231,
       "level": 74,
@@ -8492,16 +8502,6 @@
       "fame": 110,
       "quests": 452,
       "cards": 204
-    },
-    {
-      "rank": 850,
-      "name": "elwyhealheal",
-      "job": 231,
-      "level": 74,
-      "experience": 667434,
-      "fame": 38,
-      "quests": 190,
-      "cards": 111
     },
     {
       "rank": 851,
@@ -9125,6 +9125,16 @@
     },
     {
       "rank": 913,
+      "name": "DekiChu",
+      "job": 131,
+      "level": 72,
+      "experience": 210330,
+      "fame": 123,
+      "quests": 605,
+      "cards": 245
+    },
+    {
+      "rank": 914,
       "name": "Radic",
       "job": 411,
       "level": 72,
@@ -9132,16 +9142,6 @@
       "fame": 6,
       "quests": 111,
       "cards": 132
-    },
-    {
-      "rank": 914,
-      "name": "DekiChu",
-      "job": 131,
-      "level": 72,
-      "experience": 163504,
-      "fame": 123,
-      "quests": 604,
-      "cards": 245
     },
     {
       "rank": 915,
@@ -9225,6 +9225,16 @@
     },
     {
       "rank": 923,
+      "name": "MagiKatsu",
+      "job": 211,
+      "level": 71,
+      "experience": 833512,
+      "fame": 44,
+      "quests": 251,
+      "cards": 115
+    },
+    {
+      "rank": 924,
       "name": "Growlithe",
       "job": 411,
       "level": 71,
@@ -9234,7 +9244,7 @@
       "cards": 118
     },
     {
-      "rank": 924,
+      "rank": 925,
       "name": "Riolu",
       "job": 511,
       "level": 71,
@@ -9244,7 +9254,7 @@
       "cards": 337
     },
     {
-      "rank": 925,
+      "rank": 926,
       "name": "Bean",
       "job": 231,
       "level": 71,
@@ -9254,7 +9264,7 @@
       "cards": 54
     },
     {
-      "rank": 926,
+      "rank": 927,
       "name": "charm",
       "job": 411,
       "level": 71,
@@ -9264,7 +9274,7 @@
       "cards": 120
     },
     {
-      "rank": 927,
+      "rank": 928,
       "name": "flaas",
       "job": 131,
       "level": 71,
@@ -9274,7 +9284,7 @@
       "cards": 118
     },
     {
-      "rank": 928,
+      "rank": 929,
       "name": "Spensational",
       "job": 411,
       "level": 71,
@@ -9284,7 +9294,7 @@
       "cards": 205
     },
     {
-      "rank": 929,
+      "rank": 930,
       "name": "Peptic",
       "job": 521,
       "level": 71,
@@ -9294,7 +9304,7 @@
       "cards": 314
     },
     {
-      "rank": 930,
+      "rank": 931,
       "name": "Igloo",
       "job": 411,
       "level": 71,
@@ -9304,7 +9314,7 @@
       "cards": 130
     },
     {
-      "rank": 931,
+      "rank": 932,
       "name": "Magicboots",
       "job": 231,
       "level": 71,
@@ -9314,7 +9324,7 @@
       "cards": 74
     },
     {
-      "rank": 932,
+      "rank": 933,
       "name": "PolePosition",
       "job": 111,
       "level": 71,
@@ -9324,7 +9334,7 @@
       "cards": 240
     },
     {
-      "rank": 933,
+      "rank": 934,
       "name": "KappaChungus",
       "job": 221,
       "level": 71,
@@ -9334,7 +9344,7 @@
       "cards": 72
     },
     {
-      "rank": 934,
+      "rank": 935,
       "name": "Munk",
       "job": 121,
       "level": 71,
@@ -9344,7 +9354,7 @@
       "cards": 255
     },
     {
-      "rank": 935,
+      "rank": 936,
       "name": "PewDeePie",
       "job": 411,
       "level": 71,
@@ -9354,7 +9364,7 @@
       "cards": 227
     },
     {
-      "rank": 936,
+      "rank": 937,
       "name": "Hate",
       "job": 111,
       "level": 71,
@@ -9364,7 +9374,7 @@
       "cards": 44
     },
     {
-      "rank": 937,
+      "rank": 938,
       "name": "Ruubi",
       "job": 411,
       "level": 71,
@@ -9374,7 +9384,7 @@
       "cards": 300
     },
     {
-      "rank": 938,
+      "rank": 939,
       "name": "Ruki",
       "job": 231,
       "level": 71,
@@ -9384,7 +9394,7 @@
       "cards": 63
     },
     {
-      "rank": 939,
+      "rank": 940,
       "name": "Neilson",
       "job": 131,
       "level": 71,
@@ -9394,7 +9404,7 @@
       "cards": 48
     },
     {
-      "rank": 940,
+      "rank": 941,
       "name": "Intern",
       "job": 221,
       "level": 71,
@@ -9404,7 +9414,7 @@
       "cards": 254
     },
     {
-      "rank": 941,
+      "rank": 942,
       "name": "BleedinHorse",
       "job": 311,
       "level": 71,
@@ -9412,16 +9422,6 @@
       "fame": 60,
       "quests": 498,
       "cards": 269
-    },
-    {
-      "rank": 942,
-      "name": "MagiKatsu",
-      "job": 211,
-      "level": 71,
-      "experience": 173359,
-      "fame": 44,
-      "quests": 248,
-      "cards": 114
     },
     {
       "rank": 943,
@@ -10015,6 +10015,16 @@
     },
     {
       "rank": 1002,
+      "name": "MoonShard",
+      "job": 310,
+      "level": 69,
+      "experience": 358075,
+      "fame": 145,
+      "quests": 734,
+      "cards": 285
+    },
+    {
+      "rank": 1003,
       "name": "FelipeMllky",
       "job": 120,
       "level": 69,
@@ -10024,7 +10034,7 @@
       "cards": 214
     },
     {
-      "rank": 1003,
+      "rank": 1004,
       "name": "Hikki",
       "job": 230,
       "level": 69,
@@ -10032,16 +10042,6 @@
       "fame": 68,
       "quests": 480,
       "cards": 138
-    },
-    {
-      "rank": 1004,
-      "name": "MoonShard",
-      "job": 310,
-      "level": 69,
-      "experience": 136517,
-      "fame": 143,
-      "quests": 729,
-      "cards": 284
     },
     {
       "rank": 1005,
@@ -10178,9 +10178,9 @@
       "name": "wildpigeon",
       "job": 220,
       "level": 68,
-      "experience": 329149,
+      "experience": 342701,
       "fame": 93,
-      "quests": 585,
+      "quests": 587,
       "cards": 231
     },
     {
@@ -11925,6 +11925,16 @@
     },
     {
       "rank": 1193,
+      "name": "sanil",
+      "job": 520,
+      "level": 63,
+      "experience": 44031,
+      "fame": 22,
+      "quests": 211,
+      "cards": 256
+    },
+    {
+      "rank": 1194,
       "name": "Emil",
       "job": 510,
       "level": 63,
@@ -11934,7 +11944,7 @@
       "cards": 138
     },
     {
-      "rank": 1194,
+      "rank": 1195,
       "name": "Porkbelly",
       "job": 220,
       "level": 63,
@@ -11944,7 +11954,7 @@
       "cards": 120
     },
     {
-      "rank": 1195,
+      "rank": 1196,
       "name": "sexy",
       "job": 310,
       "level": 63,
@@ -11954,7 +11964,7 @@
       "cards": 194
     },
     {
-      "rank": 1196,
+      "rank": 1197,
       "name": "WizzlyBear",
       "job": 230,
       "level": 63,
@@ -11964,7 +11974,7 @@
       "cards": 79
     },
     {
-      "rank": 1197,
+      "rank": 1198,
       "name": "ilyNoobz",
       "job": 410,
       "level": 63,
@@ -11974,7 +11984,7 @@
       "cards": 92
     },
     {
-      "rank": 1198,
+      "rank": 1199,
       "name": "GandalfGrey",
       "job": 220,
       "level": 63,
@@ -11984,7 +11994,7 @@
       "cards": 230
     },
     {
-      "rank": 1199,
+      "rank": 1200,
       "name": "Kitsunie",
       "job": 210,
       "level": 62,
@@ -11994,7 +12004,7 @@
       "cards": 87
     },
     {
-      "rank": 1200,
+      "rank": 1201,
       "name": "Pact",
       "job": 410,
       "level": 62,
@@ -12004,7 +12014,7 @@
       "cards": 179
     },
     {
-      "rank": 1201,
+      "rank": 1202,
       "name": "Chewy",
       "job": 230,
       "level": 62,
@@ -12014,7 +12024,7 @@
       "cards": 125
     },
     {
-      "rank": 1202,
+      "rank": 1203,
       "name": "Kavinsky",
       "job": 320,
       "level": 62,
@@ -12022,16 +12032,6 @@
       "fame": 38,
       "quests": 272,
       "cards": 351
-    },
-    {
-      "rank": 1203,
-      "name": "sanil",
-      "job": 520,
-      "level": 62,
-      "experience": 499026,
-      "fame": 22,
-      "quests": 211,
-      "cards": 254
     },
     {
       "rank": 1204,
@@ -14565,6 +14565,16 @@
     },
     {
       "rank": 1457,
+      "name": "HeroGirLx",
+      "job": 110,
+      "level": 57,
+      "experience": 50883,
+      "fame": 47,
+      "quests": 188,
+      "cards": 122
+    },
+    {
+      "rank": 1458,
       "name": "MrTebas",
       "job": 110,
       "level": 57,
@@ -14574,7 +14584,7 @@
       "cards": 158
     },
     {
-      "rank": 1458,
+      "rank": 1459,
       "name": "icemage",
       "job": 220,
       "level": 57,
@@ -14584,7 +14594,7 @@
       "cards": 33
     },
     {
-      "rank": 1459,
+      "rank": 1460,
       "name": "xXDouchlasXx",
       "job": 130,
       "level": 57,
@@ -14594,7 +14604,7 @@
       "cards": 111
     },
     {
-      "rank": 1460,
+      "rank": 1461,
       "name": "Sequel",
       "job": 410,
       "level": 57,
@@ -14604,7 +14614,7 @@
       "cards": 93
     },
     {
-      "rank": 1461,
+      "rank": 1462,
       "name": "Rocks",
       "job": 110,
       "level": 57,
@@ -14614,7 +14624,7 @@
       "cards": 59
     },
     {
-      "rank": 1462,
+      "rank": 1463,
       "name": "Yuragi",
       "job": 220,
       "level": 57,
@@ -14624,7 +14634,7 @@
       "cards": 188
     },
     {
-      "rank": 1463,
+      "rank": 1464,
       "name": "noscope420",
       "job": 320,
       "level": 57,
@@ -14634,7 +14644,7 @@
       "cards": 96
     },
     {
-      "rank": 1464,
+      "rank": 1465,
       "name": "Magenta",
       "job": 310,
       "level": 57,
@@ -14644,7 +14654,7 @@
       "cards": 109
     },
     {
-      "rank": 1465,
+      "rank": 1466,
       "name": "rest",
       "job": 120,
       "level": 57,
@@ -14654,7 +14664,7 @@
       "cards": 113
     },
     {
-      "rank": 1466,
+      "rank": 1467,
       "name": "LtWaffle",
       "job": 320,
       "level": 57,
@@ -14664,7 +14674,7 @@
       "cards": 115
     },
     {
-      "rank": 1467,
+      "rank": 1468,
       "name": "MrFreeze",
       "job": 220,
       "level": 57,
@@ -14674,7 +14684,7 @@
       "cards": 100
     },
     {
-      "rank": 1468,
+      "rank": 1469,
       "name": "Sete",
       "job": 410,
       "level": 56,
@@ -14684,7 +14694,7 @@
       "cards": 56
     },
     {
-      "rank": 1469,
+      "rank": 1470,
       "name": "sHaDoWxLdY",
       "job": 410,
       "level": 56,
@@ -14694,7 +14704,7 @@
       "cards": 183
     },
     {
-      "rank": 1470,
+      "rank": 1471,
       "name": "Shard",
       "job": 220,
       "level": 56,
@@ -14704,7 +14714,7 @@
       "cards": 119
     },
     {
-      "rank": 1471,
+      "rank": 1472,
       "name": "Misacorp",
       "job": 130,
       "level": 56,
@@ -14714,7 +14724,7 @@
       "cards": 111
     },
     {
-      "rank": 1472,
+      "rank": 1473,
       "name": "Reiylan",
       "job": 310,
       "level": 56,
@@ -14722,16 +14732,6 @@
       "fame": 24,
       "quests": 299,
       "cards": 169
-    },
-    {
-      "rank": 1473,
-      "name": "HeroGirLx",
-      "job": 110,
-      "level": 56,
-      "experience": 429928,
-      "fame": 46,
-      "quests": 189,
-      "cards": 122
     },
     {
       "rank": 1474,
@@ -17255,6 +17255,16 @@
     },
     {
       "rank": 1726,
+      "name": "Luseph",
+      "job": 230,
+      "level": 53,
+      "experience": 64316,
+      "fame": 53,
+      "quests": 331,
+      "cards": 191
+    },
+    {
+      "rank": 1727,
       "name": "ThrowinItOut",
       "job": 410,
       "level": 53,
@@ -17264,7 +17274,7 @@
       "cards": 68
     },
     {
-      "rank": 1727,
+      "rank": 1728,
       "name": "Micah",
       "job": 230,
       "level": 53,
@@ -17274,7 +17284,7 @@
       "cards": 73
     },
     {
-      "rank": 1728,
+      "rank": 1729,
       "name": "Autism",
       "job": 310,
       "level": 53,
@@ -17282,16 +17292,6 @@
       "fame": 30,
       "quests": 222,
       "cards": 86
-    },
-    {
-      "rank": 1729,
-      "name": "Luseph",
-      "job": 230,
-      "level": 53,
-      "experience": 56616,
-      "fame": 53,
-      "quests": 330,
-      "cards": 191
     },
     {
       "rank": 1730,
@@ -18715,6 +18715,16 @@
     },
     {
       "rank": 1872,
+      "name": "RexCR",
+      "job": 310,
+      "level": 51,
+      "experience": 159991,
+      "fame": 37,
+      "quests": 285,
+      "cards": 116
+    },
+    {
+      "rank": 1873,
       "name": "GODITCHERSGO",
       "job": 520,
       "level": 51,
@@ -18724,7 +18734,7 @@
       "cards": 140
     },
     {
-      "rank": 1873,
+      "rank": 1874,
       "name": "Kirbee",
       "job": 220,
       "level": 51,
@@ -18734,7 +18744,7 @@
       "cards": 119
     },
     {
-      "rank": 1874,
+      "rank": 1875,
       "name": "Jord4n",
       "job": 130,
       "level": 51,
@@ -18744,7 +18754,7 @@
       "cards": 101
     },
     {
-      "rank": 1875,
+      "rank": 1876,
       "name": "Whisker",
       "job": 410,
       "level": 51,
@@ -18754,7 +18764,7 @@
       "cards": 49
     },
     {
-      "rank": 1876,
+      "rank": 1877,
       "name": "Heather",
       "job": 230,
       "level": 51,
@@ -18764,7 +18774,7 @@
       "cards": 62
     },
     {
-      "rank": 1877,
+      "rank": 1878,
       "name": "Gase",
       "job": 120,
       "level": 51,
@@ -18774,7 +18784,7 @@
       "cards": 137
     },
     {
-      "rank": 1878,
+      "rank": 1879,
       "name": "VoidShad",
       "job": 420,
       "level": 51,
@@ -18782,16 +18792,6 @@
       "fame": 23,
       "quests": 302,
       "cards": 43
-    },
-    {
-      "rank": 1879,
-      "name": "RexCR",
-      "job": 310,
-      "level": 51,
-      "experience": 130617,
-      "fame": 37,
-      "quests": 280,
-      "cards": 115
     },
     {
       "rank": 1880,
@@ -20339,7 +20339,7 @@
       "job": 220,
       "level": 49,
       "experience": 270205,
-      "fame": 61,
+      "fame": 64,
       "quests": 262,
       "cards": 72
     },
@@ -29295,6 +29295,16 @@
     },
     {
       "rank": 2930,
+      "name": "Device",
+      "job": 120,
+      "level": 38,
+      "experience": 63974,
+      "fame": 10,
+      "quests": 186,
+      "cards": 91
+    },
+    {
+      "rank": 2931,
       "name": "Duchess",
       "job": 130,
       "level": 38,
@@ -29304,7 +29314,7 @@
       "cards": 63
     },
     {
-      "rank": 2931,
+      "rank": 2932,
       "name": "AIex",
       "job": 130,
       "level": 38,
@@ -29314,7 +29324,7 @@
       "cards": 32
     },
     {
-      "rank": 2932,
+      "rank": 2933,
       "name": "EveIyn",
       "job": 220,
       "level": 38,
@@ -29324,7 +29334,7 @@
       "cards": 56
     },
     {
-      "rank": 2933,
+      "rank": 2934,
       "name": "DistantNova",
       "job": 320,
       "level": 38,
@@ -29334,7 +29344,7 @@
       "cards": 10
     },
     {
-      "rank": 2934,
+      "rank": 2935,
       "name": "Capslock",
       "job": 220,
       "level": 38,
@@ -29344,7 +29354,7 @@
       "cards": 47
     },
     {
-      "rank": 2935,
+      "rank": 2936,
       "name": "Chums",
       "job": 130,
       "level": 38,
@@ -29352,16 +29362,6 @@
       "fame": 22,
       "quests": 221,
       "cards": 69
-    },
-    {
-      "rank": 2936,
-      "name": "Device",
-      "job": 120,
-      "level": 38,
-      "experience": 57448,
-      "fame": 10,
-      "quests": 184,
-      "cards": 90
     },
     {
       "rank": 2937,
@@ -40375,6 +40375,16 @@
     },
     {
       "rank": 4038,
+      "name": "Flou",
+      "job": 110,
+      "level": 30,
+      "experience": 16662,
+      "fame": 4,
+      "quests": 54,
+      "cards": 0
+    },
+    {
+      "rank": 4039,
       "name": "Wimp",
       "job": 220,
       "level": 30,
@@ -40384,7 +40394,7 @@
       "cards": 24
     },
     {
-      "rank": 4039,
+      "rank": 4040,
       "name": "Instinct",
       "job": 230,
       "level": 30,
@@ -40394,7 +40404,7 @@
       "cards": 41
     },
     {
-      "rank": 4040,
+      "rank": 4041,
       "name": "Zimtum14",
       "job": 310,
       "level": 30,
@@ -40404,7 +40414,7 @@
       "cards": 47
     },
     {
-      "rank": 4041,
+      "rank": 4042,
       "name": "Leonardo",
       "job": 130,
       "level": 30,
@@ -40412,16 +40422,6 @@
       "fame": 1,
       "quests": 66,
       "cards": 32
-    },
-    {
-      "rank": 4042,
-      "name": "Flou",
-      "job": 100,
-      "level": 30,
-      "experience": 15545,
-      "fame": 4,
-      "quests": 52,
-      "cards": 0
     },
     {
       "rank": 4043,
@@ -41306,11 +41306,11 @@
     {
       "rank": 4131,
       "name": "DekiDesu",
-      "job": 200,
+      "job": 230,
       "level": 30,
       "experience": 903,
       "fame": 5,
-      "quests": 104,
+      "quests": 105,
       "cards": 39
     },
     {
@@ -50875,6 +50875,16 @@
     },
     {
       "rank": 5088,
+      "name": "ZeRoStArZ",
+      "job": 400,
+      "level": 22,
+      "experience": 18162,
+      "fame": 2,
+      "quests": 61,
+      "cards": 7
+    },
+    {
+      "rank": 5089,
       "name": "Laratada",
       "job": 200,
       "level": 22,
@@ -50884,7 +50894,7 @@
       "cards": 25
     },
     {
-      "rank": 5089,
+      "rank": 5090,
       "name": "Gurityos",
       "job": 300,
       "level": 22,
@@ -50894,7 +50904,7 @@
       "cards": 23
     },
     {
-      "rank": 5090,
+      "rank": 5091,
       "name": "Lucky7even",
       "job": 400,
       "level": 22,
@@ -50904,7 +50914,7 @@
       "cards": 26
     },
     {
-      "rank": 5091,
+      "rank": 5092,
       "name": "Swiftslasha",
       "job": 100,
       "level": 22,
@@ -50914,7 +50924,7 @@
       "cards": 18
     },
     {
-      "rank": 5092,
+      "rank": 5093,
       "name": "Bigloganus",
       "job": 100,
       "level": 22,
@@ -50924,7 +50934,7 @@
       "cards": 31
     },
     {
-      "rank": 5093,
+      "rank": 5094,
       "name": "Tots",
       "job": 200,
       "level": 22,
@@ -50934,7 +50944,7 @@
       "cards": 26
     },
     {
-      "rank": 5094,
+      "rank": 5095,
       "name": "DuangDuang",
       "job": 200,
       "level": 22,
@@ -50944,7 +50954,7 @@
       "cards": 25
     },
     {
-      "rank": 5095,
+      "rank": 5096,
       "name": "BoneBreaker",
       "job": 500,
       "level": 22,
@@ -50954,7 +50964,7 @@
       "cards": 20
     },
     {
-      "rank": 5096,
+      "rank": 5097,
       "name": "Stripes",
       "job": 400,
       "level": 22,
@@ -50964,7 +50974,7 @@
       "cards": 20
     },
     {
-      "rank": 5097,
+      "rank": 5098,
       "name": "Countess",
       "job": 400,
       "level": 22,
@@ -50974,7 +50984,7 @@
       "cards": 5
     },
     {
-      "rank": 5098,
+      "rank": 5099,
       "name": "Kinko",
       "job": 400,
       "level": 22,
@@ -50984,7 +50994,7 @@
       "cards": 19
     },
     {
-      "rank": 5099,
+      "rank": 5100,
       "name": "Snowflake",
       "job": 200,
       "level": 22,
@@ -50994,7 +51004,7 @@
       "cards": 5
     },
     {
-      "rank": 5100,
+      "rank": 5101,
       "name": "Sair",
       "job": 500,
       "level": 22,
@@ -51004,7 +51014,7 @@
       "cards": 11
     },
     {
-      "rank": 5101,
+      "rank": 5102,
       "name": "waterbottle",
       "job": 400,
       "level": 22,
@@ -51014,7 +51024,7 @@
       "cards": 21
     },
     {
-      "rank": 5102,
+      "rank": 5103,
       "name": "TheRound",
       "job": 100,
       "level": 22,
@@ -51024,7 +51034,7 @@
       "cards": 17
     },
     {
-      "rank": 5103,
+      "rank": 5104,
       "name": "Keebler",
       "job": 200,
       "level": 22,
@@ -51034,7 +51044,7 @@
       "cards": 22
     },
     {
-      "rank": 5104,
+      "rank": 5105,
       "name": "Imhomenow",
       "job": 300,
       "level": 22,
@@ -51044,7 +51054,7 @@
       "cards": 21
     },
     {
-      "rank": 5105,
+      "rank": 5106,
       "name": "3betmachine",
       "job": 100,
       "level": 22,
@@ -51054,7 +51064,7 @@
       "cards": 11
     },
     {
-      "rank": 5106,
+      "rank": 5107,
       "name": "bennett",
       "job": 200,
       "level": 22,
@@ -51064,7 +51074,7 @@
       "cards": 12
     },
     {
-      "rank": 5107,
+      "rank": 5108,
       "name": "Karb",
       "job": 100,
       "level": 22,
@@ -51074,7 +51084,7 @@
       "cards": 45
     },
     {
-      "rank": 5108,
+      "rank": 5109,
       "name": "SixSeven",
       "job": 400,
       "level": 22,
@@ -51084,7 +51094,7 @@
       "cards": 20
     },
     {
-      "rank": 5109,
+      "rank": 5110,
       "name": "Keke0614",
       "job": 200,
       "level": 22,
@@ -51094,7 +51104,7 @@
       "cards": 18
     },
     {
-      "rank": 5110,
+      "rank": 5111,
       "name": "Tabo",
       "job": 400,
       "level": 22,
@@ -51104,7 +51114,7 @@
       "cards": 18
     },
     {
-      "rank": 5111,
+      "rank": 5112,
       "name": "DirtyHB",
       "job": 100,
       "level": 22,
@@ -51114,7 +51124,7 @@
       "cards": 26
     },
     {
-      "rank": 5112,
+      "rank": 5113,
       "name": "Grano",
       "job": 100,
       "level": 22,
@@ -51124,7 +51134,7 @@
       "cards": 19
     },
     {
-      "rank": 5113,
+      "rank": 5114,
       "name": "BlueDream",
       "job": 400,
       "level": 22,
@@ -51134,7 +51144,7 @@
       "cards": 27
     },
     {
-      "rank": 5114,
+      "rank": 5115,
       "name": "Hobo",
       "job": 400,
       "level": 22,
@@ -51144,7 +51154,7 @@
       "cards": 25
     },
     {
-      "rank": 5115,
+      "rank": 5116,
       "name": "Latcho",
       "job": 300,
       "level": 22,
@@ -51154,7 +51164,7 @@
       "cards": 28
     },
     {
-      "rank": 5116,
+      "rank": 5117,
       "name": "Milk02",
       "job": 100,
       "level": 22,
@@ -51164,7 +51174,7 @@
       "cards": 20
     },
     {
-      "rank": 5117,
+      "rank": 5118,
       "name": "Kimchee",
       "job": 400,
       "level": 22,
@@ -51174,7 +51184,7 @@
       "cards": 23
     },
     {
-      "rank": 5118,
+      "rank": 5119,
       "name": "Bustanut",
       "job": 100,
       "level": 22,
@@ -51184,7 +51194,7 @@
       "cards": 17
     },
     {
-      "rank": 5119,
+      "rank": 5120,
       "name": "Aloof",
       "job": 300,
       "level": 22,
@@ -51194,7 +51204,7 @@
       "cards": 18
     },
     {
-      "rank": 5120,
+      "rank": 5121,
       "name": "Roikill",
       "job": 200,
       "level": 22,
@@ -51204,7 +51214,7 @@
       "cards": 17
     },
     {
-      "rank": 5121,
+      "rank": 5122,
       "name": "VanGuard",
       "job": 100,
       "level": 22,
@@ -51214,7 +51224,7 @@
       "cards": 8
     },
     {
-      "rank": 5122,
+      "rank": 5123,
       "name": "Froggie",
       "job": 400,
       "level": 22,
@@ -51224,7 +51234,7 @@
       "cards": 13
     },
     {
-      "rank": 5123,
+      "rank": 5124,
       "name": "RyuKnight",
       "job": 100,
       "level": 22,
@@ -51234,7 +51244,7 @@
       "cards": 19
     },
     {
-      "rank": 5124,
+      "rank": 5125,
       "name": "Lunarocks",
       "job": 200,
       "level": 22,
@@ -51244,7 +51254,7 @@
       "cards": 13
     },
     {
-      "rank": 5125,
+      "rank": 5126,
       "name": "Tankybria",
       "job": 100,
       "level": 22,
@@ -51254,7 +51264,7 @@
       "cards": 14
     },
     {
-      "rank": 5126,
+      "rank": 5127,
       "name": "yoodi",
       "job": 400,
       "level": 22,
@@ -51264,7 +51274,7 @@
       "cards": 23
     },
     {
-      "rank": 5127,
+      "rank": 5128,
       "name": "Jinsei",
       "job": 500,
       "level": 22,
@@ -51274,7 +51284,7 @@
       "cards": 18
     },
     {
-      "rank": 5128,
+      "rank": 5129,
       "name": "Saoirse",
       "job": 200,
       "level": 22,
@@ -51284,7 +51294,7 @@
       "cards": 21
     },
     {
-      "rank": 5129,
+      "rank": 5130,
       "name": "Hexadoll",
       "job": 400,
       "level": 22,
@@ -51294,7 +51304,7 @@
       "cards": 21
     },
     {
-      "rank": 5130,
+      "rank": 5131,
       "name": "Fliffa",
       "job": 200,
       "level": 22,
@@ -51304,7 +51314,7 @@
       "cards": 10
     },
     {
-      "rank": 5131,
+      "rank": 5132,
       "name": "CreamyPoos",
       "job": 200,
       "level": 22,
@@ -51314,7 +51324,7 @@
       "cards": 16
     },
     {
-      "rank": 5132,
+      "rank": 5133,
       "name": "iCokey",
       "job": 200,
       "level": 22,
@@ -51324,7 +51334,7 @@
       "cards": 19
     },
     {
-      "rank": 5133,
+      "rank": 5134,
       "name": "Noctvm",
       "job": 400,
       "level": 22,
@@ -51334,7 +51344,7 @@
       "cards": 17
     },
     {
-      "rank": 5134,
+      "rank": 5135,
       "name": "Melancholy",
       "job": 200,
       "level": 22,
@@ -51344,7 +51354,7 @@
       "cards": 23
     },
     {
-      "rank": 5135,
+      "rank": 5136,
       "name": "DotDot",
       "job": 200,
       "level": 22,
@@ -51354,7 +51364,7 @@
       "cards": 28
     },
     {
-      "rank": 5136,
+      "rank": 5137,
       "name": "Gever",
       "job": 300,
       "level": 22,
@@ -51364,7 +51374,7 @@
       "cards": 23
     },
     {
-      "rank": 5137,
+      "rank": 5138,
       "name": "SerAdrith",
       "job": 100,
       "level": 22,
@@ -51374,7 +51384,7 @@
       "cards": 14
     },
     {
-      "rank": 5138,
+      "rank": 5139,
       "name": "Peremalfait",
       "job": 400,
       "level": 22,
@@ -51384,7 +51394,7 @@
       "cards": 11
     },
     {
-      "rank": 5139,
+      "rank": 5140,
       "name": "Shaun",
       "job": 300,
       "level": 22,
@@ -51394,7 +51404,7 @@
       "cards": 27
     },
     {
-      "rank": 5140,
+      "rank": 5141,
       "name": "Duma",
       "job": 400,
       "level": 22,
@@ -51404,7 +51414,7 @@
       "cards": 19
     },
     {
-      "rank": 5141,
+      "rank": 5142,
       "name": "Zumaboy",
       "job": 100,
       "level": 22,
@@ -51414,7 +51424,7 @@
       "cards": 13
     },
     {
-      "rank": 5142,
+      "rank": 5143,
       "name": "Jhinx",
       "job": 500,
       "level": 22,
@@ -51424,7 +51434,7 @@
       "cards": 26
     },
     {
-      "rank": 5143,
+      "rank": 5144,
       "name": "Naodamais",
       "job": 100,
       "level": 22,
@@ -51434,7 +51444,7 @@
       "cards": 29
     },
     {
-      "rank": 5144,
+      "rank": 5145,
       "name": "WizerdlolSad",
       "job": 400,
       "level": 22,
@@ -51444,7 +51454,7 @@
       "cards": 13
     },
     {
-      "rank": 5145,
+      "rank": 5146,
       "name": "xDor1moNx",
       "job": 400,
       "level": 22,
@@ -51454,7 +51464,7 @@
       "cards": 18
     },
     {
-      "rank": 5146,
+      "rank": 5147,
       "name": "Keffy",
       "job": 100,
       "level": 22,
@@ -51464,7 +51474,7 @@
       "cards": 22
     },
     {
-      "rank": 5147,
+      "rank": 5148,
       "name": "frepy",
       "job": 500,
       "level": 22,
@@ -51474,7 +51484,7 @@
       "cards": 19
     },
     {
-      "rank": 5148,
+      "rank": 5149,
       "name": "Molasses",
       "job": 400,
       "level": 22,
@@ -51484,7 +51494,7 @@
       "cards": 19
     },
     {
-      "rank": 5149,
+      "rank": 5150,
       "name": "0oxo0",
       "job": 200,
       "level": 22,
@@ -51494,7 +51504,7 @@
       "cards": 23
     },
     {
-      "rank": 5150,
+      "rank": 5151,
       "name": "nommi",
       "job": 300,
       "level": 22,
@@ -51504,7 +51514,7 @@
       "cards": 26
     },
     {
-      "rank": 5151,
+      "rank": 5152,
       "name": "SpearSmash",
       "job": 100,
       "level": 22,
@@ -51514,7 +51524,7 @@
       "cards": 17
     },
     {
-      "rank": 5152,
+      "rank": 5153,
       "name": "Ashie",
       "job": 200,
       "level": 22,
@@ -51524,7 +51534,7 @@
       "cards": 14
     },
     {
-      "rank": 5153,
+      "rank": 5154,
       "name": "Mikux2",
       "job": 300,
       "level": 22,
@@ -51534,7 +51544,7 @@
       "cards": 32
     },
     {
-      "rank": 5154,
+      "rank": 5155,
       "name": "Aeloria",
       "job": 400,
       "level": 22,
@@ -51544,7 +51554,7 @@
       "cards": 10
     },
     {
-      "rank": 5155,
+      "rank": 5156,
       "name": "SebasBM",
       "job": 300,
       "level": 22,
@@ -51554,7 +51564,7 @@
       "cards": 21
     },
     {
-      "rank": 5156,
+      "rank": 5157,
       "name": "hype",
       "job": 100,
       "level": 22,
@@ -51564,7 +51574,7 @@
       "cards": 17
     },
     {
-      "rank": 5157,
+      "rank": 5158,
       "name": "Danest",
       "job": 100,
       "level": 22,
@@ -51574,7 +51584,7 @@
       "cards": 23
     },
     {
-      "rank": 5158,
+      "rank": 5159,
       "name": "SlimeStompa",
       "job": 500,
       "level": 22,
@@ -51584,7 +51594,7 @@
       "cards": 14
     },
     {
-      "rank": 5159,
+      "rank": 5160,
       "name": "FernyFlurry",
       "job": 400,
       "level": 22,
@@ -51594,7 +51604,7 @@
       "cards": 15
     },
     {
-      "rank": 5160,
+      "rank": 5161,
       "name": "Peppermint",
       "job": 200,
       "level": 22,
@@ -51604,7 +51614,7 @@
       "cards": 22
     },
     {
-      "rank": 5161,
+      "rank": 5162,
       "name": "Trixie",
       "job": 500,
       "level": 22,
@@ -51614,7 +51624,7 @@
       "cards": 12
     },
     {
-      "rank": 5162,
+      "rank": 5163,
       "name": "NpHS",
       "job": 200,
       "level": 22,
@@ -51624,7 +51634,7 @@
       "cards": 2
     },
     {
-      "rank": 5163,
+      "rank": 5164,
       "name": "Takoyaki",
       "job": 200,
       "level": 22,
@@ -51634,7 +51644,7 @@
       "cards": 29
     },
     {
-      "rank": 5164,
+      "rank": 5165,
       "name": "Tsyue",
       "job": 500,
       "level": 22,
@@ -51644,7 +51654,7 @@
       "cards": 23
     },
     {
-      "rank": 5165,
+      "rank": 5166,
       "name": "Potenza",
       "job": 100,
       "level": 22,
@@ -51654,7 +51664,7 @@
       "cards": 18
     },
     {
-      "rank": 5166,
+      "rank": 5167,
       "name": "Honk",
       "job": 100,
       "level": 22,
@@ -51664,7 +51674,7 @@
       "cards": 28
     },
     {
-      "rank": 5167,
+      "rank": 5168,
       "name": "BoiJorge",
       "job": 100,
       "level": 22,
@@ -51674,7 +51684,7 @@
       "cards": 17
     },
     {
-      "rank": 5168,
+      "rank": 5169,
       "name": "ILOVEMYWIFE",
       "job": 400,
       "level": 22,
@@ -51684,7 +51694,7 @@
       "cards": 23
     },
     {
-      "rank": 5169,
+      "rank": 5170,
       "name": "Apostle",
       "job": 200,
       "level": 22,
@@ -51694,7 +51704,7 @@
       "cards": 18
     },
     {
-      "rank": 5170,
+      "rank": 5171,
       "name": "HighBall",
       "job": 400,
       "level": 22,
@@ -51704,7 +51714,7 @@
       "cards": 18
     },
     {
-      "rank": 5171,
+      "rank": 5172,
       "name": "Oomph",
       "job": 300,
       "level": 22,
@@ -51714,7 +51724,7 @@
       "cards": 23
     },
     {
-      "rank": 5172,
+      "rank": 5173,
       "name": "TheKnightBC5",
       "job": 100,
       "level": 22,
@@ -51724,7 +51734,7 @@
       "cards": 19
     },
     {
-      "rank": 5173,
+      "rank": 5174,
       "name": "LuoTian",
       "job": 400,
       "level": 22,
@@ -51734,7 +51744,7 @@
       "cards": 28
     },
     {
-      "rank": 5174,
+      "rank": 5175,
       "name": "Redwiz",
       "job": 400,
       "level": 22,
@@ -51744,7 +51754,7 @@
       "cards": 27
     },
     {
-      "rank": 5175,
+      "rank": 5176,
       "name": "Haruma",
       "job": 300,
       "level": 22,
@@ -51754,7 +51764,7 @@
       "cards": 24
     },
     {
-      "rank": 5176,
+      "rank": 5177,
       "name": "Wuggsywoogle",
       "job": 200,
       "level": 22,
@@ -51764,7 +51774,7 @@
       "cards": 20
     },
     {
-      "rank": 5177,
+      "rank": 5178,
       "name": "grit",
       "job": 400,
       "level": 22,
@@ -51774,7 +51784,7 @@
       "cards": 18
     },
     {
-      "rank": 5178,
+      "rank": 5179,
       "name": "Merel",
       "job": 300,
       "level": 22,
@@ -51784,7 +51794,7 @@
       "cards": 24
     },
     {
-      "rank": 5179,
+      "rank": 5180,
       "name": "CAPS",
       "job": 0,
       "level": 22,
@@ -51794,7 +51804,7 @@
       "cards": 25
     },
     {
-      "rank": 5180,
+      "rank": 5181,
       "name": "Reverse",
       "job": 400,
       "level": 22,
@@ -51804,7 +51814,7 @@
       "cards": 15
     },
     {
-      "rank": 5181,
+      "rank": 5182,
       "name": "Wonder",
       "job": 300,
       "level": 22,
@@ -51814,7 +51824,7 @@
       "cards": 25
     },
     {
-      "rank": 5182,
+      "rank": 5183,
       "name": "TekloBoost",
       "job": 300,
       "level": 22,
@@ -51824,7 +51834,7 @@
       "cards": 19
     },
     {
-      "rank": 5183,
+      "rank": 5184,
       "name": "clasiw8",
       "job": 300,
       "level": 22,
@@ -51834,7 +51844,7 @@
       "cards": 31
     },
     {
-      "rank": 5184,
+      "rank": 5185,
       "name": "koifish",
       "job": 100,
       "level": 22,
@@ -51844,7 +51854,7 @@
       "cards": 8
     },
     {
-      "rank": 5185,
+      "rank": 5186,
       "name": "Dunsparce",
       "job": 100,
       "level": 22,
@@ -51854,7 +51864,7 @@
       "cards": 34
     },
     {
-      "rank": 5186,
+      "rank": 5187,
       "name": "Raze",
       "job": 400,
       "level": 22,
@@ -51864,7 +51874,7 @@
       "cards": 26
     },
     {
-      "rank": 5187,
+      "rank": 5188,
       "name": "Vancouver",
       "job": 300,
       "level": 22,
@@ -51874,7 +51884,7 @@
       "cards": 19
     },
     {
-      "rank": 5188,
+      "rank": 5189,
       "name": "PaperCut",
       "job": 400,
       "level": 22,
@@ -51884,7 +51894,7 @@
       "cards": 12
     },
     {
-      "rank": 5189,
+      "rank": 5190,
       "name": "MintBerry",
       "job": 100,
       "level": 22,
@@ -51894,7 +51904,7 @@
       "cards": 28
     },
     {
-      "rank": 5190,
+      "rank": 5191,
       "name": "Foximry",
       "job": 400,
       "level": 22,
@@ -51904,7 +51914,7 @@
       "cards": 32
     },
     {
-      "rank": 5191,
+      "rank": 5192,
       "name": "kepal",
       "job": 300,
       "level": 22,
@@ -51914,7 +51924,7 @@
       "cards": 17
     },
     {
-      "rank": 5192,
+      "rank": 5193,
       "name": "VoidStaff",
       "job": 100,
       "level": 22,
@@ -51924,7 +51934,7 @@
       "cards": 25
     },
     {
-      "rank": 5193,
+      "rank": 5194,
       "name": "Aaliyah",
       "job": 100,
       "level": 22,
@@ -51934,7 +51944,7 @@
       "cards": 13
     },
     {
-      "rank": 5194,
+      "rank": 5195,
       "name": "Raijin",
       "job": 200,
       "level": 22,
@@ -51944,7 +51954,7 @@
       "cards": 14
     },
     {
-      "rank": 5195,
+      "rank": 5196,
       "name": "Heezy",
       "job": 400,
       "level": 22,
@@ -51954,7 +51964,7 @@
       "cards": 19
     },
     {
-      "rank": 5196,
+      "rank": 5197,
       "name": "YAKULT",
       "job": 200,
       "level": 22,
@@ -51964,7 +51974,7 @@
       "cards": 3
     },
     {
-      "rank": 5197,
+      "rank": 5198,
       "name": "TwoThirtyTwo",
       "job": 300,
       "level": 22,
@@ -51974,7 +51984,7 @@
       "cards": 30
     },
     {
-      "rank": 5198,
+      "rank": 5199,
       "name": "Laurents",
       "job": 100,
       "level": 22,
@@ -51984,7 +51994,7 @@
       "cards": 24
     },
     {
-      "rank": 5199,
+      "rank": 5200,
       "name": "Warpspider",
       "job": 300,
       "level": 22,
@@ -51994,7 +52004,7 @@
       "cards": 9
     },
     {
-      "rank": 5200,
+      "rank": 5201,
       "name": "mimi2201",
       "job": 200,
       "level": 22,
@@ -52004,7 +52014,7 @@
       "cards": 26
     },
     {
-      "rank": 5201,
+      "rank": 5202,
       "name": "hierophant",
       "job": 200,
       "level": 22,
@@ -52014,7 +52024,7 @@
       "cards": 21
     },
     {
-      "rank": 5202,
+      "rank": 5203,
       "name": "oilrig",
       "job": 400,
       "level": 22,
@@ -52024,7 +52034,7 @@
       "cards": 22
     },
     {
-      "rank": 5203,
+      "rank": 5204,
       "name": "DOYOUEATASS",
       "job": 400,
       "level": 22,
@@ -52034,7 +52044,7 @@
       "cards": 7
     },
     {
-      "rank": 5204,
+      "rank": 5205,
       "name": "AvidiKadivi",
       "job": 200,
       "level": 22,
@@ -52044,7 +52054,7 @@
       "cards": 19
     },
     {
-      "rank": 5205,
+      "rank": 5206,
       "name": "DrKelp",
       "job": 300,
       "level": 22,
@@ -52054,7 +52064,7 @@
       "cards": 29
     },
     {
-      "rank": 5206,
+      "rank": 5207,
       "name": "Nowa",
       "job": 400,
       "level": 22,
@@ -52064,7 +52074,7 @@
       "cards": 22
     },
     {
-      "rank": 5207,
+      "rank": 5208,
       "name": "MonsterMash",
       "job": 100,
       "level": 22,
@@ -52074,7 +52084,7 @@
       "cards": 16
     },
     {
-      "rank": 5208,
+      "rank": 5209,
       "name": "EZI0",
       "job": 200,
       "level": 22,
@@ -52084,7 +52094,7 @@
       "cards": 26
     },
     {
-      "rank": 5209,
+      "rank": 5210,
       "name": "VezeI",
       "job": 100,
       "level": 22,
@@ -52094,7 +52104,7 @@
       "cards": 23
     },
     {
-      "rank": 5210,
+      "rank": 5211,
       "name": "SenneMM",
       "job": 300,
       "level": 22,
@@ -52104,7 +52114,7 @@
       "cards": 13
     },
     {
-      "rank": 5211,
+      "rank": 5212,
       "name": "iRyan",
       "job": 200,
       "level": 22,
@@ -52114,7 +52124,7 @@
       "cards": 17
     },
     {
-      "rank": 5212,
+      "rank": 5213,
       "name": "Veltpunch",
       "job": 100,
       "level": 22,
@@ -52124,7 +52134,7 @@
       "cards": 34
     },
     {
-      "rank": 5213,
+      "rank": 5214,
       "name": "Squib",
       "job": 200,
       "level": 22,
@@ -52134,7 +52144,7 @@
       "cards": 25
     },
     {
-      "rank": 5214,
+      "rank": 5215,
       "name": "Lazyturtle",
       "job": 100,
       "level": 22,
@@ -52144,7 +52154,7 @@
       "cards": 18
     },
     {
-      "rank": 5215,
+      "rank": 5216,
       "name": "KimchiMandu",
       "job": 200,
       "level": 22,
@@ -52152,16 +52162,6 @@
       "fame": 9,
       "quests": 87,
       "cards": 14
-    },
-    {
-      "rank": 5216,
-      "name": "ZeRoStArZ",
-      "job": 400,
-      "level": 22,
-      "experience": 4474,
-      "fame": 2,
-      "quests": 61,
-      "cards": 6
     },
     {
       "rank": 5217,
@@ -58995,6 +58995,16 @@
     },
     {
       "rank": 5900,
+      "name": "thx4urtime",
+      "job": 400,
+      "level": 19,
+      "experience": 2910,
+      "fame": 6,
+      "quests": 79,
+      "cards": 17
+    },
+    {
+      "rank": 5901,
       "name": "ElieFromTLOU",
       "job": 200,
       "level": 19,
@@ -59004,7 +59014,7 @@
       "cards": 14
     },
     {
-      "rank": 5901,
+      "rank": 5902,
       "name": "Joel",
       "job": 100,
       "level": 19,
@@ -59014,7 +59024,7 @@
       "cards": 15
     },
     {
-      "rank": 5902,
+      "rank": 5903,
       "name": "GomesBr",
       "job": 500,
       "level": 19,
@@ -59024,7 +59034,7 @@
       "cards": 12
     },
     {
-      "rank": 5903,
+      "rank": 5904,
       "name": "Sooooul",
       "job": 100,
       "level": 19,
@@ -59034,7 +59044,7 @@
       "cards": 16
     },
     {
-      "rank": 5904,
+      "rank": 5905,
       "name": "Coop",
       "job": 200,
       "level": 19,
@@ -59044,7 +59054,7 @@
       "cards": 16
     },
     {
-      "rank": 5905,
+      "rank": 5906,
       "name": "brancosba",
       "job": 400,
       "level": 19,
@@ -59054,7 +59064,7 @@
       "cards": 18
     },
     {
-      "rank": 5906,
+      "rank": 5907,
       "name": "BarnacleBoy",
       "job": 200,
       "level": 19,
@@ -59064,7 +59074,7 @@
       "cards": 8
     },
     {
-      "rank": 5907,
+      "rank": 5908,
       "name": "KluckBucc",
       "job": 500,
       "level": 19,
@@ -59074,7 +59084,7 @@
       "cards": 17
     },
     {
-      "rank": 5908,
+      "rank": 5909,
       "name": "KaLuMul",
       "job": 500,
       "level": 19,
@@ -59084,7 +59094,7 @@
       "cards": 7
     },
     {
-      "rank": 5909,
+      "rank": 5910,
       "name": "Phantochi",
       "job": 300,
       "level": 19,
@@ -59094,7 +59104,7 @@
       "cards": 17
     },
     {
-      "rank": 5910,
+      "rank": 5911,
       "name": "MissLay",
       "job": 200,
       "level": 19,
@@ -59104,7 +59114,7 @@
       "cards": 6
     },
     {
-      "rank": 5911,
+      "rank": 5912,
       "name": "DeFamed69",
       "job": 100,
       "level": 19,
@@ -59114,7 +59124,7 @@
       "cards": 13
     },
     {
-      "rank": 5912,
+      "rank": 5913,
       "name": "Noppa",
       "job": 300,
       "level": 19,
@@ -59124,7 +59134,7 @@
       "cards": 3
     },
     {
-      "rank": 5913,
+      "rank": 5914,
       "name": "ShockTherapy",
       "job": 200,
       "level": 19,
@@ -59134,7 +59144,7 @@
       "cards": 9
     },
     {
-      "rank": 5914,
+      "rank": 5915,
       "name": "Pootis",
       "job": 100,
       "level": 19,
@@ -59144,7 +59154,7 @@
       "cards": 14
     },
     {
-      "rank": 5915,
+      "rank": 5916,
       "name": "Bloodverd",
       "job": 200,
       "level": 19,
@@ -59154,7 +59164,7 @@
       "cards": 15
     },
     {
-      "rank": 5916,
+      "rank": 5917,
       "name": "Jaigo",
       "job": 400,
       "level": 19,
@@ -59164,7 +59174,7 @@
       "cards": 13
     },
     {
-      "rank": 5917,
+      "rank": 5918,
       "name": "Volibear",
       "job": 200,
       "level": 19,
@@ -59174,7 +59184,7 @@
       "cards": 0
     },
     {
-      "rank": 5918,
+      "rank": 5919,
       "name": "Xilzy",
       "job": 200,
       "level": 19,
@@ -59184,7 +59194,7 @@
       "cards": 6
     },
     {
-      "rank": 5919,
+      "rank": 5920,
       "name": "Avera",
       "job": 400,
       "level": 19,
@@ -59194,7 +59204,7 @@
       "cards": 16
     },
     {
-      "rank": 5920,
+      "rank": 5921,
       "name": "Cyanite",
       "job": 300,
       "level": 19,
@@ -59204,7 +59214,7 @@
       "cards": 11
     },
     {
-      "rank": 5921,
+      "rank": 5922,
       "name": "Deva",
       "job": 400,
       "level": 19,
@@ -59214,7 +59224,7 @@
       "cards": 15
     },
     {
-      "rank": 5922,
+      "rank": 5923,
       "name": "Malaysia",
       "job": 300,
       "level": 19,
@@ -59224,7 +59234,7 @@
       "cards": 15
     },
     {
-      "rank": 5923,
+      "rank": 5924,
       "name": "koga",
       "job": 100,
       "level": 19,
@@ -59234,7 +59244,7 @@
       "cards": 15
     },
     {
-      "rank": 5924,
+      "rank": 5925,
       "name": "Nobleze",
       "job": 200,
       "level": 19,
@@ -59244,7 +59254,7 @@
       "cards": 12
     },
     {
-      "rank": 5925,
+      "rank": 5926,
       "name": "Leafer",
       "job": 500,
       "level": 19,
@@ -59254,7 +59264,7 @@
       "cards": 7
     },
     {
-      "rank": 5926,
+      "rank": 5927,
       "name": "Valaril",
       "job": 100,
       "level": 19,
@@ -59264,7 +59274,7 @@
       "cards": 16
     },
     {
-      "rank": 5927,
+      "rank": 5928,
       "name": "Anaka",
       "job": 200,
       "level": 19,
@@ -59274,7 +59284,7 @@
       "cards": 11
     },
     {
-      "rank": 5928,
+      "rank": 5929,
       "name": "Sleepyyy",
       "job": 100,
       "level": 19,
@@ -59284,7 +59294,7 @@
       "cards": 24
     },
     {
-      "rank": 5929,
+      "rank": 5930,
       "name": "OneKickRick",
       "job": 500,
       "level": 19,
@@ -59294,7 +59304,7 @@
       "cards": 12
     },
     {
-      "rank": 5930,
+      "rank": 5931,
       "name": "TheQ",
       "job": 300,
       "level": 19,
@@ -59304,7 +59314,7 @@
       "cards": 11
     },
     {
-      "rank": 5931,
+      "rank": 5932,
       "name": "Mithras",
       "job": 100,
       "level": 19,
@@ -59314,7 +59324,7 @@
       "cards": 23
     },
     {
-      "rank": 5932,
+      "rank": 5933,
       "name": "Sixpence",
       "job": 500,
       "level": 19,
@@ -59324,7 +59334,7 @@
       "cards": 2
     },
     {
-      "rank": 5933,
+      "rank": 5934,
       "name": "Vihale",
       "job": 100,
       "level": 19,
@@ -59334,7 +59344,7 @@
       "cards": 9
     },
     {
-      "rank": 5934,
+      "rank": 5935,
       "name": "Rorry",
       "job": 100,
       "level": 19,
@@ -59344,7 +59354,7 @@
       "cards": 20
     },
     {
-      "rank": 5935,
+      "rank": 5936,
       "name": "Mobius1",
       "job": 200,
       "level": 19,
@@ -59354,7 +59364,7 @@
       "cards": 11
     },
     {
-      "rank": 5936,
+      "rank": 5937,
       "name": "Frozen",
       "job": 200,
       "level": 19,
@@ -59364,7 +59374,7 @@
       "cards": 6
     },
     {
-      "rank": 5937,
+      "rank": 5938,
       "name": "Arouse",
       "job": 100,
       "level": 19,
@@ -59374,7 +59384,7 @@
       "cards": 19
     },
     {
-      "rank": 5938,
+      "rank": 5939,
       "name": "Ehliens",
       "job": 300,
       "level": 19,
@@ -59384,7 +59394,7 @@
       "cards": 16
     },
     {
-      "rank": 5939,
+      "rank": 5940,
       "name": "PureGod",
       "job": 400,
       "level": 19,
@@ -59394,7 +59404,7 @@
       "cards": 19
     },
     {
-      "rank": 5940,
+      "rank": 5941,
       "name": "HeatedBread",
       "job": 300,
       "level": 19,
@@ -59404,7 +59414,7 @@
       "cards": 17
     },
     {
-      "rank": 5941,
+      "rank": 5942,
       "name": "BAMBAZEOSEM",
       "job": 300,
       "level": 19,
@@ -59414,7 +59424,7 @@
       "cards": 15
     },
     {
-      "rank": 5942,
+      "rank": 5943,
       "name": "Promise",
       "job": 100,
       "level": 19,
@@ -59424,7 +59434,7 @@
       "cards": 9
     },
     {
-      "rank": 5943,
+      "rank": 5944,
       "name": "YoungJules",
       "job": 300,
       "level": 19,
@@ -59434,7 +59444,7 @@
       "cards": 10
     },
     {
-      "rank": 5944,
+      "rank": 5945,
       "name": "LilSovs",
       "job": 100,
       "level": 19,
@@ -59444,7 +59454,7 @@
       "cards": 19
     },
     {
-      "rank": 5945,
+      "rank": 5946,
       "name": "bugonia",
       "job": 500,
       "level": 19,
@@ -59454,7 +59464,7 @@
       "cards": 11
     },
     {
-      "rank": 5946,
+      "rank": 5947,
       "name": "Jinh",
       "job": 100,
       "level": 19,
@@ -59464,7 +59474,7 @@
       "cards": 14
     },
     {
-      "rank": 5947,
+      "rank": 5948,
       "name": "lockap",
       "job": 100,
       "level": 19,
@@ -59474,7 +59484,7 @@
       "cards": 21
     },
     {
-      "rank": 5948,
+      "rank": 5949,
       "name": "Greey",
       "job": 100,
       "level": 19,
@@ -59484,7 +59494,7 @@
       "cards": 7
     },
     {
-      "rank": 5949,
+      "rank": 5950,
       "name": "Zel2a",
       "job": 100,
       "level": 19,
@@ -59494,7 +59504,7 @@
       "cards": 17
     },
     {
-      "rank": 5950,
+      "rank": 5951,
       "name": "KoolMonoxide",
       "job": 400,
       "level": 19,
@@ -59504,7 +59514,7 @@
       "cards": 1
     },
     {
-      "rank": 5951,
+      "rank": 5952,
       "name": "TangTang",
       "job": 400,
       "level": 19,
@@ -59514,7 +59524,7 @@
       "cards": 19
     },
     {
-      "rank": 5952,
+      "rank": 5953,
       "name": "Hakase",
       "job": 400,
       "level": 19,
@@ -59524,7 +59534,7 @@
       "cards": 11
     },
     {
-      "rank": 5953,
+      "rank": 5954,
       "name": "Jezza",
       "job": 300,
       "level": 19,
@@ -59534,7 +59544,7 @@
       "cards": 15
     },
     {
-      "rank": 5954,
+      "rank": 5955,
       "name": "Dsykes",
       "job": 200,
       "level": 19,
@@ -59544,7 +59554,7 @@
       "cards": 15
     },
     {
-      "rank": 5955,
+      "rank": 5956,
       "name": "HolyBitshop",
       "job": 200,
       "level": 19,
@@ -59554,7 +59564,7 @@
       "cards": 2
     },
     {
-      "rank": 5956,
+      "rank": 5957,
       "name": "Zapper",
       "job": 200,
       "level": 19,
@@ -59564,7 +59574,7 @@
       "cards": 14
     },
     {
-      "rank": 5957,
+      "rank": 5958,
       "name": "Horsey",
       "job": 100,
       "level": 19,
@@ -59574,7 +59584,7 @@
       "cards": 16
     },
     {
-      "rank": 5958,
+      "rank": 5959,
       "name": "Spaz",
       "job": 500,
       "level": 19,
@@ -59584,7 +59594,7 @@
       "cards": 7
     },
     {
-      "rank": 5959,
+      "rank": 5960,
       "name": "BugsBunny",
       "job": 300,
       "level": 19,
@@ -59594,7 +59604,7 @@
       "cards": 6
     },
     {
-      "rank": 5960,
+      "rank": 5961,
       "name": "lmTheo1",
       "job": 100,
       "level": 19,
@@ -59604,7 +59614,7 @@
       "cards": 19
     },
     {
-      "rank": 5961,
+      "rank": 5962,
       "name": "Ruseberry",
       "job": 300,
       "level": 19,
@@ -59614,7 +59624,7 @@
       "cards": 12
     },
     {
-      "rank": 5962,
+      "rank": 5963,
       "name": "Brae",
       "job": 200,
       "level": 19,
@@ -59624,7 +59634,7 @@
       "cards": 16
     },
     {
-      "rank": 5963,
+      "rank": 5964,
       "name": "Bandi",
       "job": 300,
       "level": 19,
@@ -59634,7 +59644,7 @@
       "cards": 16
     },
     {
-      "rank": 5964,
+      "rank": 5965,
       "name": "PureAgony",
       "job": 200,
       "level": 19,
@@ -59644,7 +59654,7 @@
       "cards": 7
     },
     {
-      "rank": 5965,
+      "rank": 5966,
       "name": "AllenDude",
       "job": 500,
       "level": 19,
@@ -59654,7 +59664,7 @@
       "cards": 12
     },
     {
-      "rank": 5966,
+      "rank": 5967,
       "name": "Brockolacoli",
       "job": 200,
       "level": 19,
@@ -59664,7 +59674,7 @@
       "cards": 22
     },
     {
-      "rank": 5967,
+      "rank": 5968,
       "name": "Crumpbump",
       "job": 100,
       "level": 19,
@@ -59674,7 +59684,7 @@
       "cards": 18
     },
     {
-      "rank": 5968,
+      "rank": 5969,
       "name": "Zenyatta",
       "job": 200,
       "level": 19,
@@ -59684,7 +59694,7 @@
       "cards": 7
     },
     {
-      "rank": 5969,
+      "rank": 5970,
       "name": "Kenji",
       "job": 400,
       "level": 19,
@@ -59694,7 +59704,7 @@
       "cards": 21
     },
     {
-      "rank": 5970,
+      "rank": 5971,
       "name": "Cempaka",
       "job": 200,
       "level": 19,
@@ -59704,7 +59714,7 @@
       "cards": 15
     },
     {
-      "rank": 5971,
+      "rank": 5972,
       "name": "Naikiro",
       "job": 300,
       "level": 19,
@@ -59714,7 +59724,7 @@
       "cards": 6
     },
     {
-      "rank": 5972,
+      "rank": 5973,
       "name": "oMalley",
       "job": 300,
       "level": 19,
@@ -59724,7 +59734,7 @@
       "cards": 25
     },
     {
-      "rank": 5973,
+      "rank": 5974,
       "name": "FoxMeme",
       "job": 300,
       "level": 19,
@@ -59734,7 +59744,7 @@
       "cards": 12
     },
     {
-      "rank": 5974,
+      "rank": 5975,
       "name": "Willamena",
       "job": 100,
       "level": 19,
@@ -59744,7 +59754,7 @@
       "cards": 12
     },
     {
-      "rank": 5975,
+      "rank": 5976,
       "name": "Kenjii",
       "job": 200,
       "level": 19,
@@ -59754,7 +59764,7 @@
       "cards": 17
     },
     {
-      "rank": 5976,
+      "rank": 5977,
       "name": "4thJobBucc",
       "job": 500,
       "level": 18,
@@ -59764,7 +59774,7 @@
       "cards": 8
     },
     {
-      "rank": 5977,
+      "rank": 5978,
       "name": "Bandidos",
       "job": 400,
       "level": 18,
@@ -59774,7 +59784,7 @@
       "cards": 18
     },
     {
-      "rank": 5978,
+      "rank": 5979,
       "name": "Unicorn",
       "job": 300,
       "level": 18,
@@ -59784,7 +59794,7 @@
       "cards": 15
     },
     {
-      "rank": 5979,
+      "rank": 5980,
       "name": "BenDoverHard",
       "job": 400,
       "level": 18,
@@ -59794,7 +59804,7 @@
       "cards": 16
     },
     {
-      "rank": 5980,
+      "rank": 5981,
       "name": "Ursa",
       "job": 400,
       "level": 18,
@@ -59804,7 +59814,7 @@
       "cards": 4
     },
     {
-      "rank": 5981,
+      "rank": 5982,
       "name": "lildog",
       "job": 300,
       "level": 18,
@@ -59814,7 +59824,7 @@
       "cards": 25
     },
     {
-      "rank": 5982,
+      "rank": 5983,
       "name": "lazykangaroo",
       "job": 100,
       "level": 18,
@@ -59824,7 +59834,7 @@
       "cards": 7
     },
     {
-      "rank": 5983,
+      "rank": 5984,
       "name": "Arenie",
       "job": 200,
       "level": 18,
@@ -59834,7 +59844,7 @@
       "cards": 17
     },
     {
-      "rank": 5984,
+      "rank": 5985,
       "name": "Shalom",
       "job": 100,
       "level": 18,
@@ -59844,7 +59854,7 @@
       "cards": 18
     },
     {
-      "rank": 5985,
+      "rank": 5986,
       "name": "RedHorse",
       "job": 500,
       "level": 18,
@@ -59854,7 +59864,7 @@
       "cards": 12
     },
     {
-      "rank": 5986,
+      "rank": 5987,
       "name": "Prinnie",
       "job": 400,
       "level": 18,
@@ -59864,7 +59874,7 @@
       "cards": 14
     },
     {
-      "rank": 5987,
+      "rank": 5988,
       "name": "S2Chanel",
       "job": 300,
       "level": 18,
@@ -59874,7 +59884,7 @@
       "cards": 6
     },
     {
-      "rank": 5988,
+      "rank": 5989,
       "name": "KANATASO",
       "job": 400,
       "level": 18,
@@ -59884,7 +59894,7 @@
       "cards": 12
     },
     {
-      "rank": 5989,
+      "rank": 5990,
       "name": "WillxX",
       "job": 200,
       "level": 18,
@@ -59894,7 +59904,7 @@
       "cards": 13
     },
     {
-      "rank": 5990,
+      "rank": 5991,
       "name": "Erza",
       "job": 100,
       "level": 18,
@@ -59904,7 +59914,7 @@
       "cards": 3
     },
     {
-      "rank": 5991,
+      "rank": 5992,
       "name": "Evangelist",
       "job": 100,
       "level": 18,
@@ -59914,7 +59924,7 @@
       "cards": 13
     },
     {
-      "rank": 5992,
+      "rank": 5993,
       "name": "Scallop",
       "job": 200,
       "level": 18,
@@ -59924,7 +59934,7 @@
       "cards": 13
     },
     {
-      "rank": 5993,
+      "rank": 5994,
       "name": "Igvenum",
       "job": 200,
       "level": 18,
@@ -59934,7 +59944,7 @@
       "cards": 18
     },
     {
-      "rank": 5994,
+      "rank": 5995,
       "name": "Wuropp",
       "job": 200,
       "level": 18,
@@ -59944,7 +59954,7 @@
       "cards": 12
     },
     {
-      "rank": 5995,
+      "rank": 5996,
       "name": "Pager",
       "job": 100,
       "level": 18,
@@ -59954,7 +59964,7 @@
       "cards": 17
     },
     {
-      "rank": 5996,
+      "rank": 5997,
       "name": "tunneling",
       "job": 200,
       "level": 18,
@@ -59964,7 +59974,7 @@
       "cards": 15
     },
     {
-      "rank": 5997,
+      "rank": 5998,
       "name": "CorgiStar",
       "job": 400,
       "level": 18,
@@ -59974,7 +59984,7 @@
       "cards": 12
     },
     {
-      "rank": 5998,
+      "rank": 5999,
       "name": "Jumbie",
       "job": 100,
       "level": 18,
@@ -59984,7 +59994,7 @@
       "cards": 10
     },
     {
-      "rank": 5999,
+      "rank": 6000,
       "name": "Gibonchi",
       "job": 100,
       "level": 18,
@@ -59994,7 +60004,7 @@
       "cards": 14
     },
     {
-      "rank": 6000,
+      "rank": 6001,
       "name": "Kaelan",
       "job": 300,
       "level": 18,
@@ -60004,7 +60014,7 @@
       "cards": 10
     },
     {
-      "rank": 6001,
+      "rank": 6002,
       "name": "LinBaBa",
       "job": 100,
       "level": 18,
@@ -60014,7 +60024,7 @@
       "cards": 8
     },
     {
-      "rank": 6002,
+      "rank": 6003,
       "name": "wiIly",
       "job": 400,
       "level": 18,
@@ -60024,7 +60034,7 @@
       "cards": 14
     },
     {
-      "rank": 6003,
+      "rank": 6004,
       "name": "Perplexa",
       "job": 200,
       "level": 18,
@@ -60034,7 +60044,7 @@
       "cards": 13
     },
     {
-      "rank": 6004,
+      "rank": 6005,
       "name": "xxRaven",
       "job": 100,
       "level": 18,
@@ -60044,7 +60054,7 @@
       "cards": 19
     },
     {
-      "rank": 6005,
+      "rank": 6006,
       "name": "Penelope",
       "job": 300,
       "level": 18,
@@ -60054,7 +60064,7 @@
       "cards": 5
     },
     {
-      "rank": 6006,
+      "rank": 6007,
       "name": "HippoCrit",
       "job": 200,
       "level": 18,
@@ -60064,7 +60074,7 @@
       "cards": 6
     },
     {
-      "rank": 6007,
+      "rank": 6008,
       "name": "mosscookie",
       "job": 300,
       "level": 18,
@@ -60074,7 +60084,7 @@
       "cards": 18
     },
     {
-      "rank": 6008,
+      "rank": 6009,
       "name": "Kuriko",
       "job": 400,
       "level": 18,
@@ -60084,7 +60094,7 @@
       "cards": 11
     },
     {
-      "rank": 6009,
+      "rank": 6010,
       "name": "Frostiefeet",
       "job": 300,
       "level": 18,
@@ -60094,7 +60104,7 @@
       "cards": 12
     },
     {
-      "rank": 6010,
+      "rank": 6011,
       "name": "LordeGouty",
       "job": 200,
       "level": 18,
@@ -60104,7 +60114,7 @@
       "cards": 20
     },
     {
-      "rank": 6011,
+      "rank": 6012,
       "name": "Levio",
       "job": 100,
       "level": 18,
@@ -60114,7 +60124,7 @@
       "cards": 15
     },
     {
-      "rank": 6012,
+      "rank": 6013,
       "name": "slambuild",
       "job": 100,
       "level": 18,
@@ -60124,7 +60134,7 @@
       "cards": 13
     },
     {
-      "rank": 6013,
+      "rank": 6014,
       "name": "Hydrax",
       "job": 400,
       "level": 18,
@@ -60134,7 +60144,7 @@
       "cards": 12
     },
     {
-      "rank": 6014,
+      "rank": 6015,
       "name": "Smumbles",
       "job": 100,
       "level": 18,
@@ -60144,7 +60154,7 @@
       "cards": 10
     },
     {
-      "rank": 6015,
+      "rank": 6016,
       "name": "Chromie",
       "job": 200,
       "level": 18,
@@ -60154,7 +60164,7 @@
       "cards": 13
     },
     {
-      "rank": 6016,
+      "rank": 6017,
       "name": "Reie7",
       "job": 500,
       "level": 18,
@@ -60164,7 +60174,7 @@
       "cards": 11
     },
     {
-      "rank": 6017,
+      "rank": 6018,
       "name": "Ragnar",
       "job": 500,
       "level": 18,
@@ -60174,7 +60184,7 @@
       "cards": 13
     },
     {
-      "rank": 6018,
+      "rank": 6019,
       "name": "Jork",
       "job": 300,
       "level": 18,
@@ -60184,7 +60194,7 @@
       "cards": 17
     },
     {
-      "rank": 6019,
+      "rank": 6020,
       "name": "Pepperoni",
       "job": 300,
       "level": 18,
@@ -60194,7 +60204,7 @@
       "cards": 8
     },
     {
-      "rank": 6020,
+      "rank": 6021,
       "name": "gkssk",
       "job": 400,
       "level": 18,
@@ -60204,7 +60214,7 @@
       "cards": 6
     },
     {
-      "rank": 6021,
+      "rank": 6022,
       "name": "Piratinha",
       "job": 500,
       "level": 18,
@@ -60214,7 +60224,7 @@
       "cards": 15
     },
     {
-      "rank": 6022,
+      "rank": 6023,
       "name": "Kjiji",
       "job": 300,
       "level": 18,
@@ -60224,7 +60234,7 @@
       "cards": 14
     },
     {
-      "rank": 6023,
+      "rank": 6024,
       "name": "Muffins",
       "job": 200,
       "level": 18,
@@ -60234,7 +60244,7 @@
       "cards": 5
     },
     {
-      "rank": 6024,
+      "rank": 6025,
       "name": "cheefhaha",
       "job": 400,
       "level": 18,
@@ -60244,7 +60254,7 @@
       "cards": 8
     },
     {
-      "rank": 6025,
+      "rank": 6026,
       "name": "lutris",
       "job": 300,
       "level": 18,
@@ -60254,7 +60264,7 @@
       "cards": 18
     },
     {
-      "rank": 6026,
+      "rank": 6027,
       "name": "PigGOD",
       "job": 100,
       "level": 18,
@@ -60264,7 +60274,7 @@
       "cards": 18
     },
     {
-      "rank": 6027,
+      "rank": 6028,
       "name": "Aidenpearse",
       "job": 200,
       "level": 18,
@@ -60274,7 +60284,7 @@
       "cards": 3
     },
     {
-      "rank": 6028,
+      "rank": 6029,
       "name": "nite",
       "job": 400,
       "level": 18,
@@ -60284,7 +60294,7 @@
       "cards": 5
     },
     {
-      "rank": 6029,
+      "rank": 6030,
       "name": "Aneshy",
       "job": 200,
       "level": 18,
@@ -60294,7 +60304,7 @@
       "cards": 12
     },
     {
-      "rank": 6030,
+      "rank": 6031,
       "name": "Arthas18",
       "job": 300,
       "level": 18,
@@ -60304,7 +60314,7 @@
       "cards": 12
     },
     {
-      "rank": 6031,
+      "rank": 6032,
       "name": "Problem",
       "job": 200,
       "level": 18,
@@ -60314,7 +60324,7 @@
       "cards": 7
     },
     {
-      "rank": 6032,
+      "rank": 6033,
       "name": "Raki",
       "job": 400,
       "level": 18,
@@ -60324,7 +60334,7 @@
       "cards": 11
     },
     {
-      "rank": 6033,
+      "rank": 6034,
       "name": "Koalitystor",
       "job": 400,
       "level": 18,
@@ -60334,7 +60344,7 @@
       "cards": 14
     },
     {
-      "rank": 6034,
+      "rank": 6035,
       "name": "Chupapi",
       "job": 300,
       "level": 18,
@@ -60344,7 +60354,7 @@
       "cards": 12
     },
     {
-      "rank": 6035,
+      "rank": 6036,
       "name": "Digger",
       "job": 300,
       "level": 18,
@@ -60354,7 +60364,7 @@
       "cards": 16
     },
     {
-      "rank": 6036,
+      "rank": 6037,
       "name": "Celciano",
       "job": 300,
       "level": 18,
@@ -60364,7 +60374,7 @@
       "cards": 8
     },
     {
-      "rank": 6037,
+      "rank": 6038,
       "name": "chicken2",
       "job": 400,
       "level": 18,
@@ -60374,7 +60384,7 @@
       "cards": 14
     },
     {
-      "rank": 6038,
+      "rank": 6039,
       "name": "JVlatt",
       "job": 400,
       "level": 18,
@@ -60384,7 +60394,7 @@
       "cards": 14
     },
     {
-      "rank": 6039,
+      "rank": 6040,
       "name": "Percora",
       "job": 500,
       "level": 18,
@@ -60394,7 +60404,7 @@
       "cards": 8
     },
     {
-      "rank": 6040,
+      "rank": 6041,
       "name": "Rico",
       "job": 200,
       "level": 18,
@@ -60404,7 +60414,7 @@
       "cards": 9
     },
     {
-      "rank": 6041,
+      "rank": 6042,
       "name": "Campari",
       "job": 400,
       "level": 18,
@@ -60414,7 +60424,7 @@
       "cards": 13
     },
     {
-      "rank": 6042,
+      "rank": 6043,
       "name": "BumHero",
       "job": 400,
       "level": 18,
@@ -60424,7 +60434,7 @@
       "cards": 13
     },
     {
-      "rank": 6043,
+      "rank": 6044,
       "name": "Arthur",
       "job": 100,
       "level": 18,
@@ -60434,7 +60444,7 @@
       "cards": 17
     },
     {
-      "rank": 6044,
+      "rank": 6045,
       "name": "MinkMink",
       "job": 500,
       "level": 18,
@@ -60444,7 +60454,7 @@
       "cards": 14
     },
     {
-      "rank": 6045,
+      "rank": 6046,
       "name": "vuurtjeFP",
       "job": 200,
       "level": 18,
@@ -60454,7 +60464,7 @@
       "cards": 14
     },
     {
-      "rank": 6046,
+      "rank": 6047,
       "name": "Vindel",
       "job": 100,
       "level": 18,
@@ -60464,7 +60474,7 @@
       "cards": 10
     },
     {
-      "rank": 6047,
+      "rank": 6048,
       "name": "kyntha",
       "job": 300,
       "level": 18,
@@ -60474,7 +60484,7 @@
       "cards": 7
     },
     {
-      "rank": 6048,
+      "rank": 6049,
       "name": "fael",
       "job": 300,
       "level": 18,
@@ -60484,7 +60494,7 @@
       "cards": 9
     },
     {
-      "rank": 6049,
+      "rank": 6050,
       "name": "Char",
       "job": 100,
       "level": 18,
@@ -60494,7 +60504,7 @@
       "cards": 12
     },
     {
-      "rank": 6050,
+      "rank": 6051,
       "name": "RainyDays",
       "job": 300,
       "level": 18,
@@ -60504,7 +60514,7 @@
       "cards": 8
     },
     {
-      "rank": 6051,
+      "rank": 6052,
       "name": "Louis",
       "job": 300,
       "level": 18,
@@ -60514,7 +60524,7 @@
       "cards": 7
     },
     {
-      "rank": 6052,
+      "rank": 6053,
       "name": "Psych0social",
       "job": 100,
       "level": 18,
@@ -60524,7 +60534,7 @@
       "cards": 6
     },
     {
-      "rank": 6053,
+      "rank": 6054,
       "name": "Ainsley",
       "job": 100,
       "level": 18,
@@ -60534,7 +60544,7 @@
       "cards": 4
     },
     {
-      "rank": 6054,
+      "rank": 6055,
       "name": "hellsin",
       "job": 400,
       "level": 18,
@@ -60544,7 +60554,7 @@
       "cards": 10
     },
     {
-      "rank": 6055,
+      "rank": 6056,
       "name": "Fishu",
       "job": 300,
       "level": 18,
@@ -60554,7 +60564,7 @@
       "cards": 5
     },
     {
-      "rank": 6056,
+      "rank": 6057,
       "name": "Biggie",
       "job": 400,
       "level": 18,
@@ -60564,7 +60574,7 @@
       "cards": 16
     },
     {
-      "rank": 6057,
+      "rank": 6058,
       "name": "onpiR",
       "job": 500,
       "level": 18,
@@ -60574,7 +60584,7 @@
       "cards": 21
     },
     {
-      "rank": 6058,
+      "rank": 6059,
       "name": "TaMii",
       "job": 400,
       "level": 18,
@@ -60584,7 +60594,7 @@
       "cards": 0
     },
     {
-      "rank": 6059,
+      "rank": 6060,
       "name": "WillowWand",
       "job": 200,
       "level": 18,
@@ -60594,7 +60604,7 @@
       "cards": 10
     },
     {
-      "rank": 6060,
+      "rank": 6061,
       "name": "Elecias",
       "job": 200,
       "level": 18,
@@ -60604,7 +60614,7 @@
       "cards": 12
     },
     {
-      "rank": 6061,
+      "rank": 6062,
       "name": "zSpike",
       "job": 400,
       "level": 18,
@@ -60614,7 +60624,7 @@
       "cards": 20
     },
     {
-      "rank": 6062,
+      "rank": 6063,
       "name": "Krocker",
       "job": 500,
       "level": 18,
@@ -60624,7 +60634,7 @@
       "cards": 14
     },
     {
-      "rank": 6063,
+      "rank": 6064,
       "name": "Network",
       "job": 200,
       "level": 18,
@@ -60634,7 +60644,7 @@
       "cards": 10
     },
     {
-      "rank": 6064,
+      "rank": 6065,
       "name": "Jaanuar",
       "job": 400,
       "level": 18,
@@ -60644,7 +60654,7 @@
       "cards": 25
     },
     {
-      "rank": 6065,
+      "rank": 6066,
       "name": "Karasu",
       "job": 500,
       "level": 18,
@@ -60654,7 +60664,7 @@
       "cards": 11
     },
     {
-      "rank": 6066,
+      "rank": 6067,
       "name": "Order",
       "job": 500,
       "level": 18,
@@ -60664,7 +60674,7 @@
       "cards": 10
     },
     {
-      "rank": 6067,
+      "rank": 6068,
       "name": "Enterprise",
       "job": 500,
       "level": 18,
@@ -60674,7 +60684,7 @@
       "cards": 19
     },
     {
-      "rank": 6068,
+      "rank": 6069,
       "name": "Gronk",
       "job": 200,
       "level": 18,
@@ -60684,7 +60694,7 @@
       "cards": 4
     },
     {
-      "rank": 6069,
+      "rank": 6070,
       "name": "Dobby",
       "job": 400,
       "level": 18,
@@ -60694,7 +60704,7 @@
       "cards": 12
     },
     {
-      "rank": 6070,
+      "rank": 6071,
       "name": "Faunnies",
       "job": 100,
       "level": 18,
@@ -60704,7 +60714,7 @@
       "cards": 21
     },
     {
-      "rank": 6071,
+      "rank": 6072,
       "name": "Dexious",
       "job": 100,
       "level": 18,
@@ -60714,7 +60724,7 @@
       "cards": 11
     },
     {
-      "rank": 6072,
+      "rank": 6073,
       "name": "RuPaul",
       "job": 400,
       "level": 18,
@@ -60724,7 +60734,7 @@
       "cards": 10
     },
     {
-      "rank": 6073,
+      "rank": 6074,
       "name": "Shiny",
       "job": 100,
       "level": 18,
@@ -60734,7 +60744,7 @@
       "cards": 12
     },
     {
-      "rank": 6074,
+      "rank": 6075,
       "name": "Bruce",
       "job": 300,
       "level": 18,
@@ -60744,7 +60754,7 @@
       "cards": 8
     },
     {
-      "rank": 6075,
+      "rank": 6076,
       "name": "SalaryMan",
       "job": 200,
       "level": 18,
@@ -60754,7 +60764,7 @@
       "cards": 9
     },
     {
-      "rank": 6076,
+      "rank": 6077,
       "name": "Soapie",
       "job": 200,
       "level": 18,
@@ -60764,7 +60774,7 @@
       "cards": 4
     },
     {
-      "rank": 6077,
+      "rank": 6078,
       "name": "Melon",
       "job": 400,
       "level": 18,
@@ -60774,7 +60784,7 @@
       "cards": 19
     },
     {
-      "rank": 6078,
+      "rank": 6079,
       "name": "TurtleShell",
       "job": 100,
       "level": 18,
@@ -60784,7 +60794,7 @@
       "cards": 16
     },
     {
-      "rank": 6079,
+      "rank": 6080,
       "name": "Carl",
       "job": 200,
       "level": 18,
@@ -60794,7 +60804,7 @@
       "cards": 0
     },
     {
-      "rank": 6080,
+      "rank": 6081,
       "name": "Keydoh",
       "job": 200,
       "level": 18,
@@ -60804,7 +60814,7 @@
       "cards": 10
     },
     {
-      "rank": 6081,
+      "rank": 6082,
       "name": "Mjolnir",
       "job": 200,
       "level": 18,
@@ -60814,7 +60824,7 @@
       "cards": 12
     },
     {
-      "rank": 6082,
+      "rank": 6083,
       "name": "huell",
       "job": 100,
       "level": 18,
@@ -60824,7 +60834,7 @@
       "cards": 10
     },
     {
-      "rank": 6083,
+      "rank": 6084,
       "name": "PunchStore",
       "job": 100,
       "level": 18,
@@ -60834,7 +60844,7 @@
       "cards": 15
     },
     {
-      "rank": 6084,
+      "rank": 6085,
       "name": "Phat",
       "job": 100,
       "level": 18,
@@ -60844,7 +60854,7 @@
       "cards": 11
     },
     {
-      "rank": 6085,
+      "rank": 6086,
       "name": "Daxwor",
       "job": 100,
       "level": 18,
@@ -60854,7 +60864,7 @@
       "cards": 17
     },
     {
-      "rank": 6086,
+      "rank": 6087,
       "name": "mIster",
       "job": 400,
       "level": 18,
@@ -60864,7 +60874,7 @@
       "cards": 5
     },
     {
-      "rank": 6087,
+      "rank": 6088,
       "name": "maplechew",
       "job": 100,
       "level": 18,
@@ -60874,7 +60884,7 @@
       "cards": 15
     },
     {
-      "rank": 6088,
+      "rank": 6089,
       "name": "Asakirei",
       "job": 500,
       "level": 18,
@@ -60884,7 +60894,7 @@
       "cards": 15
     },
     {
-      "rank": 6089,
+      "rank": 6090,
       "name": "ZakumIsMyDad",
       "job": 300,
       "level": 18,
@@ -60894,7 +60904,7 @@
       "cards": 12
     },
     {
-      "rank": 6090,
+      "rank": 6091,
       "name": "Poofingee",
       "job": 100,
       "level": 18,
@@ -60904,7 +60914,7 @@
       "cards": 20
     },
     {
-      "rank": 6091,
+      "rank": 6092,
       "name": "Exobius",
       "job": 100,
       "level": 18,
@@ -60914,7 +60924,7 @@
       "cards": 16
     },
     {
-      "rank": 6092,
+      "rank": 6093,
       "name": "Australia",
       "job": 100,
       "level": 18,
@@ -60924,7 +60934,7 @@
       "cards": 11
     },
     {
-      "rank": 6093,
+      "rank": 6094,
       "name": "Amishi",
       "job": 300,
       "level": 18,
@@ -60934,7 +60944,7 @@
       "cards": 13
     },
     {
-      "rank": 6094,
+      "rank": 6095,
       "name": "MrBoyo",
       "job": 200,
       "level": 18,
@@ -60944,7 +60954,7 @@
       "cards": 8
     },
     {
-      "rank": 6095,
+      "rank": 6096,
       "name": "lmmunetoyou",
       "job": 300,
       "level": 18,
@@ -60954,7 +60964,7 @@
       "cards": 16
     },
     {
-      "rank": 6096,
+      "rank": 6097,
       "name": "IceBox",
       "job": 200,
       "level": 18,
@@ -60964,7 +60974,7 @@
       "cards": 22
     },
     {
-      "rank": 6097,
+      "rank": 6098,
       "name": "eonduo",
       "job": 300,
       "level": 18,
@@ -60974,7 +60984,7 @@
       "cards": 7
     },
     {
-      "rank": 6098,
+      "rank": 6099,
       "name": "TylertheG",
       "job": 400,
       "level": 18,
@@ -60984,7 +60994,7 @@
       "cards": 14
     },
     {
-      "rank": 6099,
+      "rank": 6100,
       "name": "Lips",
       "job": 400,
       "level": 18,
@@ -60994,7 +61004,7 @@
       "cards": 9
     },
     {
-      "rank": 6100,
+      "rank": 6101,
       "name": "torah",
       "job": 400,
       "level": 18,
@@ -61004,7 +61014,7 @@
       "cards": 17
     },
     {
-      "rank": 6101,
+      "rank": 6102,
       "name": "Fovea",
       "job": 400,
       "level": 18,
@@ -61014,7 +61024,7 @@
       "cards": 11
     },
     {
-      "rank": 6102,
+      "rank": 6103,
       "name": "Starefighter",
       "job": 400,
       "level": 18,
@@ -61024,7 +61034,7 @@
       "cards": 7
     },
     {
-      "rank": 6103,
+      "rank": 6104,
       "name": "Talis",
       "job": 300,
       "level": 18,
@@ -61034,7 +61044,7 @@
       "cards": 9
     },
     {
-      "rank": 6104,
+      "rank": 6105,
       "name": "warnini",
       "job": 100,
       "level": 18,
@@ -61044,7 +61054,7 @@
       "cards": 9
     },
     {
-      "rank": 6105,
+      "rank": 6106,
       "name": "Brabus",
       "job": 100,
       "level": 18,
@@ -61054,7 +61064,7 @@
       "cards": 10
     },
     {
-      "rank": 6106,
+      "rank": 6107,
       "name": "Bajs",
       "job": 300,
       "level": 18,
@@ -61064,7 +61074,7 @@
       "cards": 11
     },
     {
-      "rank": 6107,
+      "rank": 6108,
       "name": "EsterBrymm",
       "job": 500,
       "level": 18,
@@ -61074,7 +61084,7 @@
       "cards": 8
     },
     {
-      "rank": 6108,
+      "rank": 6109,
       "name": "Duri",
       "job": 400,
       "level": 18,
@@ -61084,7 +61094,7 @@
       "cards": 22
     },
     {
-      "rank": 6109,
+      "rank": 6110,
       "name": "MaxBucc",
       "job": 500,
       "level": 18,
@@ -61094,7 +61104,7 @@
       "cards": 18
     },
     {
-      "rank": 6110,
+      "rank": 6111,
       "name": "EdgyDragonMa",
       "job": 100,
       "level": 18,
@@ -61104,7 +61114,7 @@
       "cards": 2
     },
     {
-      "rank": 6111,
+      "rank": 6112,
       "name": "Dahl",
       "job": 100,
       "level": 18,
@@ -61114,7 +61124,7 @@
       "cards": 12
     },
     {
-      "rank": 6112,
+      "rank": 6113,
       "name": "DoremySweet",
       "job": 100,
       "level": 18,
@@ -61124,7 +61134,7 @@
       "cards": 8
     },
     {
-      "rank": 6113,
+      "rank": 6114,
       "name": "Zekes",
       "job": 400,
       "level": 18,
@@ -61134,7 +61144,7 @@
       "cards": 11
     },
     {
-      "rank": 6114,
+      "rank": 6115,
       "name": "Ershe",
       "job": 200,
       "level": 18,
@@ -61144,7 +61154,7 @@
       "cards": 14
     },
     {
-      "rank": 6115,
+      "rank": 6116,
       "name": "PLdesuyo",
       "job": 100,
       "level": 18,
@@ -61154,7 +61164,7 @@
       "cards": 14
     },
     {
-      "rank": 6116,
+      "rank": 6117,
       "name": "Kenn",
       "job": 400,
       "level": 18,
@@ -61164,7 +61174,7 @@
       "cards": 11
     },
     {
-      "rank": 6117,
+      "rank": 6118,
       "name": "Valken",
       "job": 300,
       "level": 18,
@@ -61174,7 +61184,7 @@
       "cards": 10
     },
     {
-      "rank": 6118,
+      "rank": 6119,
       "name": "TofuBerry",
       "job": 200,
       "level": 18,
@@ -61184,7 +61194,7 @@
       "cards": 13
     },
     {
-      "rank": 6119,
+      "rank": 6120,
       "name": "Markus",
       "job": 200,
       "level": 18,
@@ -61194,7 +61204,7 @@
       "cards": 20
     },
     {
-      "rank": 6120,
+      "rank": 6121,
       "name": "Mojiki",
       "job": 100,
       "level": 18,
@@ -61204,7 +61214,7 @@
       "cards": 12
     },
     {
-      "rank": 6121,
+      "rank": 6122,
       "name": "Broth",
       "job": 400,
       "level": 18,
@@ -61214,7 +61224,7 @@
       "cards": 16
     },
     {
-      "rank": 6122,
+      "rank": 6123,
       "name": "Dexyas",
       "job": 200,
       "level": 18,
@@ -61224,7 +61234,7 @@
       "cards": 17
     },
     {
-      "rank": 6123,
+      "rank": 6124,
       "name": "Bart",
       "job": 500,
       "level": 18,
@@ -61234,7 +61244,7 @@
       "cards": 17
     },
     {
-      "rank": 6124,
+      "rank": 6125,
       "name": "hiswife",
       "job": 300,
       "level": 18,
@@ -61244,7 +61254,7 @@
       "cards": 19
     },
     {
-      "rank": 6125,
+      "rank": 6126,
       "name": "Plopsquirt",
       "job": 100,
       "level": 18,
@@ -61254,7 +61264,7 @@
       "cards": 14
     },
     {
-      "rank": 6126,
+      "rank": 6127,
       "name": "ZaddyPoo",
       "job": 300,
       "level": 18,
@@ -61264,7 +61274,7 @@
       "cards": 16
     },
     {
-      "rank": 6127,
+      "rank": 6128,
       "name": "Blanc",
       "job": 400,
       "level": 18,
@@ -61274,7 +61284,7 @@
       "cards": 10
     },
     {
-      "rank": 6128,
+      "rank": 6129,
       "name": "IcyBelle",
       "job": 200,
       "level": 18,
@@ -61284,7 +61294,7 @@
       "cards": 5
     },
     {
-      "rank": 6129,
+      "rank": 6130,
       "name": "Hamad",
       "job": 400,
       "level": 18,
@@ -61294,7 +61304,7 @@
       "cards": 15
     },
     {
-      "rank": 6130,
+      "rank": 6131,
       "name": "Mymmis",
       "job": 100,
       "level": 18,
@@ -61304,7 +61314,7 @@
       "cards": 15
     },
     {
-      "rank": 6131,
+      "rank": 6132,
       "name": "RakThief",
       "job": 400,
       "level": 18,
@@ -61314,7 +61324,7 @@
       "cards": 12
     },
     {
-      "rank": 6132,
+      "rank": 6133,
       "name": "sugardrop",
       "job": 100,
       "level": 18,
@@ -61324,7 +61334,7 @@
       "cards": 17
     },
     {
-      "rank": 6133,
+      "rank": 6134,
       "name": "Sleepywood",
       "job": 200,
       "level": 18,
@@ -61334,7 +61344,7 @@
       "cards": 16
     },
     {
-      "rank": 6134,
+      "rank": 6135,
       "name": "Suzie",
       "job": 400,
       "level": 18,
@@ -61344,7 +61354,7 @@
       "cards": 0
     },
     {
-      "rank": 6135,
+      "rank": 6136,
       "name": "Bugati",
       "job": 300,
       "level": 18,
@@ -61354,7 +61364,7 @@
       "cards": 14
     },
     {
-      "rank": 6136,
+      "rank": 6137,
       "name": "Cannons",
       "job": 500,
       "level": 18,
@@ -61364,7 +61374,7 @@
       "cards": 15
     },
     {
-      "rank": 6137,
+      "rank": 6138,
       "name": "lunozIo",
       "job": 500,
       "level": 18,
@@ -61374,7 +61384,7 @@
       "cards": 19
     },
     {
-      "rank": 6138,
+      "rank": 6139,
       "name": "Niqqa",
       "job": 400,
       "level": 18,
@@ -61384,7 +61394,7 @@
       "cards": 5
     },
     {
-      "rank": 6139,
+      "rank": 6140,
       "name": "Vulgar",
       "job": 400,
       "level": 18,
@@ -61394,7 +61404,7 @@
       "cards": 12
     },
     {
-      "rank": 6140,
+      "rank": 6141,
       "name": "SillyJuice",
       "job": 300,
       "level": 18,
@@ -61404,7 +61414,7 @@
       "cards": 18
     },
     {
-      "rank": 6141,
+      "rank": 6142,
       "name": "Donik",
       "job": 100,
       "level": 18,
@@ -61414,7 +61424,7 @@
       "cards": 12
     },
     {
-      "rank": 6142,
+      "rank": 6143,
       "name": "SRJuliUZTH",
       "job": 200,
       "level": 18,
@@ -61424,7 +61434,7 @@
       "cards": 7
     },
     {
-      "rank": 6143,
+      "rank": 6144,
       "name": "Spidude2",
       "job": 300,
       "level": 18,
@@ -61434,7 +61444,7 @@
       "cards": 10
     },
     {
-      "rank": 6144,
+      "rank": 6145,
       "name": "GodIy",
       "job": 400,
       "level": 18,
@@ -61444,7 +61454,7 @@
       "cards": 1
     },
     {
-      "rank": 6145,
+      "rank": 6146,
       "name": "Argentarium",
       "job": 200,
       "level": 18,
@@ -61454,7 +61464,7 @@
       "cards": 18
     },
     {
-      "rank": 6146,
+      "rank": 6147,
       "name": "Ocelot",
       "job": 400,
       "level": 18,
@@ -61464,7 +61474,7 @@
       "cards": 14
     },
     {
-      "rank": 6147,
+      "rank": 6148,
       "name": "Dirge",
       "job": 100,
       "level": 18,
@@ -61474,7 +61484,7 @@
       "cards": 18
     },
     {
-      "rank": 6148,
+      "rank": 6149,
       "name": "IShootBlanks",
       "job": 300,
       "level": 18,
@@ -61484,7 +61494,7 @@
       "cards": 18
     },
     {
-      "rank": 6149,
+      "rank": 6150,
       "name": "dunkzz",
       "job": 300,
       "level": 18,
@@ -61494,7 +61504,7 @@
       "cards": 6
     },
     {
-      "rank": 6150,
+      "rank": 6151,
       "name": "Worship",
       "job": 200,
       "level": 18,
@@ -61504,7 +61514,7 @@
       "cards": 10
     },
     {
-      "rank": 6151,
+      "rank": 6152,
       "name": "Tips",
       "job": 200,
       "level": 18,
@@ -61514,7 +61524,7 @@
       "cards": 10
     },
     {
-      "rank": 6152,
+      "rank": 6153,
       "name": "DeathDealer",
       "job": 100,
       "level": 18,
@@ -61524,7 +61534,7 @@
       "cards": 4
     },
     {
-      "rank": 6153,
+      "rank": 6154,
       "name": "Hauvyp",
       "job": 400,
       "level": 18,
@@ -61534,7 +61544,7 @@
       "cards": 8
     },
     {
-      "rank": 6154,
+      "rank": 6155,
       "name": "jaevy",
       "job": 400,
       "level": 18,
@@ -61544,7 +61554,7 @@
       "cards": 11
     },
     {
-      "rank": 6155,
+      "rank": 6156,
       "name": "ClaudeRX",
       "job": 400,
       "level": 18,
@@ -61554,7 +61564,7 @@
       "cards": 18
     },
     {
-      "rank": 6156,
+      "rank": 6157,
       "name": "DonEden",
       "job": 100,
       "level": 18,
@@ -61564,7 +61574,7 @@
       "cards": 10
     },
     {
-      "rank": 6157,
+      "rank": 6158,
       "name": "A0kiji",
       "job": 200,
       "level": 18,
@@ -61574,7 +61584,7 @@
       "cards": 8
     },
     {
-      "rank": 6158,
+      "rank": 6159,
       "name": "KateShin",
       "job": 400,
       "level": 18,
@@ -61584,7 +61594,7 @@
       "cards": 10
     },
     {
-      "rank": 6159,
+      "rank": 6160,
       "name": "Vupy",
       "job": 100,
       "level": 18,
@@ -61594,7 +61604,7 @@
       "cards": 9
     },
     {
-      "rank": 6160,
+      "rank": 6161,
       "name": "Dylo",
       "job": 300,
       "level": 18,
@@ -61604,7 +61614,7 @@
       "cards": 8
     },
     {
-      "rank": 6161,
+      "rank": 6162,
       "name": "BenXer",
       "job": 100,
       "level": 18,
@@ -61614,7 +61624,7 @@
       "cards": 14
     },
     {
-      "rank": 6162,
+      "rank": 6163,
       "name": "WeeWee",
       "job": 300,
       "level": 18,
@@ -61624,7 +61634,7 @@
       "cards": 16
     },
     {
-      "rank": 6163,
+      "rank": 6164,
       "name": "Wolfy",
       "job": 300,
       "level": 18,
@@ -61634,7 +61644,7 @@
       "cards": 21
     },
     {
-      "rank": 6164,
+      "rank": 6165,
       "name": "wintx",
       "job": 300,
       "level": 18,
@@ -61644,7 +61654,7 @@
       "cards": 11
     },
     {
-      "rank": 6165,
+      "rank": 6166,
       "name": "booger",
       "job": 100,
       "level": 18,
@@ -61654,7 +61664,7 @@
       "cards": 12
     },
     {
-      "rank": 6166,
+      "rank": 6167,
       "name": "ilmc",
       "job": 200,
       "level": 18,
@@ -61664,7 +61674,7 @@
       "cards": 9
     },
     {
-      "rank": 6167,
+      "rank": 6168,
       "name": "Okashi",
       "job": 100,
       "level": 18,
@@ -61674,7 +61684,7 @@
       "cards": 16
     },
     {
-      "rank": 6168,
+      "rank": 6169,
       "name": "pwny",
       "job": 100,
       "level": 18,
@@ -61684,7 +61694,7 @@
       "cards": 13
     },
     {
-      "rank": 6169,
+      "rank": 6170,
       "name": "Yurple",
       "job": 300,
       "level": 18,
@@ -61694,7 +61704,7 @@
       "cards": 13
     },
     {
-      "rank": 6170,
+      "rank": 6171,
       "name": "oldmapler",
       "job": 300,
       "level": 18,
@@ -61704,7 +61714,7 @@
       "cards": 13
     },
     {
-      "rank": 6171,
+      "rank": 6172,
       "name": "Barker",
       "job": 200,
       "level": 18,
@@ -61714,7 +61724,7 @@
       "cards": 12
     },
     {
-      "rank": 6172,
+      "rank": 6173,
       "name": "lilAnt",
       "job": 200,
       "level": 18,
@@ -61724,7 +61734,7 @@
       "cards": 8
     },
     {
-      "rank": 6173,
+      "rank": 6174,
       "name": "Peemy1k",
       "job": 500,
       "level": 18,
@@ -61734,7 +61744,7 @@
       "cards": 9
     },
     {
-      "rank": 6174,
+      "rank": 6175,
       "name": "ClericMike",
       "job": 200,
       "level": 18,
@@ -61744,7 +61754,7 @@
       "cards": 6
     },
     {
-      "rank": 6175,
+      "rank": 6176,
       "name": "uncleben",
       "job": 500,
       "level": 18,
@@ -61754,7 +61764,7 @@
       "cards": 5
     },
     {
-      "rank": 6176,
+      "rank": 6177,
       "name": "Vernelis",
       "job": 300,
       "level": 18,
@@ -61764,7 +61774,7 @@
       "cards": 13
     },
     {
-      "rank": 6177,
+      "rank": 6178,
       "name": "Durps",
       "job": 0,
       "level": 18,
@@ -61774,7 +61784,7 @@
       "cards": 10
     },
     {
-      "rank": 6178,
+      "rank": 6179,
       "name": "StarOBruxo",
       "job": 200,
       "level": 18,
@@ -61784,7 +61794,7 @@
       "cards": 16
     },
     {
-      "rank": 6179,
+      "rank": 6180,
       "name": "ChiliOil",
       "job": 400,
       "level": 18,
@@ -61794,7 +61804,7 @@
       "cards": 14
     },
     {
-      "rank": 6180,
+      "rank": 6181,
       "name": "DuskStep",
       "job": 400,
       "level": 18,
@@ -61804,7 +61814,7 @@
       "cards": 13
     },
     {
-      "rank": 6181,
+      "rank": 6182,
       "name": "ZaProks",
       "job": 300,
       "level": 18,
@@ -61814,7 +61824,7 @@
       "cards": 9
     },
     {
-      "rank": 6182,
+      "rank": 6183,
       "name": "zakumboi",
       "job": 300,
       "level": 18,
@@ -61824,7 +61834,7 @@
       "cards": 9
     },
     {
-      "rank": 6183,
+      "rank": 6184,
       "name": "Peestain",
       "job": 400,
       "level": 18,
@@ -61834,7 +61844,7 @@
       "cards": 14
     },
     {
-      "rank": 6184,
+      "rank": 6185,
       "name": "VVall",
       "job": 100,
       "level": 18,
@@ -61844,7 +61854,7 @@
       "cards": 9
     },
     {
-      "rank": 6185,
+      "rank": 6186,
       "name": "Skarpi",
       "job": 500,
       "level": 18,
@@ -61854,7 +61864,7 @@
       "cards": 8
     },
     {
-      "rank": 6186,
+      "rank": 6187,
       "name": "Certainly",
       "job": 500,
       "level": 18,
@@ -61864,7 +61874,7 @@
       "cards": 6
     },
     {
-      "rank": 6187,
+      "rank": 6188,
       "name": "ZhiIoone",
       "job": 0,
       "level": 18,
@@ -61874,7 +61884,7 @@
       "cards": 21
     },
     {
-      "rank": 6188,
+      "rank": 6189,
       "name": "CannotTank",
       "job": 300,
       "level": 18,
@@ -61884,7 +61894,7 @@
       "cards": 13
     },
     {
-      "rank": 6189,
+      "rank": 6190,
       "name": "ltachi",
       "job": 400,
       "level": 18,
@@ -61894,7 +61904,7 @@
       "cards": 5
     },
     {
-      "rank": 6190,
+      "rank": 6191,
       "name": "EatGameSleep",
       "job": 100,
       "level": 18,
@@ -61904,7 +61914,7 @@
       "cards": 10
     },
     {
-      "rank": 6191,
+      "rank": 6192,
       "name": "yellowmanX",
       "job": 400,
       "level": 18,
@@ -61914,7 +61924,7 @@
       "cards": 9
     },
     {
-      "rank": 6192,
+      "rank": 6193,
       "name": "Weezy",
       "job": 500,
       "level": 18,
@@ -61924,7 +61934,7 @@
       "cards": 12
     },
     {
-      "rank": 6193,
+      "rank": 6194,
       "name": "reinhold",
       "job": 300,
       "level": 18,
@@ -61934,7 +61944,7 @@
       "cards": 9
     },
     {
-      "rank": 6194,
+      "rank": 6195,
       "name": "Savage",
       "job": 400,
       "level": 18,
@@ -61944,7 +61954,7 @@
       "cards": 7
     },
     {
-      "rank": 6195,
+      "rank": 6196,
       "name": "Nona",
       "job": 500,
       "level": 18,
@@ -61954,7 +61964,7 @@
       "cards": 5
     },
     {
-      "rank": 6196,
+      "rank": 6197,
       "name": "backshot",
       "job": 400,
       "level": 18,
@@ -61964,7 +61974,7 @@
       "cards": 15
     },
     {
-      "rank": 6197,
+      "rank": 6198,
       "name": "SunnySaurus",
       "job": 200,
       "level": 18,
@@ -61974,7 +61984,7 @@
       "cards": 11
     },
     {
-      "rank": 6198,
+      "rank": 6199,
       "name": "KimchiMan",
       "job": 100,
       "level": 18,
@@ -61984,7 +61994,7 @@
       "cards": 18
     },
     {
-      "rank": 6199,
+      "rank": 6200,
       "name": "hyun",
       "job": 200,
       "level": 18,
@@ -61994,7 +62004,7 @@
       "cards": 0
     },
     {
-      "rank": 6200,
+      "rank": 6201,
       "name": "Pensh",
       "job": 200,
       "level": 18,
@@ -62004,7 +62014,7 @@
       "cards": 13
     },
     {
-      "rank": 6201,
+      "rank": 6202,
       "name": "Alon",
       "job": 500,
       "level": 18,
@@ -62014,7 +62024,7 @@
       "cards": 4
     },
     {
-      "rank": 6202,
+      "rank": 6203,
       "name": "Region",
       "job": 100,
       "level": 18,
@@ -62024,7 +62034,7 @@
       "cards": 11
     },
     {
-      "rank": 6203,
+      "rank": 6204,
       "name": "SiuxterDIT",
       "job": 400,
       "level": 18,
@@ -62034,7 +62044,7 @@
       "cards": 13
     },
     {
-      "rank": 6204,
+      "rank": 6205,
       "name": "MKHijau",
       "job": 500,
       "level": 18,
@@ -62044,7 +62054,7 @@
       "cards": 10
     },
     {
-      "rank": 6205,
+      "rank": 6206,
       "name": "OngBoonHock",
       "job": 400,
       "level": 18,
@@ -62054,7 +62064,7 @@
       "cards": 3
     },
     {
-      "rank": 6206,
+      "rank": 6207,
       "name": "MrFreaky",
       "job": 100,
       "level": 18,
@@ -62064,7 +62074,7 @@
       "cards": 7
     },
     {
-      "rank": 6207,
+      "rank": 6208,
       "name": "Pebblechan",
       "job": 200,
       "level": 18,
@@ -62074,7 +62084,7 @@
       "cards": 9
     },
     {
-      "rank": 6208,
+      "rank": 6209,
       "name": "Guerrero",
       "job": 100,
       "level": 18,
@@ -62084,7 +62094,7 @@
       "cards": 3
     },
     {
-      "rank": 6209,
+      "rank": 6210,
       "name": "Vern",
       "job": 400,
       "level": 18,
@@ -62094,7 +62104,7 @@
       "cards": 11
     },
     {
-      "rank": 6210,
+      "rank": 6211,
       "name": "LoliEst",
       "job": 100,
       "level": 18,
@@ -62104,7 +62114,7 @@
       "cards": 13
     },
     {
-      "rank": 6211,
+      "rank": 6212,
       "name": "YakubianDoug",
       "job": 300,
       "level": 18,
@@ -62114,7 +62124,7 @@
       "cards": 9
     },
     {
-      "rank": 6212,
+      "rank": 6213,
       "name": "LuneMelody",
       "job": 300,
       "level": 18,
@@ -62124,7 +62134,7 @@
       "cards": 22
     },
     {
-      "rank": 6213,
+      "rank": 6214,
       "name": "Goober",
       "job": 100,
       "level": 18,
@@ -62134,7 +62144,7 @@
       "cards": 19
     },
     {
-      "rank": 6214,
+      "rank": 6215,
       "name": "Goby",
       "job": 300,
       "level": 18,
@@ -62144,7 +62154,7 @@
       "cards": 19
     },
     {
-      "rank": 6215,
+      "rank": 6216,
       "name": "TheCat",
       "job": 100,
       "level": 18,
@@ -62154,7 +62164,7 @@
       "cards": 13
     },
     {
-      "rank": 6216,
+      "rank": 6217,
       "name": "Beelzebub",
       "job": 500,
       "level": 18,
@@ -62164,7 +62174,7 @@
       "cards": 9
     },
     {
-      "rank": 6217,
+      "rank": 6218,
       "name": "lonemagic",
       "job": 500,
       "level": 18,
@@ -62174,7 +62184,7 @@
       "cards": 12
     },
     {
-      "rank": 6218,
+      "rank": 6219,
       "name": "SaidGoodbye",
       "job": 200,
       "level": 18,
@@ -62184,7 +62194,7 @@
       "cards": 7
     },
     {
-      "rank": 6219,
+      "rank": 6220,
       "name": "dudovelha",
       "job": 400,
       "level": 18,
@@ -62194,7 +62204,7 @@
       "cards": 14
     },
     {
-      "rank": 6220,
+      "rank": 6221,
       "name": "venasi",
       "job": 100,
       "level": 18,
@@ -62204,7 +62214,7 @@
       "cards": 14
     },
     {
-      "rank": 6221,
+      "rank": 6222,
       "name": "BobsCleric",
       "job": 200,
       "level": 18,
@@ -62214,7 +62224,7 @@
       "cards": 11
     },
     {
-      "rank": 6222,
+      "rank": 6223,
       "name": "Salvation",
       "job": 200,
       "level": 18,
@@ -62224,7 +62234,7 @@
       "cards": 10
     },
     {
-      "rank": 6223,
+      "rank": 6224,
       "name": "Clara",
       "job": 200,
       "level": 18,
@@ -62234,7 +62244,7 @@
       "cards": 8
     },
     {
-      "rank": 6224,
+      "rank": 6225,
       "name": "aMilla",
       "job": 500,
       "level": 18,
@@ -62244,7 +62254,7 @@
       "cards": 7
     },
     {
-      "rank": 6225,
+      "rank": 6226,
       "name": "AlyPong",
       "job": 100,
       "level": 18,
@@ -62254,7 +62264,7 @@
       "cards": 12
     },
     {
-      "rank": 6226,
+      "rank": 6227,
       "name": "Kyoto",
       "job": 200,
       "level": 18,
@@ -62264,7 +62274,7 @@
       "cards": 7
     },
     {
-      "rank": 6227,
+      "rank": 6228,
       "name": "Emario",
       "job": 200,
       "level": 18,
@@ -62274,7 +62284,7 @@
       "cards": 15
     },
     {
-      "rank": 6228,
+      "rank": 6229,
       "name": "Alphina",
       "job": 200,
       "level": 18,
@@ -62284,7 +62294,7 @@
       "cards": 9
     },
     {
-      "rank": 6229,
+      "rank": 6230,
       "name": "Cypress",
       "job": 100,
       "level": 18,
@@ -62294,7 +62304,7 @@
       "cards": 9
     },
     {
-      "rank": 6230,
+      "rank": 6231,
       "name": "Frogimus",
       "job": 100,
       "level": 18,
@@ -62304,7 +62314,7 @@
       "cards": 15
     },
     {
-      "rank": 6231,
+      "rank": 6232,
       "name": "Vier",
       "job": 300,
       "level": 18,
@@ -62314,7 +62324,7 @@
       "cards": 5
     },
     {
-      "rank": 6232,
+      "rank": 6233,
       "name": "AmeliDx",
       "job": 200,
       "level": 18,
@@ -62324,7 +62334,7 @@
       "cards": 14
     },
     {
-      "rank": 6233,
+      "rank": 6234,
       "name": "Testbug",
       "job": 200,
       "level": 18,
@@ -62334,7 +62344,7 @@
       "cards": 20
     },
     {
-      "rank": 6234,
+      "rank": 6235,
       "name": "Elius",
       "job": 200,
       "level": 18,
@@ -62344,7 +62354,7 @@
       "cards": 10
     },
     {
-      "rank": 6235,
+      "rank": 6236,
       "name": "Buizel",
       "job": 400,
       "level": 18,
@@ -62354,7 +62364,7 @@
       "cards": 12
     },
     {
-      "rank": 6236,
+      "rank": 6237,
       "name": "Niersion",
       "job": 300,
       "level": 18,
@@ -62364,7 +62374,7 @@
       "cards": 16
     },
     {
-      "rank": 6237,
+      "rank": 6238,
       "name": "Cytric",
       "job": 100,
       "level": 18,
@@ -62374,7 +62384,7 @@
       "cards": 11
     },
     {
-      "rank": 6238,
+      "rank": 6239,
       "name": "Shiiv",
       "job": 500,
       "level": 18,
@@ -62384,7 +62394,7 @@
       "cards": 3
     },
     {
-      "rank": 6239,
+      "rank": 6240,
       "name": "Brucie",
       "job": 100,
       "level": 18,
@@ -62394,7 +62404,7 @@
       "cards": 7
     },
     {
-      "rank": 6240,
+      "rank": 6241,
       "name": "Sloopy",
       "job": 100,
       "level": 18,
@@ -62404,7 +62414,7 @@
       "cards": 17
     },
     {
-      "rank": 6241,
+      "rank": 6242,
       "name": "Neme",
       "job": 400,
       "level": 18,
@@ -62414,7 +62424,7 @@
       "cards": 2
     },
     {
-      "rank": 6242,
+      "rank": 6243,
       "name": "shigu",
       "job": 400,
       "level": 18,
@@ -62424,7 +62434,7 @@
       "cards": 12
     },
     {
-      "rank": 6243,
+      "rank": 6244,
       "name": "maxy",
       "job": 100,
       "level": 18,
@@ -62434,7 +62444,7 @@
       "cards": 12
     },
     {
-      "rank": 6244,
+      "rank": 6245,
       "name": "Latros",
       "job": 100,
       "level": 18,
@@ -62444,7 +62454,7 @@
       "cards": 6
     },
     {
-      "rank": 6245,
+      "rank": 6246,
       "name": "Ehhhhhhh",
       "job": 100,
       "level": 18,
@@ -62454,7 +62464,7 @@
       "cards": 9
     },
     {
-      "rank": 6246,
+      "rank": 6247,
       "name": "Powder",
       "job": 500,
       "level": 18,
@@ -62464,7 +62474,7 @@
       "cards": 14
     },
     {
-      "rank": 6247,
+      "rank": 6248,
       "name": "Reub",
       "job": 500,
       "level": 18,
@@ -62474,7 +62484,7 @@
       "cards": 10
     },
     {
-      "rank": 6248,
+      "rank": 6249,
       "name": "Minora",
       "job": 100,
       "level": 18,
@@ -62484,7 +62494,7 @@
       "cards": 16
     },
     {
-      "rank": 6249,
+      "rank": 6250,
       "name": "Barum",
       "job": 500,
       "level": 18,
@@ -62494,7 +62504,7 @@
       "cards": 19
     },
     {
-      "rank": 6250,
+      "rank": 6251,
       "name": "sKyRico",
       "job": 100,
       "level": 18,
@@ -62504,7 +62514,7 @@
       "cards": 17
     },
     {
-      "rank": 6251,
+      "rank": 6252,
       "name": "HandOfTheBow",
       "job": 300,
       "level": 18,
@@ -62514,7 +62524,7 @@
       "cards": 12
     },
     {
-      "rank": 6252,
+      "rank": 6253,
       "name": "Checkmate",
       "job": 100,
       "level": 18,
@@ -62524,7 +62534,7 @@
       "cards": 5
     },
     {
-      "rank": 6253,
+      "rank": 6254,
       "name": "Danna",
       "job": 300,
       "level": 18,
@@ -62534,7 +62544,7 @@
       "cards": 4
     },
     {
-      "rank": 6254,
+      "rank": 6255,
       "name": "waiting4osms",
       "job": 200,
       "level": 18,
@@ -62544,7 +62554,7 @@
       "cards": 3
     },
     {
-      "rank": 6255,
+      "rank": 6256,
       "name": "Cabunga",
       "job": 400,
       "level": 18,
@@ -62554,7 +62564,7 @@
       "cards": 4
     },
     {
-      "rank": 6256,
+      "rank": 6257,
       "name": "ChiefShadow",
       "job": 400,
       "level": 18,
@@ -62564,7 +62574,7 @@
       "cards": 15
     },
     {
-      "rank": 6257,
+      "rank": 6258,
       "name": "KlemJr",
       "job": 200,
       "level": 18,
@@ -62574,7 +62584,7 @@
       "cards": 16
     },
     {
-      "rank": 6258,
+      "rank": 6259,
       "name": "Quietresolve",
       "job": 100,
       "level": 18,
@@ -62584,7 +62594,7 @@
       "cards": 18
     },
     {
-      "rank": 6259,
+      "rank": 6260,
       "name": "JackNakiri",
       "job": 300,
       "level": 18,
@@ -62594,7 +62604,7 @@
       "cards": 10
     },
     {
-      "rank": 6260,
+      "rank": 6261,
       "name": "BuccSucc",
       "job": 500,
       "level": 18,
@@ -62604,7 +62614,7 @@
       "cards": 7
     },
     {
-      "rank": 6261,
+      "rank": 6262,
       "name": "Boshi",
       "job": 400,
       "level": 18,
@@ -62614,7 +62624,7 @@
       "cards": 8
     },
     {
-      "rank": 6262,
+      "rank": 6263,
       "name": "BonnieBlue",
       "job": 500,
       "level": 18,
@@ -62624,7 +62634,7 @@
       "cards": 12
     },
     {
-      "rank": 6263,
+      "rank": 6264,
       "name": "Behelit",
       "job": 100,
       "level": 18,
@@ -62634,7 +62644,7 @@
       "cards": 13
     },
     {
-      "rank": 6264,
+      "rank": 6265,
       "name": "Yuavlby",
       "job": 100,
       "level": 18,
@@ -62644,7 +62654,7 @@
       "cards": 17
     },
     {
-      "rank": 6265,
+      "rank": 6266,
       "name": "Beloved",
       "job": 400,
       "level": 18,
@@ -62654,7 +62664,7 @@
       "cards": 12
     },
     {
-      "rank": 6266,
+      "rank": 6267,
       "name": "Anya",
       "job": 100,
       "level": 18,
@@ -62664,7 +62674,7 @@
       "cards": 18
     },
     {
-      "rank": 6267,
+      "rank": 6268,
       "name": "ShibaNeko",
       "job": 100,
       "level": 18,
@@ -62674,7 +62684,7 @@
       "cards": 21
     },
     {
-      "rank": 6268,
+      "rank": 6269,
       "name": "spaeny",
       "job": 200,
       "level": 18,
@@ -62684,7 +62694,7 @@
       "cards": 11
     },
     {
-      "rank": 6269,
+      "rank": 6270,
       "name": "RainyHiyori",
       "job": 500,
       "level": 18,
@@ -62694,7 +62704,7 @@
       "cards": 1
     },
     {
-      "rank": 6270,
+      "rank": 6271,
       "name": "Shaco",
       "job": 400,
       "level": 18,
@@ -62704,7 +62714,7 @@
       "cards": 12
     },
     {
-      "rank": 6271,
+      "rank": 6272,
       "name": "LilyNoelle",
       "job": 200,
       "level": 18,
@@ -62714,7 +62724,7 @@
       "cards": 18
     },
     {
-      "rank": 6272,
+      "rank": 6273,
       "name": "pottins",
       "job": 500,
       "level": 18,
@@ -62724,7 +62734,7 @@
       "cards": 16
     },
     {
-      "rank": 6273,
+      "rank": 6274,
       "name": "Crentist",
       "job": 300,
       "level": 17,
@@ -62734,7 +62744,7 @@
       "cards": 8
     },
     {
-      "rank": 6274,
+      "rank": 6275,
       "name": "byuntae",
       "job": 200,
       "level": 17,
@@ -62744,7 +62754,7 @@
       "cards": 12
     },
     {
-      "rank": 6275,
+      "rank": 6276,
       "name": "BobTheSnail",
       "job": 200,
       "level": 17,
@@ -62754,7 +62764,7 @@
       "cards": 13
     },
     {
-      "rank": 6276,
+      "rank": 6277,
       "name": "PDiddy",
       "job": 300,
       "level": 17,
@@ -62764,7 +62774,7 @@
       "cards": 12
     },
     {
-      "rank": 6277,
+      "rank": 6278,
       "name": "Crack",
       "job": 300,
       "level": 17,
@@ -62774,7 +62784,7 @@
       "cards": 0
     },
     {
-      "rank": 6278,
+      "rank": 6279,
       "name": "Casual",
       "job": 100,
       "level": 17,
@@ -62784,7 +62794,7 @@
       "cards": 10
     },
     {
-      "rank": 6279,
+      "rank": 6280,
       "name": "Tetsujin",
       "job": 400,
       "level": 17,
@@ -62794,7 +62804,7 @@
       "cards": 8
     },
     {
-      "rank": 6280,
+      "rank": 6281,
       "name": "THEMUSCLE",
       "job": 100,
       "level": 17,
@@ -62804,7 +62814,7 @@
       "cards": 10
     },
     {
-      "rank": 6281,
+      "rank": 6282,
       "name": "MrMage",
       "job": 200,
       "level": 17,
@@ -62814,7 +62824,7 @@
       "cards": 1
     },
     {
-      "rank": 6282,
+      "rank": 6283,
       "name": "Estelle",
       "job": 100,
       "level": 17,
@@ -62824,7 +62834,7 @@
       "cards": 14
     },
     {
-      "rank": 6283,
+      "rank": 6284,
       "name": "Benny",
       "job": 400,
       "level": 17,
@@ -62834,7 +62844,7 @@
       "cards": 9
     },
     {
-      "rank": 6284,
+      "rank": 6285,
       "name": "AlonzoChurch",
       "job": 200,
       "level": 17,
@@ -62844,7 +62854,7 @@
       "cards": 15
     },
     {
-      "rank": 6285,
+      "rank": 6286,
       "name": "kairi01",
       "job": 200,
       "level": 17,
@@ -62854,7 +62864,7 @@
       "cards": 17
     },
     {
-      "rank": 6286,
+      "rank": 6287,
       "name": "ManaCry",
       "job": 200,
       "level": 17,
@@ -62864,7 +62874,7 @@
       "cards": 10
     },
     {
-      "rank": 6287,
+      "rank": 6288,
       "name": "BlackMold",
       "job": 400,
       "level": 17,
@@ -62874,7 +62884,7 @@
       "cards": 6
     },
     {
-      "rank": 6288,
+      "rank": 6289,
       "name": "slay",
       "job": 500,
       "level": 17,
@@ -62884,7 +62894,7 @@
       "cards": 11
     },
     {
-      "rank": 6289,
+      "rank": 6290,
       "name": "WhiteHeart",
       "job": 100,
       "level": 17,
@@ -62894,7 +62904,7 @@
       "cards": 9
     },
     {
-      "rank": 6290,
+      "rank": 6291,
       "name": "Fehciuo",
       "job": 200,
       "level": 17,
@@ -62904,7 +62914,7 @@
       "cards": 14
     },
     {
-      "rank": 6291,
+      "rank": 6292,
       "name": "Asia1",
       "job": 400,
       "level": 17,
@@ -62914,7 +62924,7 @@
       "cards": 9
     },
     {
-      "rank": 6292,
+      "rank": 6293,
       "name": "StarShe",
       "job": 200,
       "level": 17,
@@ -62924,7 +62934,7 @@
       "cards": 5
     },
     {
-      "rank": 6293,
+      "rank": 6294,
       "name": "ZarbivElla",
       "job": 200,
       "level": 17,
@@ -62934,7 +62944,7 @@
       "cards": 14
     },
     {
-      "rank": 6294,
+      "rank": 6295,
       "name": "RazieI",
       "job": 300,
       "level": 17,
@@ -62944,7 +62954,7 @@
       "cards": 14
     },
     {
-      "rank": 6295,
+      "rank": 6296,
       "name": "StabStab",
       "job": 400,
       "level": 17,
@@ -62954,7 +62964,7 @@
       "cards": 17
     },
     {
-      "rank": 6296,
+      "rank": 6297,
       "name": "Infinity",
       "job": 200,
       "level": 17,
@@ -62964,7 +62974,7 @@
       "cards": 2
     },
     {
-      "rank": 6297,
+      "rank": 6298,
       "name": "Sirch",
       "job": 200,
       "level": 17,
@@ -62974,7 +62984,7 @@
       "cards": 7
     },
     {
-      "rank": 6298,
+      "rank": 6299,
       "name": "Akyo",
       "job": 400,
       "level": 17,
@@ -62984,7 +62994,7 @@
       "cards": 11
     },
     {
-      "rank": 6299,
+      "rank": 6300,
       "name": "Doric",
       "job": 100,
       "level": 17,
@@ -62994,7 +63004,7 @@
       "cards": 14
     },
     {
-      "rank": 6300,
+      "rank": 6301,
       "name": "Selphie",
       "job": 200,
       "level": 17,
@@ -63004,7 +63014,7 @@
       "cards": 17
     },
     {
-      "rank": 6301,
+      "rank": 6302,
       "name": "Artorius",
       "job": 100,
       "level": 17,
@@ -63014,7 +63024,7 @@
       "cards": 11
     },
     {
-      "rank": 6302,
+      "rank": 6303,
       "name": "Kogi",
       "job": 200,
       "level": 17,
@@ -63024,7 +63034,7 @@
       "cards": 11
     },
     {
-      "rank": 6303,
+      "rank": 6304,
       "name": "SilverAsh",
       "job": 200,
       "level": 17,
@@ -63034,7 +63044,7 @@
       "cards": 7
     },
     {
-      "rank": 6304,
+      "rank": 6305,
       "name": "Nedan",
       "job": 400,
       "level": 17,
@@ -63044,7 +63054,7 @@
       "cards": 10
     },
     {
-      "rank": 6305,
+      "rank": 6306,
       "name": "Falconhooth1",
       "job": 200,
       "level": 17,
@@ -63054,7 +63064,7 @@
       "cards": 7
     },
     {
-      "rank": 6306,
+      "rank": 6307,
       "name": "Hibiscus",
       "job": 200,
       "level": 17,
@@ -63064,7 +63074,7 @@
       "cards": 11
     },
     {
-      "rank": 6307,
+      "rank": 6308,
       "name": "OujouKnight",
       "job": 300,
       "level": 17,
@@ -63074,7 +63084,7 @@
       "cards": 11
     },
     {
-      "rank": 6308,
+      "rank": 6309,
       "name": "ShinRamen",
       "job": 400,
       "level": 17,
@@ -63084,7 +63094,7 @@
       "cards": 2
     },
     {
-      "rank": 6309,
+      "rank": 6310,
       "name": "Kuzoben",
       "job": 100,
       "level": 17,
@@ -63094,7 +63104,7 @@
       "cards": 14
     },
     {
-      "rank": 6310,
+      "rank": 6311,
       "name": "Fopering",
       "job": 300,
       "level": 17,
@@ -63104,7 +63114,7 @@
       "cards": 13
     },
     {
-      "rank": 6311,
+      "rank": 6312,
       "name": "Spuds",
       "job": 500,
       "level": 17,
@@ -63114,7 +63124,7 @@
       "cards": 13
     },
     {
-      "rank": 6312,
+      "rank": 6313,
       "name": "Xylithol",
       "job": 200,
       "level": 17,
@@ -63124,7 +63134,7 @@
       "cards": 9
     },
     {
-      "rank": 6313,
+      "rank": 6314,
       "name": "PatBuchanan",
       "job": 300,
       "level": 17,
@@ -63134,7 +63144,7 @@
       "cards": 11
     },
     {
-      "rank": 6314,
+      "rank": 6315,
       "name": "omny",
       "job": 500,
       "level": 17,
@@ -63144,7 +63154,7 @@
       "cards": 10
     },
     {
-      "rank": 6315,
+      "rank": 6316,
       "name": "Gabar",
       "job": 100,
       "level": 17,
@@ -63154,7 +63164,7 @@
       "cards": 11
     },
     {
-      "rank": 6316,
+      "rank": 6317,
       "name": "Miiso",
       "job": 500,
       "level": 17,
@@ -63164,7 +63174,7 @@
       "cards": 21
     },
     {
-      "rank": 6317,
+      "rank": 6318,
       "name": "Fatty",
       "job": 0,
       "level": 17,
@@ -63174,7 +63184,7 @@
       "cards": 17
     },
     {
-      "rank": 6318,
+      "rank": 6319,
       "name": "Skymos",
       "job": 400,
       "level": 17,
@@ -63184,7 +63194,7 @@
       "cards": 3
     },
     {
-      "rank": 6319,
+      "rank": 6320,
       "name": "Yandere",
       "job": 400,
       "level": 17,
@@ -63194,7 +63204,7 @@
       "cards": 8
     },
     {
-      "rank": 6320,
+      "rank": 6321,
       "name": "Boswachter",
       "job": 300,
       "level": 17,
@@ -63204,7 +63214,7 @@
       "cards": 9
     },
     {
-      "rank": 6321,
+      "rank": 6322,
       "name": "Lime",
       "job": 100,
       "level": 17,
@@ -63214,7 +63224,7 @@
       "cards": 10
     },
     {
-      "rank": 6322,
+      "rank": 6323,
       "name": "Goob",
       "job": 200,
       "level": 17,
@@ -63224,7 +63234,7 @@
       "cards": 1
     },
     {
-      "rank": 6323,
+      "rank": 6324,
       "name": "TtELOTttv",
       "job": 400,
       "level": 17,
@@ -63234,7 +63244,7 @@
       "cards": 9
     },
     {
-      "rank": 6324,
+      "rank": 6325,
       "name": "KrispyPork",
       "job": 200,
       "level": 17,
@@ -63244,7 +63254,7 @@
       "cards": 7
     },
     {
-      "rank": 6325,
+      "rank": 6326,
       "name": "Armory",
       "job": 100,
       "level": 17,
@@ -63254,7 +63264,7 @@
       "cards": 9
     },
     {
-      "rank": 6326,
+      "rank": 6327,
       "name": "Jumbo",
       "job": 400,
       "level": 17,
@@ -63264,7 +63274,7 @@
       "cards": 10
     },
     {
-      "rank": 6327,
+      "rank": 6328,
       "name": "Aman",
       "job": 400,
       "level": 17,
@@ -63274,7 +63284,7 @@
       "cards": 15
     },
     {
-      "rank": 6328,
+      "rank": 6329,
       "name": "TequilaChanh",
       "job": 100,
       "level": 17,
@@ -63284,7 +63294,7 @@
       "cards": 15
     },
     {
-      "rank": 6329,
+      "rank": 6330,
       "name": "OlivierST",
       "job": 100,
       "level": 17,
@@ -63294,7 +63304,7 @@
       "cards": 20
     },
     {
-      "rank": 6330,
+      "rank": 6331,
       "name": "Ringosuke",
       "job": 500,
       "level": 17,
@@ -63304,7 +63314,7 @@
       "cards": 10
     },
     {
-      "rank": 6331,
+      "rank": 6332,
       "name": "JulzSparklez",
       "job": 100,
       "level": 17,
@@ -63314,7 +63324,7 @@
       "cards": 14
     },
     {
-      "rank": 6332,
+      "rank": 6333,
       "name": "CookieToniis",
       "job": 200,
       "level": 17,
@@ -63324,7 +63334,7 @@
       "cards": 7
     },
     {
-      "rank": 6333,
+      "rank": 6334,
       "name": "Webx",
       "job": 300,
       "level": 17,
@@ -63332,16 +63342,6 @@
       "fame": 0,
       "quests": 40,
       "cards": 11
-    },
-    {
-      "rank": 6334,
-      "name": "thx4urtime",
-      "job": 400,
-      "level": 17,
-      "experience": 6307,
-      "fame": 1,
-      "quests": 61,
-      "cards": 14
     },
     {
       "rank": 6335,
@@ -95770,7 +95770,7 @@
       "level": 10,
       "experience": 546,
       "fame": 0,
-      "quests": 23,
+      "quests": 24,
       "cards": 3
     },
     {
