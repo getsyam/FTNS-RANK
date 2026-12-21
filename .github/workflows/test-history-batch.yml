@@ -1,0 +1,75 @@
+
+name: Test Stats.win History Batch
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-history:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Test 100 character histories
+        run: |
+          node --input-type=module <<'EOF'
+          import fs from "node:fs";
+
+          const rankings = JSON.parse(
+            fs.readFileSync("data.json", "utf8")
+          ).rankings;
+
+          const players = [
+            ...new Set(
+              rankings
+                .map(player => player.name?.trim())
+                .filter(Boolean)
+            )
+          ].slice(0, 100);
+
+          let successful = 0;
+          let empty = 0;
+          let failed = 0;
+          let totalPoints = 0;
+
+          console.log(`Testing ${players.length} characters...`);
+
+          for (const name of players) {
+            try {
+              const response = await fetch(
+                `https://fantasiastats.win/api/player/${encodeURIComponent(name)}`,
+                { signal: AbortSignal.timeout(20000) }
+              );
+
+              if (!response.ok) {
+                console.log(`${name}: HTTP ${response.status}`);
+                failed++;
+              } else {
+                const data = await response.json();
+                const count = data.data_points?.length || 0;
+
+                if (count > 0) {
+                  successful++;
+                  totalPoints += count;
+                } else {
+                  empty++;
+                }
+              }
+            } catch (error) {
+              console.log(`${name}: ${error.message}`);
+              failed++;
+            }
+
+            await new Promise(resolve => setTimeout(resolve, 500));
+          }
+
+          console.log("\n========== RESULTS ==========");
+          console.log("Characters tested:", players.length);
+          console.log("Successful histories:", successful);
+          console.log("No history:", empty);
+          console.log("Failed requests:", failed);
+          console.log("Total historical points:", totalPoints);
+          console.log("==============================");
+          EOF
