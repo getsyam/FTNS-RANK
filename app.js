@@ -229,14 +229,80 @@ function installRankingStickyStyles() {
       background: rgba(84,136,255,.18);
     }
 
+    .job-progression-section { margin: 22px 0; }
+    .job-progression-heading { margin-bottom: 14px; }
+    .job-progression-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .job-leaderboard { min-width: 0; padding: 16px; }
+    .job-leaderboard-title {
+      padding-bottom: 11px;
+      margin-bottom: 7px;
+      border-bottom: 1px solid rgba(132,149,179,.2);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .1em;
+    }
+    .tier-one .job-leaderboard-title { color: #9aa9c4; }
+    .tier-two .job-leaderboard-title { color: #22c7ed; }
+    .tier-three .job-leaderboard-title { color: #9363ff; }
+    .tier-four .job-leaderboard-title { color: #f4a62a; }
+    .job-leaderboard-list { display: grid; }
+    .job-leaderboard-row {
+      display: grid;
+      grid-template-columns: 17px 22px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 7px;
+      min-height: 51px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(132,149,179,.1);
+    }
+    .job-leaderboard-row:last-child { border-bottom: 0; }
+    .job-place { color: var(--muted, #8495b3); font-size: 11px; text-align: left; }
+    .job-class-icon {
+      display: grid;
+      place-items: center;
+      width: 21px;
+      height: 21px;
+      border-radius: 5px;
+      background: linear-gradient(145deg, rgba(85,150,220,.35), rgba(90,76,180,.35));
+      color: #e9f3ff;
+      font-size: 12px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
+    }
+    .job-player { min-width: 0; }
+    .job-player-name {
+      display: block;
+      overflow: hidden;
+      color: var(--text, #edf3ff);
+      font-size: 12px;
+      font-weight: 800;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .job-player-meta {
+      display: block;
+      overflow: hidden;
+      color: var(--muted, #8495b3);
+      font-size: 10px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .job-player-gain { color: #35d4a0; font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; text-align: right; white-space: nowrap; }
+    .job-player-empty { padding: 22px 4px; color: var(--muted, #8495b3); font-size: 11px; text-align: center; }
+
     @media (max-width: 1100px) {
       .progression-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .level-class-filters { justify-content: flex-start; }
+      .job-progression-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 760px) {
       .progression-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       #activity.dashboard-grid { grid-template-columns: 1fr; }
+      .job-progression-grid { grid-template-columns: 1fr; }
     }
   `;
 
@@ -634,6 +700,86 @@ function getPlayerChange(player, metric, period = getSelectedPeriod()) {
   return periodChanges[metric] ?? null;
 }
 
+const JOB_TIER_BY_ID = {
+  0: 1, 100: 1, 200: 1, 300: 1, 400: 1, 500: 1,
+  110: 2, 120: 2, 130: 2, 210: 2, 220: 2, 230: 2,
+  310: 2, 320: 2, 410: 2, 420: 2, 510: 2, 520: 2,
+  111: 3, 121: 3, 131: 3, 211: 3, 221: 3, 231: 3,
+  311: 3, 321: 3, 411: 3, 421: 3, 511: 3, 521: 3,
+  112: 4, 122: 4, 132: 4, 212: 4, 222: 4, 232: 4,
+  312: 4, 322: 4, 412: 4, 422: 4, 512: 4, 522: 4
+};
+
+function getPlayerJobId(player) {
+  for (const candidate of [player.job_id, player.jobId, player.job, player.job_name, player.jobName]) {
+    if (candidate === null || candidate === undefined || candidate === "") continue;
+    const value = Number(candidate);
+    if (Number.isInteger(value) && Object.prototype.hasOwnProperty.call(JOB_TIER_BY_ID, value)) return value;
+  }
+  return null;
+}
+
+function getJobTier(player) {
+  const id = getPlayerJobId(player);
+  if (id !== null) return JOB_TIER_BY_ID[id];
+
+  const name = String(player.job || player.job_name || player.jobName || "").toLowerCase();
+  if (/(hero|paladin|dark knight|arch mage|bishop|bowmaster|marksman|night lord|shadower|buccaneer|corsair)/.test(name)) return 4;
+  if (/(crusader|white knight|dragon knight|mage|priest|ranger|sniper|hermit|chief bandit|marauder|outlaw)/.test(name)) return 3;
+  if (/(fighter|page|spearman|wizard|cleric|hunter|crossbowman|assassin|bandit|brawler|gunslinger)/.test(name)) return 2;
+  if (/(beginner|warrior|magician|archer|thief|pirate)/.test(name)) return 1;
+  return null;
+}
+
+function getJobIcon(player) {
+  const id = getPlayerJobId(player);
+  const family = id === null ? String(player.job || "").toLowerCase() : String(Math.floor(id / 100));
+  if (family.includes("1") || family.includes("warrior")) return "⚔";
+  if (family.includes("2") || family.includes("magician") || family.includes("wizard")) return "✦";
+  if (family.includes("3") || family.includes("archer") || family.includes("ranger")) return "➶";
+  if (family.includes("4") || family.includes("thief")) return "◈";
+  if (family.includes("5") || family.includes("pirate")) return "⚓";
+  return "✧";
+}
+
+function renderJobProgression() {
+  const period = getSelectedPeriod();
+  const periodLabels = { "12h": "12 HOURS", "24h": "24 HOURS", "7d": "7 DAYS", "30d": "30 DAYS", "all": "ALL TIME" };
+  setText("job-progression-period", periodLabels[period] || "12 HOURS");
+
+  const tiers = { 1: [], 2: [], 3: [], 4: [] };
+  allRankings.forEach(player => {
+    const tier = getJobTier(player);
+    if (!tier) return;
+    const gained = getPlayerChange(player, "level", period);
+    if (gained === null || gained === undefined || !Number.isFinite(Number(gained)) || Number(gained) <= 0) return;
+    const current = getPlayerCurrent(player);
+    tiers[tier].push({ player, gained: Number(gained), level: Number(current.level || player.level || 0) });
+  });
+
+  Object.entries(tiers).forEach(([tier, players]) => {
+    const container = $("job-tier-" + tier);
+    if (!container) return;
+    players.sort((a, b) => b.gained - a.gained || b.level - a.level || a.player.name.localeCompare(b.player.name));
+    const top = players.slice(0, 10);
+    if (!top.length) {
+      container.innerHTML = `<div class="job-player-empty">No level gains recorded for this period.</div>`;
+      return;
+    }
+    container.innerHTML = top.map((entry, index) => `
+      <div class="job-leaderboard-row">
+        <span class="job-place">${index + 1}</span>
+        <span class="job-class-icon" aria-hidden="true">${getJobIcon(entry.player)}</span>
+        <span class="job-player">
+          <span class="job-player-name">${escapeHTML(entry.player.name)}</span>
+          <span class="job-player-meta">Lv.${number(entry.level)} ${escapeHTML(entry.player.job || "")}</span>
+        </span>
+        <span class="job-player-gain">+${number(entry.gained)} LVL</span>
+      </div>
+    `).join("");
+  });
+}
+
 async function loadRankings() {
   const tbody = $("ranking-body");
 
@@ -688,6 +834,7 @@ async function loadRankings() {
 
     renderRankings();
     renderProgressionCards();
+    renderJobProgression();
     renderLevelDistribution({}, "all");
 
   } catch (error) {
@@ -747,9 +894,14 @@ function normalizeRankings(data) {
   return rankings.map((player, index) => {
     const name = player.name || player.username || player.character || "";
 
+    const rawJobId = [player.job_id, player.jobId, player.job]
+      .map(value => Number(value))
+      .find(value => Number.isInteger(value) && Object.prototype.hasOwnProperty.call(JOB_TIER_BY_ID, value));
+
     return {
       ...player,
       name: String(name),
+      jobId: rawJobId ?? player.jobId ?? player.job_id ?? null,
       job: resolveJobName(player),
       rank: player.rank ?? index + 1
     };
@@ -1054,6 +1206,7 @@ if ($("ranking-period")) {
   $("ranking-period").addEventListener("change", () => {
     renderRankings();
     renderProgressionCards();
+    renderJobProgression();
 
     if (activeProfileName) {
       const historyRecord = getHistoryRecord(activeProfileName);
