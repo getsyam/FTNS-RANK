@@ -13,13 +13,11 @@
       <span class="brand-mark">F</span>
       <span>FTNS<span class="brand-dot">.</span></span>
     </a>
-
     <div class="nav-label">WORKSPACE</div>
     <a class="nav-link active" href="#overview" data-view="overview"><span>▦</span> Overview</a>
     <a class="nav-link" href="#activity" data-view="activity"><span>◷</span> Activity</a>
     <a class="nav-link" href="#distribution" data-view="distribution"><span>◫</span> Distributions</a>
     <a class="nav-link" href="#rankings" data-view="rankings"><span>☷</span> Rankings</a>
-
     <div class="sidebar-bottom">
       <div class="sidebar-status"><span class="status-dot"></span> Community tracker</div>
       <div class="sidebar-version">FTNS COMMUNITY PROJECT</div>
@@ -27,8 +25,6 @@
   </aside>
 
   <main class="main-content" id="overview">
-
-    <!-- DASHBOARD HEADER -->
     <header class="topbar">
       <div>
         <div class="breadcrumb">FANTASIA <span>/</span> ANALYTICS</div>
@@ -40,32 +36,22 @@
       </div>
     </header>
 
-    <!-- MAIN DASHBOARD -->
     <div id="dashboard-view">
-
       <section class="stats-grid">
         <article class="stat-card">
           <div class="stat-top"><span>Total Characters</span><span class="stat-icon blue">♙</span></div>
           <div class="stat-number" id="total-characters">—</div>
           <div class="stat-foot">Ranked characters</div>
         </article>
-
         <article class="stat-card">
           <div class="stat-top"><span>Active Players</span><span class="stat-icon cyan">◉</span></div>
           <div class="stat-number" id="active-players">—</div>
           <div class="stat-foot">Activity overview</div>
         </article>
-
         <article class="stat-card">
           <div class="stat-top"><span>Highest Level</span><span class="stat-icon purple">✦</span></div>
           <div class="stat-number" id="highest-level">—</div>
           <div class="stat-foot">Top character level</div>
-        </article>
-
-        <article class="stat-card">
-          <div class="stat-top"><span>Total Guilds</span><span class="stat-icon green">♧</span></div>
-          <div class="stat-number" id="total-guilds">—</div>
-          <div class="stat-foot">Guild overview</div>
         </article>
       </section>
 
@@ -82,7 +68,6 @@
               <option value="all">All time</option>
             </select>
           </div>
-
           <div class="chart-placeholder" id="activity-chart">
             <div class="chart-y-labels"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
             <div class="chart-area">
@@ -101,7 +86,6 @@
               <h2>Level Distribution</h2>
             </div>
           </div>
-
           <div class="distribution-visual">
             <div class="donut-chart" id="level-donut">
               <div class="donut-hole">
@@ -145,13 +129,11 @@
           <div class="mini-stat-list">
             <div><span>New characters</span><strong id="mini-new">—</strong></div>
             <div><span>Ranked characters</span><strong id="mini-ranked">—</strong></div>
-            <div><span>Guilds recorded</span><strong id="mini-guilds">—</strong></div>
             <div><span>Highest level</span><strong id="mini-level">—</strong></div>
           </div>
         </article>
       </section>
 
-      <!-- CHARACTER RANKINGS -->
       <section class="panel leaderboard-panel" id="rankings">
         <div class="panel-heading leaderboard-heading">
           <div>
@@ -175,7 +157,17 @@
           <select id="sort-filter" aria-label="Sort rankings">
             <option value="rank">Sort by Rank</option>
             <option value="level">Sort by Level</option>
-            <option value="exp">Sort by EXP</option>
+            <option value="fame">Sort by Fame</option>
+            <option value="quests">Sort by Quests</option>
+            <option value="cards">Sort by Cards</option>
+          </select>
+
+          <select id="ranking-period" aria-label="Ranking comparison period">
+            <option value="12h">12 hours</option>
+            <option value="24h">24 hours</option>
+            <option value="7d">7 days</option>
+            <option value="30d">30 days</option>
+            <option value="all">All time</option>
           </select>
         </div>
 
@@ -185,14 +177,15 @@
               <tr>
                 <th>RANK</th>
                 <th>CHARACTER</th>
-                <th>CLASS</th>
+                <th>JOB</th>
                 <th>LEVEL</th>
-                <th>EXPERIENCE</th>
-                <th>GUILD</th>
+                <th>FAME</th>
+                <th>QUESTS</th>
+                <th>CARDS</th>
               </tr>
             </thead>
             <tbody id="ranking-body">
-              <tr><td colspan="6" class="empty-state">Loading rankings...</td></tr>
+              <tr><td colspan="7" class="empty-state">Loading rankings...</td></tr>
             </tbody>
           </table>
         </div>
@@ -204,9 +197,7 @@
       </section>
     </div>
 
-    <!-- PLAYER PROFILE -->
     <section id="player-profile" hidden>
-
       <button type="button" id="back-to-dashboard" class="profile-back">
         ← Back to dashboard
       </button>
@@ -214,13 +205,11 @@
       <div id="profile-loading" class="panel" hidden>
         Loading character profile...
       </div>
-
       <div id="profile-error" class="panel" hidden>
         Character profile could not be loaded.
       </div>
 
       <div id="profile-content" hidden>
-
         <section class="panel profile-header">
           <div class="profile-identity">
             <div class="profile-avatar" id="profile-avatar">?</div>
@@ -242,19 +231,16 @@
             <div class="stat-number" id="profile-level">—</div>
             <div class="stat-foot">Current level</div>
           </article>
-
           <article class="stat-card">
             <div class="stat-top"><span>Total EXP Gained</span><span class="stat-icon cyan">◈</span></div>
             <div class="stat-number" id="profile-exp">—</div>
             <div class="stat-foot">Tracked experience</div>
           </article>
-
           <article class="stat-card">
             <div class="stat-top"><span>Average Daily EXP</span><span class="stat-icon purple">↗</span></div>
             <div class="stat-number" id="profile-average-exp">—</div>
             <div class="stat-foot">Average per day</div>
           </article>
-
           <article class="stat-card">
             <div class="stat-top"><span>Levels Gained</span><span class="stat-icon green">↑</span></div>
             <div class="stat-number" id="profile-levels-gained">—</div>
@@ -270,11 +256,8 @@
                 <h2>Level History</h2>
               </div>
             </div>
-            <div id="profile-level-chart" class="profile-chart">
-              Loading history...
-            </div>
+            <div id="profile-level-chart" class="profile-chart">Loading history...</div>
           </article>
-
           <article class="panel">
             <div class="panel-heading">
               <div>
@@ -282,9 +265,7 @@
                 <h2>EXP Gained</h2>
               </div>
             </div>
-            <div id="profile-exp-chart" class="profile-chart">
-              Loading history...
-            </div>
+            <div id="profile-exp-chart" class="profile-chart">Loading history...</div>
           </article>
         </section>
 
@@ -296,11 +277,8 @@
                 <h2>World Rank</h2>
               </div>
             </div>
-            <div id="profile-rank-chart" class="profile-chart">
-              Loading history...
-            </div>
+            <div id="profile-rank-chart" class="profile-chart">Loading history...</div>
           </article>
-
           <article class="panel">
             <div class="panel-heading">
               <div>
@@ -327,7 +305,6 @@
       <span>FTNS COMMUNITY ANALYTICS</span>
       <span>NOT AN OFFICIAL MAPLESTORY SERVICE</span>
     </footer>
-
   </main>
 
   <script src="app.js"></script>
