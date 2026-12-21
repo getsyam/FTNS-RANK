@@ -18,6 +18,31 @@
     <a class="nav-link" href="#activity" data-view="activity"><span>◷</span> Activity</a>
     <a class="nav-link" href="#distribution" data-view="distribution"><span>◫</span> Distributions</a>
     <a class="nav-link" href="#rankings" data-view="rankings"><span>☷</span> Rankings</a>
+
+    <div class="sidebar-tools">
+      <label class="sidebar-period-control" for="ranking-period">
+        <span class="sidebar-tool-label">COMPARISON PERIOD</span>
+        <select id="ranking-period" aria-label="Ranking and profile comparison period">
+          <option value="12h" selected>12 hours</option>
+          <option value="24h">24 hours</option>
+          <option value="7d">7 days</option>
+          <option value="30d">30 days</option>
+          <option value="all">All time</option>
+        </select>
+      </label>
+
+      <div class="sidebar-clock-card">
+        <div class="sidebar-tool-label">SERVER TIME · UTC+0</div>
+        <div class="sidebar-clock-value" id="server-clock">00:00:00</div>
+      </div>
+
+      <div class="sidebar-clock-card">
+        <div class="sidebar-tool-label">NEXT SCHEDULED FETCH</div>
+        <div class="sidebar-clock-value countdown" id="next-fetch-countdown">00:00:00</div>
+        <div class="sidebar-clock-caption" id="next-fetch-label">Calculating next fetch...</div>
+      </div>
+    </div>
+
     <div class="sidebar-bottom">
       <div class="sidebar-status"><span class="status-dot"></span> Community tracker</div>
       <div class="sidebar-version">FTNS COMMUNITY PROJECT</div>
@@ -31,16 +56,6 @@
         <h1 id="page-title">Server Overview</h1>
       </div>
       <div class="topbar-right">
-        <label class="global-period-control" for="ranking-period">
-          <span>COMPARISON PERIOD</span>
-          <select id="ranking-period" aria-label="Ranking and profile comparison period">
-            <option value="12h" selected>12 hours</option>
-            <option value="24h">24 hours</option>
-            <option value="7d">7 days</option>
-            <option value="30d">30 days</option>
-            <option value="all">All time</option>
-          </select>
-        </label>
         <span class="live-indicator"><span class="status-dot"></span> Dashboard</span>
         <span class="updated-label" id="updated-label">DATA OVERVIEW</span>
       </div>

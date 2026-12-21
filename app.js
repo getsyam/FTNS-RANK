@@ -50,33 +50,82 @@ function installRankingStickyStyles() {
       flex-wrap: wrap;
     }
 
-    .global-period-control {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+    .sidebar {
+      overflow-y: auto;
+      overscroll-behavior: contain;
     }
 
-    .global-period-control select {
-      min-width: 118px;
-      padding: 9px 30px 9px 12px;
+    .sidebar-tools {
+      display: grid;
+      gap: 12px;
+      margin: 22px 14px 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(132,149,179,0.16);
+    }
+
+    .sidebar-period-control {
+      display: grid;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .sidebar-tool-label {
+      color: var(--muted, #8495b3);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      line-height: 1.4;
+    }
+
+    .sidebar-period-control select {
+      width: 100%;
+      min-width: 0;
+      padding: 10px 30px 10px 11px;
       border: 1px solid rgba(132,149,179,0.25);
       border-radius: 8px;
       background: #111f35;
       color: var(--text, #edf3ff);
       font: inherit;
       font-size: 12px;
-      letter-spacing: normal;
       cursor: pointer;
+    }
+
+    .sidebar-clock-card {
+      min-width: 0;
+      padding: 10px 11px;
+      border: 1px solid rgba(132,149,179,0.16);
+      border-radius: 9px;
+      background: rgba(17,31,53,0.72);
+    }
+
+    .sidebar-clock-value {
+      margin-top: 6px;
+      color: var(--text, #edf3ff);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.045em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .sidebar-clock-value.countdown {
+      color: #55d6e8;
+      font-size: 20px;
+    }
+
+    .sidebar-clock-caption {
+      margin-top: 5px;
+      color: var(--muted, #8495b3);
+      font-size: 10px;
+      line-height: 1.45;
     }
 
     @media (max-width: 760px) {
       .topbar-right { gap: 10px; }
-      .global-period-control { gap: 6px; }
-      .global-period-control > span { display: none; }
+      .sidebar-tools { margin-left: 10px; margin-right: 10px; }
+      .sidebar-clock-value { font-size: 18px; }
+      .sidebar-clock-value.countdown { font-size: 17px; }
     }
 
     .leaderboard-panel .leaderboard-heading {
@@ -601,8 +650,12 @@ function formatDelta(value, metric) {
 
   const delta = Number(value);
 
-  if (!Number.isFinite(delta) || delta === 0) {
+  if (!Number.isFinite(delta)) {
     return `<span class="ranking-delta neutral">—</span>`;
+  }
+
+  if (delta === 0) {
+    return `<span class="ranking-delta neutral">0</span>`;
   }
 
   if (metric === "rank") {
@@ -1275,9 +1328,71 @@ window.addEventListener("popstate", () => {
 });
 
 /* =========================================
+   SIDEBAR CLOCKS
+========================================= */
+
+function getNextScheduledFetch(now = new Date()) {
+  // GitHub Actions runs at 00:05 and 12:05 UTC (08:05 and 20:05 SGT).
+  const scheduleMinutes = [5, 12 * 60 + 5];
+  const currentMinutes = now.getUTCHours() * 60 + now.getUTCMinutes();
+
+  for (const minutes of scheduleMinutes) {
+    if (currentMinutes < minutes) {
+      return new Date(Date.UTC(
+        now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(),
+        Math.floor(minutes / 60), minutes % 60, 0
+      ));
+    }
+  }
+
+  return new Date(Date.UTC(
+    now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1,
+    0, 5, 0
+  ));
+}
+
+function updateSidebarClocks() {
+  const now = new Date();
+  const clock = $("server-clock");
+  const countdown = $("next-fetch-countdown");
+  const label = $("next-fetch-label");
+
+  if (clock) {
+    clock.textContent = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "UTC", hour: "2-digit", minute: "2-digit",
+      second: "2-digit", hour12: false
+    }).format(now);
+  }
+
+  const nextFetch = getNextScheduledFetch(now);
+  const remainingSeconds = Math.max(0, Math.floor((nextFetch.getTime() - now.getTime()) / 1000));
+  const hours = Math.floor(remainingSeconds / 3600);
+  const minutes = Math.floor((remainingSeconds % 3600) / 60);
+  const seconds = remainingSeconds % 60;
+
+  if (countdown) {
+    countdown.textContent = [hours, minutes, seconds]
+      .map(value => String(value).padStart(2, "0"))
+      .join(":");
+  }
+
+  if (label) {
+    const utcTime = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "UTC", hour: "2-digit", minute: "2-digit", hour12: false
+    }).format(nextFetch);
+    const singaporeTime = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Singapore", hour: "2-digit", minute: "2-digit", hour12: false
+    }).format(nextFetch);
+    label.textContent = `${utcTime} UTC · ${singaporeTime} SGT`;
+  }
+}
+
+/* =========================================
    INITIALIZE
 ========================================= */
 
 installRankingStickyStyles();
+updateSidebarClocks();
+setInterval(updateSidebarClocks, 1000);
 loadDashboard();
 loadRankings();
