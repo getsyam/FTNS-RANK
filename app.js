@@ -148,6 +148,20 @@ function installRankingStickyStyles() {
       margin-bottom: 0;
     }
 
+    .leaderboard-panel .filters { display: flex; flex-direction: row; align-items: center; gap: 10px; flex-wrap: nowrap; }
+    .leaderboard-panel .player-search-wrap { flex: 1 1 280px; min-width: 180px; }
+    .leaderboard-panel #class-filter { flex: 0 1 250px; min-width: 190px; }
+    .leaderboard-panel #sort-filter { flex: 0 1 170px; min-width: 150px; }
+    .ranking-status { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 800; white-space: nowrap; }
+    .ranking-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .ranking-status.active { color: #35d4a0; }
+    .ranking-status.semi-active { color: #e7b75b; }
+    .ranking-status.inactive, .ranking-status.pending { color: #8495b3; }
+    @media (max-width: 760px) {
+      .leaderboard-panel .filters { flex-wrap: wrap; }
+      .leaderboard-panel .player-search-wrap, .leaderboard-panel #class-filter, .leaderboard-panel #sort-filter { flex: 1 1 100%; width: 100%; }
+    }
+
     .leaderboard-panel .table-wrapper {
       overflow: visible;
     }
@@ -555,13 +569,17 @@ function renderClassDistribution(data) {
     Beginner: "#95a5a6"
   };
 
+  const classOrder = ["Beginner", "Warrior", "Magician", "Archer", "Thief", "Pirate"];
   const totals = {};
 
-  Object.entries(data).forEach(([className, jobs]) => {
-    totals[className] = Object.values(jobs).reduce(
-      (sum, value) => sum + Number(value || 0),
-      0
-    );
+  classOrder.forEach(className => {
+    const jobs = data[className];
+    if (jobs) {
+      totals[className] = Object.values(jobs).reduce(
+        (sum, value) => sum + Number(value || 0),
+        0
+      );
+    }
   });
 
   const total = Object.values(totals).reduce(
@@ -786,7 +804,7 @@ async function loadRankings() {
   if (!tbody) return;
 
   tbody.innerHTML = `
-    <tr><td colspan="7">Loading character rankings...</td></tr>
+    <tr><td colspan="9">Loading character rankings...</td></tr>
   `;
 
   try {
@@ -842,7 +860,7 @@ async function loadRankings() {
 
     tbody.innerHTML = `
       <tr>
-        <td colspan="7">
+        <td colspan="9">
           Unable to load character rankings. Check data.json.
         </td>
       </tr>
@@ -962,6 +980,35 @@ function formatMetric(player, metric, displayValue) {
   `;
 }
 
+function getExperienceGained(player, period = getSelectedPeriod()) {
+  const history = getHistoryRecord(player.name);
+  const points = Array.isArray(history?.chartPoints) ? history.chartPoints : [];
+  if (!points.length) return null;
+  const durations = { "12h": 12 * 3600000, "24h": 24 * 3600000, "7d": 7 * 86400000, "30d": 30 * 86400000, all: Infinity };
+  const cutoff = durations[period] === Infinity ? -Infinity : Date.now() - (durations[period] || durations["12h"]);
+  let total = 0;
+  let found = false;
+  points.forEach(point => {
+    const time = Number(point[0]) * 1000;
+    const exp = Number(point[2]);
+    if (Number.isFinite(time) && time >= cutoff && Number.isFinite(exp)) {
+      total += exp;
+      found = true;
+    }
+  });
+  return found ? total : null;
+}
+
+function getRankingStatus(player) {
+  const history = getHistoryRecord(player.name);
+  const changedAt = history?.lastStatChange ? Date.parse(history.lastStatChange) : NaN;
+  if (!Number.isFinite(changedAt)) return { label: "PENDING", className: "pending" };
+  const days = (Date.now() - changedAt) / 86400000;
+  if (days <= 3) return { label: "ACTIVE", className: "active" };
+  if (days <= 14) return { label: "SEMI ACTIVE", className: "semi-active" };
+  return { label: "INACTIVE", className: "inactive" };
+}
+
 /* =========================================
    FILTER AND SORT
 ========================================= */
@@ -1009,10 +1056,11 @@ function getClassFromJob(job) {
   return value;
 }
 
+let rankingSort = { key: "rank", direction: "asc" };
+
 function getFilteredRankings() {
   const search = ($("search")?.value || "").trim().toLowerCase();
   const classFilter = $("class-filter")?.value || "";
-  const sortFilter = ($("sort-filter")?.value || "rank").toLowerCase();
 
   let filtered = allRankings.filter(player => {
     const name = String(player.name || "").toLowerCase();
@@ -1030,26 +1078,27 @@ function getFilteredRankings() {
     return matchesSearch && matchesClass;
   });
 
-  const sortKeys = {
-    rank: "rank",
-    level: "level",
-    fame: "fame",
-    quests: "quests",
-    cards: "cards"
-  };
-
-  const sortKey = sortKeys[sortFilter] || "rank";
+  const sortKey = rankingSort.key;
 
   filtered.sort((a, b) => {
     const aValues = getPlayerCurrent(a);
     const bValues = getPlayerCurrent(b);
+    let comparison = 0;
 
-    const aValue = Number(aValues[sortKey] || 0);
-    const bValue = Number(bValues[sortKey] || 0);
+    if (sortKey === "name" || sortKey === "job") {
+      const aValue = String(a[sortKey] || "").toLowerCase();
+      const bValue = String(b[sortKey] || "").toLowerCase();
+      comparison = aValue.localeCompare(bValue);
+    } else if (sortKey === "status") {
+      const order = { "Active": 0, "Semi Active": 1, "Inactive": 2, "Pending": 3 };
+      comparison = (order[getRankingStatus(a).label] ?? 4) - (order[getRankingStatus(b).label] ?? 4);
+    } else {
+      const aValue = sortKey === "experience" ? Number(getExperienceGained(a) || 0) : Number(aValues[sortKey] || 0);
+      const bValue = sortKey === "experience" ? Number(getExperienceGained(b) || 0) : Number(bValues[sortKey] || 0);
+      comparison = aValue - bValue;
+    }
 
-    return sortKey === "rank"
-      ? aValue - bValue
-      : bValue - aValue;
+    return rankingSort.direction === "asc" ? comparison : -comparison;
   });
 
   return filtered;
@@ -1061,6 +1110,8 @@ function getFilteredRankings() {
 
 function createRankingRow(player) {
   const current = getPlayerCurrent(player);
+  const expGained = getExperienceGained(player);
+  const status = getRankingStatus(player);
 
   return `
     <tr data-player-name="${escapeHTML(player.name)}">
@@ -1068,9 +1119,11 @@ function createRankingRow(player) {
       <td><strong>${escapeHTML(player.name)}</strong></td>
       <td>${escapeHTML(player.job)}</td>
       <td>${formatMetric(player, "level", current.level)}</td>
+      <td>${expGained === null ? "—" : shortNumber(expGained)}</td>
       <td>${formatMetric(player, "fame", current.fame)}</td>
       <td>${formatMetric(player, "quests", current.quests)}</td>
       <td>${formatMetric(player, "cards", current.cards)}</td>
+      <td><span class="ranking-status ${status.className}">${status.label}</span></td>
     </tr>
   `;
 }
@@ -1107,7 +1160,7 @@ function renderRankings() {
 
   if (!filteredRankings.length) {
     tbody.innerHTML = `
-      <tr><td colspan="7">No matching characters found.</td></tr>
+      <tr><td colspan="9">No matching characters found.</td></tr>
     `;
 
     updateRankingCounter();
@@ -1177,6 +1230,39 @@ window.addEventListener("scroll", () => {
    SEARCH AND FILTERS
 ========================================= */
 
+const rankingHeaders = document.querySelectorAll("#rankings thead th[data-sort]");
+function updateRankingSortIndicators() {
+  rankingHeaders.forEach(header => {
+    const active = header.dataset.sort === rankingSort.key;
+    const indicator = header.querySelector(".sort-indicator");
+    if (indicator) indicator.textContent = active ? (rankingSort.direction === "asc" ? "↑" : "↓") : "";
+    if (active) header.setAttribute("aria-sort", rankingSort.direction === "asc" ? "ascending" : "descending");
+    else header.removeAttribute("aria-sort");
+  });
+}
+function activateRankingSort(header) {
+  const key = header.dataset.sort;
+  if (!key) return;
+  if (rankingSort.key === key) {
+    rankingSort.direction = rankingSort.direction === "asc" ? "desc" : "asc";
+  } else {
+    rankingSort.key = key;
+    rankingSort.direction = ["name", "job"].includes(key) ? "asc" : (key === "rank" ? "asc" : "desc");
+  }
+  updateRankingSortIndicators();
+  renderRankings();
+}
+rankingHeaders.forEach(header => {
+  header.addEventListener("click", () => activateRankingSort(header));
+  header.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      activateRankingSort(header);
+    }
+  });
+});
+updateRankingSortIndicators();
+
 const searchInput = $("search");
 const suggestions = $("search-suggestions");
 
@@ -1193,10 +1279,6 @@ if (searchInput) {
 
 if ($("class-filter")) {
   $("class-filter").addEventListener("change", renderRankings);
-}
-
-if ($("sort-filter")) {
-  $("sort-filter").addEventListener("change", renderRankings);
 }
 
 if ($("ranking-period")) {

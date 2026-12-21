@@ -6,6 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FTNS | Fantasia Analytics</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .ranking-table th.sortable, .table-wrapper th.sortable { cursor: pointer; user-select: none; white-space: nowrap; }
+    .table-wrapper th.sortable:hover { color: var(--cyan, #27c9f5); }
+    .sort-indicator { display: inline-block; min-width: 8px; margin-left: 3px; color: var(--cyan, #27c9f5); }
+    .table-wrapper th.sortable:focus-visible { outline: 1px solid var(--cyan, #27c9f5); outline-offset: 3px; }
+  </style>
 </head>
 <body>
   <aside class="sidebar">
@@ -55,10 +61,7 @@
         <div class="breadcrumb">FANTASIA <span>/</span> ANALYTICS</div>
         <h1 id="page-title">Server Overview</h1>
       </div>
-      <div class="topbar-right">
-        <span class="live-indicator"><span class="status-dot"></span> Dashboard</span>
-        <span class="updated-label" id="updated-label">DATA OVERVIEW</span>
-      </div>
+
     </header>
 
     <div id="dashboard-view">
@@ -229,15 +232,26 @@
           </div>
 
           <select id="class-filter" aria-label="Filter by class">
-            <option value="all">All Classes</option>
-          </select>
-
-          <select id="sort-filter" aria-label="Sort rankings">
-            <option value="rank">Sort by Rank</option>
-            <option value="level">Sort by Level</option>
-            <option value="fame">Sort by Fame</option>
-            <option value="quests">Sort by Quests</option>
-            <option value="cards">Sort by Cards</option>
+            <option value="all">ALL CLASSES</option>
+            <optgroup label="BEGINNER"><option value="Beginner">Beginner</option></optgroup>
+            <optgroup label="WARRIOR">
+              <option value="Warrior">Warrior</option><option value="Fighter">Fighter</option><option value="Crusader">Crusader</option><option value="Hero">Hero</option>
+              <option value="Page">Page</option><option value="White Knight">White Knight</option><option value="Paladin">Paladin</option>
+              <option value="Spearman">Spearman</option><option value="Dragon Knight">Dragon Knight</option><option value="Dark Knight">Dark Knight</option>
+            </optgroup>
+            <optgroup label="MAGICIAN">
+              <option value="Magician">Magician</option><option value="Fire Poison Wizard">Fire Poison Wizard</option><option value="Fire Poison Mage">Fire Poison Mage</option><option value="Arch Mage (Fire Poison)">Arch Mage (Fire Poison)</option>
+              <option value="Ice Lightning Wizard">Ice Lightning Wizard</option><option value="Ice Lightning Mage">Ice Lightning Mage</option><option value="Arch Mage (Ice Lightning)">Arch Mage (Ice Lightning)</option><option value="Cleric">Cleric</option><option value="Priest">Priest</option><option value="Bishop">Bishop</option>
+            </optgroup>
+            <optgroup label="ARCHER">
+              <option value="Archer">Archer</option><option value="Hunter">Hunter</option><option value="Ranger">Ranger</option><option value="Bowmaster">Bowmaster</option><option value="Crossbowman">Crossbowman</option><option value="Sniper">Sniper</option><option value="Marksman">Marksman</option>
+            </optgroup>
+            <optgroup label="THIEF">
+              <option value="Thief">Thief</option><option value="Assassin">Assassin</option><option value="Hermit">Hermit</option><option value="Night Lord">Night Lord</option><option value="Bandit">Bandit</option><option value="Chief Bandit">Chief Bandit</option><option value="Shadower">Shadower</option>
+            </optgroup>
+            <optgroup label="PIRATE">
+              <option value="Pirate">Pirate</option><option value="Brawler">Brawler</option><option value="Marauder">Marauder</option><option value="Buccaneer">Buccaneer</option><option value="Gunslinger">Gunslinger</option><option value="Outlaw">Outlaw</option><option value="Corsair">Corsair</option>
+            </optgroup>
           </select>
 
         </div>
@@ -246,17 +260,19 @@
           <table>
             <thead>
               <tr>
-                <th>RANK</th>
-                <th>CHARACTER</th>
-                <th>JOB</th>
-                <th>LEVEL</th>
-                <th>FAME</th>
-                <th>QUESTS</th>
-                <th>CARDS</th>
+                <th class="sortable" data-sort="rank" aria-sort="ascending" tabindex="0">RANK <span class="sort-indicator">↑</span></th>
+                <th class="sortable" data-sort="name" tabindex="0">CHARACTER <span class="sort-indicator"></span></th>
+                <th class="sortable" data-sort="job" tabindex="0">JOB <span class="sort-indicator"></span></th>
+                <th class="sortable" data-sort="level" tabindex="0">LEVEL <span class="sort-indicator"></span></th>
+                <th class="sortable" data-sort="experience" tabindex="0">EXPERIENCE <span class="sort-indicator"></span></th>
+                <th class="sortable" data-sort="fame" tabindex="0">FAME <span class="sort-indicator"></span></th>
+                <th class="sortable" data-sort="quests" tabindex="0">QUESTS <span class="sort-indicator"></span></th>
+                <th class="sortable" data-sort="cards" tabindex="0">CARDS <span class="sort-indicator"></span></th>
+                <th class="sortable" data-sort="status" tabindex="0">STATUS <span class="sort-indicator"></span></th>
               </tr>
             </thead>
             <tbody id="ranking-body">
-              <tr><td colspan="7" class="empty-state">Loading rankings...</td></tr>
+              <tr><td colspan="9" class="empty-state">Loading rankings...</td></tr>
             </tbody>
           </table>
         </div>
