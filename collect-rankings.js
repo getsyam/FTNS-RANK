@@ -209,6 +209,20 @@ function calculatePlayerHistory(data) {
   const latest = points[points.length - 1];
   const current = extractValues(latest);
 
+  // Latest progression change, ignoring world rank changes.
+  let lastStatChange = null;
+  for (let index = points.length - 1; index > 0; index--) {
+    const newer = points[index];
+    const older = points[index - 1];
+    const changed = ["level", "fame", "quests", "cards"].some(key =>
+      numericValue(newer[key]) !== numericValue(older[key])
+    ) || numericValue(newer.exp_gained) > 0;
+    if (changed) {
+      lastStatChange = new Date(newer.time).toISOString();
+      break;
+    }
+  }
+
   const changes = {};
 
   for (const [period, duration] of Object.entries(PERIODS)) {
@@ -271,6 +285,7 @@ function calculatePlayerHistory(data) {
     changes,
     firstSeen: points[0].timestamp,
     lastActive: data.last_active || null,
+    lastStatChange,
     lastHistoryPoint: latest.timestamp,
     historyPoints: points.length,
     chartPoints
