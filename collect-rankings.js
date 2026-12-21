@@ -1,16 +1,47 @@
 
 const fs = require("fs");
 
-const URL = "https://fantasia.ms/rankings";
+const RANKINGS_URL = "https://fantasia.ms/rankings";
+const STATS_URL = "https://fantasiastats.win/api/player/";
+
 const ACTION_ID = "406c342766703ed52506458681f002cc544df0e354";
 
 const LIMIT = 100;
-const DELAY_MS = 1000;
-const HISTORY_DAYS = 31;
+const RANKINGS_DELAY_MS = 1000;
+const REQUEST_INTERVAL_MS = 250;
+const CONCURRENCY = 4;
+const MAX_RETRIES = 3;
 
-const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+const PERIODS = {
+  "12h": 12 * 60 * 60 * 1000,
+  "24h": 24 * 60 * 60 * 1000,
+  "7d": 7 * 24 * 60 * 60 * 1000,
+  "30d": 30 * 24 * 60 * 60 * 1000,
+  "all": null
+};
 
-async function getPage(page) {
+const sleep = ms =>
+  new Promise(resolve => setTimeout(resolve, ms));
+
+let nextRequestTime = 0;
+
+async function paceRequest() {
+  const now = Date.now();
+  const wait = Math.max(0, nextRequestTime - now);
+
+  nextRequestTime =
+    Math.max(now, nextRequestTime) + REQUEST_INTERVAL_MS;
+
+  if (wait > 0) {
+    await sleep(wait);
+  }
+}
+
+/* =========================================
+   OFFICIAL RANKINGS
+========================================= */
+
+async function getRankingPage(page) {
   const payload = [{
     page,
     search: "",
@@ -19,137 +50,426 @@ async function getPage(page) {
     sortBy: "level"
   }];
 
-  const response = await fetch(URL, {
+  const response = await fetch(RANKINGS_URL, {
     method: "POST",
     headers: {
       "Next-Action": ACTION_ID,
       "Accept": "text/x-component",
       "Content-Type": "text/plain;charset=UTF-8"
     },
-    body: JSON.stringify(payload)
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(30000)
   });
 
   if (!response.ok) {
-    throw new Error(`Page ${page}: HTTP ${response.status}`);
+    throw new Error(
+      `Rankings page ${page}: HTTP ${response.status}`
+    );
   }
 
   const body = await response.text();
+
   const dataLine = body
     .split("\n")
     .find(line => line.startsWith("1:"));
 
   if (!dataLine) {
-    throw new Error(`Could not find rankings data on page ${page}`);
+    throw new Error(
+      `Could not find rankings data on page ${page}`
+    );
   }
 
   return JSON.parse(dataLine.slice(2));
 }
 
-function compactSnapshot(rankings, timestamp) {
-  return {
-    timestamp,
-    players: rankings.map(player => [
-      String(player.name || ""),
-      Number(player.rank || 0),
-      Number(player.job || player.job_name || 0),
-      Number(player.level || 0),
-      Number(player.fame || 0),
-      Number(player.quests || 0),
-      Number(player.cards || 0)
-    ])
-  };
-}
+async function collectRankings() {
+  console.log("Fetching official rankings...");
 
-function loadHistory() {
-  if (!fs.existsSync("history.json")) {
-    return {
-      baseline: null,
-      snapshots: []
-    };
-  }
+  const firstPage = await getRankingPage(1);
 
-  try {
-    const history = JSON.parse(
-      fs.readFileSync("history.json", "utf8")
-    );
-
-    return {
-      baseline: history.baseline || null,
-      snapshots: Array.isArray(history.snapshots)
-        ? history.snapshots
-        : []
-    };
-  } catch (error) {
-    console.error("Could not read history.json:", error);
-    throw error;
-  }
-}
-
-function saveHistory(rankings, timestamp) {
-  const history = loadHistory();
-  const snapshot = compactSnapshot(rankings, timestamp);
-
-  if (!history.baseline) {
-    history.baseline = snapshot;
-    console.log("Created initial all-time baseline.");
-  }
-
-  history.snapshots.push(snapshot);
-
-  const cutoff =
-    Date.now() - HISTORY_DAYS * 24 * 60 * 60 * 1000;
-
-  history.snapshots = history.snapshots.filter(item => {
-    return new Date(item.timestamp).getTime() >= cutoff;
-  });
-
-  fs.writeFileSync(
-    "history.json",
-    JSON.stringify(history)
-  );
-
-  console.log(
-    `Saved history. ${history.snapshots.length} recent snapshots retained.`
-  );
-}
-
-async function main() {
-  console.log("Starting Fantasia rankings collection...");
-
-  const firstPage = await getPage(1);
   const totalPages = firstPage.totalPages;
   const rankings = [...firstPage.rankings];
 
-  console.log(`Total players: ${firstPage.totalPlayers}`);
-  console.log(`Pages to collect: ${totalPages}`);
+  console.log("Total players:", firstPage.totalPlayers);
+  console.log("Total pages:", totalPages);
 
   for (let page = 2; page <= totalPages; page++) {
-    await sleep(DELAY_MS);
+    await sleep(RANKINGS_DELAY_MS);
 
-    const data = await getPage(page);
-    rankings.push(...data.rankings);
+    const result = await getRankingPage(page);
 
-    console.log(`Collected page ${page}/${totalPages}`);
+    rankings.push(...result.rankings);
+
+    if (page % 20 === 0 || page === totalPages) {
+      console.log(
+        `Rankings pages collected: ${page}/${totalPages}`
+      );
+    }
   }
 
-  const timestamp = new Date().toISOString();
+  const uniqueNames = [
+    ...new Set(
+      rankings
+        .map(player => String(player.name || "").trim())
+        .filter(Boolean)
+    )
+  ];
+
+  console.log("Unique character names:", uniqueNames.length);
+
+  return {
+    rankings,
+    uniqueNames,
+    totalPlayers: firstPage.totalPlayers,
+    totalPages
+  };
+}
+
+/* =========================================
+   STATS.WIN HISTORY
+========================================= */
+
+function parseTimestamp(value) {
+  if (!value) return NaN;
+
+  const timestamp = String(value);
+
+  if (timestamp.includes("_")) {
+    const iso = timestamp
+      .replace("_", "T")
+      .replace(/-(\d{2})-(\d{2})$/, ":$1:$2") + "Z";
+
+    return Date.parse(iso);
+  }
+
+  return Date.parse(timestamp);
+}
+
+function numericValue(value) {
+  if (value === null || value === undefined || value === "") {
+    return null;
+  }
+
+  const result = Number(value);
+
+  return Number.isFinite(result) ? result : null;
+}
+
+function calculateDifference(current, previous) {
+  if (current === null || previous === null) {
+    return null;
+  }
+
+  return current - previous;
+}
+
+function findClosestPoint(points, targetTime, tolerance) {
+  let closest = null;
+  let smallestDifference = Infinity;
+
+  for (const point of points) {
+    const difference = Math.abs(point.time - targetTime);
+
+    if (difference < smallestDifference) {
+      smallestDifference = difference;
+      closest = point;
+    }
+  }
+
+  if (!closest || smallestDifference > tolerance) {
+    return null;
+  }
+
+  return closest;
+}
+
+function extractValues(point) {
+  return {
+    rank: numericValue(point.rank),
+    level: numericValue(point.level),
+    fame: numericValue(point.fame),
+    quests: numericValue(point.quests),
+    cards: numericValue(point.cards)
+  };
+}
+
+function calculatePlayerHistory(data) {
+  const points = (data.data_points || [])
+    .map(point => ({
+      ...point,
+      time: parseTimestamp(point.timestamp)
+    }))
+    .filter(point => Number.isFinite(point.time))
+    .sort((a, b) => a.time - b.time);
+
+  if (!points.length) {
+    return null;
+  }
+
+  const latest = points[points.length - 1];
+  const current = extractValues(latest);
+
+  const changes = {};
+
+  for (const [period, duration] of Object.entries(PERIODS)) {
+    let previous;
+
+    if (duration === null) {
+      previous = points[0];
+    } else {
+      const targetTime = latest.time - duration;
+
+      const tolerance =
+        duration <= 24 * 60 * 60 * 1000
+          ? 18 * 60 * 60 * 1000
+          : 24 * 60 * 60 * 1000;
+
+      previous = findClosestPoint(
+        points,
+        targetTime,
+        tolerance
+      );
+    }
+
+    if (!previous) {
+      changes[period] = null;
+      continue;
+    }
+
+    const oldValues = extractValues(previous);
+
+    changes[period] = {
+      rank: calculateDifference(current.rank, oldValues.rank),
+      level: calculateDifference(current.level, oldValues.level),
+      fame: calculateDifference(current.fame, oldValues.fame),
+      quests: calculateDifference(current.quests, oldValues.quests),
+      cards: calculateDifference(current.cards, oldValues.cards)
+    };
+  }
+
+  return {
+    current,
+    changes,
+    firstSeen: points[0].timestamp,
+    lastActive: data.last_active || null,
+    lastHistoryPoint: latest.timestamp,
+    historyPoints: points.length
+  };
+}
+
+async function fetchPlayerHistory(name) {
+  for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+    await paceRequest();
+
+    try {
+      const response = await fetch(
+        STATS_URL + encodeURIComponent(name),
+        {
+          signal: AbortSignal.timeout(20000)
+        }
+      );
+
+      if (response.status === 404) {
+        return { status: "missing" };
+      }
+
+      if (response.status === 429 || response.status >= 500) {
+        const retryAfter = Number(
+          response.headers.get("retry-after") || 0
+        );
+
+        if (attempt < MAX_RETRIES) {
+          const delay = retryAfter > 0
+            ? retryAfter * 1000
+            : attempt * 5000;
+
+          console.log(
+            `${name}: HTTP ${response.status}, retrying in ${delay}ms`
+          );
+
+          await sleep(delay);
+          continue;
+        }
+
+        return {
+          status: "failed",
+          error: `HTTP ${response.status}`
+        };
+      }
+
+      if (!response.ok) {
+        return {
+          status: "failed",
+          error: `HTTP ${response.status}`
+        };
+      }
+
+      const data = await response.json();
+
+      const history = calculatePlayerHistory(data);
+
+      if (!history) {
+        return { status: "empty" };
+      }
+
+      return {
+        status: "success",
+        history
+      };
+
+    } catch (error) {
+      if (attempt === MAX_RETRIES) {
+        return {
+          status: "failed",
+          error: error.message
+        };
+      }
+
+      await sleep(attempt * 3000);
+    }
+  }
+
+  return { status: "failed", error: "Maximum retries reached" };
+}
+
+/* =========================================
+   PROCESS ALL CHARACTERS
+========================================= */
+
+async function collectPlayerHistories(names) {
+  const players = {};
+
+  let nextIndex = 0;
+  let successful = 0;
+  let missing = 0;
+  let empty = 0;
+  let failed = 0;
+
+  console.log(
+    `Starting Stats.win collection for ${names.length} characters...`
+  );
+
+  async function worker() {
+    while (true) {
+      const index = nextIndex++;
+
+      if (index >= names.length) {
+        return;
+      }
+
+      const name = names[index];
+
+      const result = await fetchPlayerHistory(name);
+
+      if (result.status === "success") {
+        players[name] = result.history;
+        successful++;
+      } else if (result.status === "missing") {
+        missing++;
+      } else if (result.status === "empty") {
+        empty++;
+      } else {
+        failed++;
+        console.log(`${name}: ${result.error}`);
+      }
+
+      const completed = index + 1;
+
+      if (completed % 100 === 0 || completed === names.length) {
+        console.log(
+          `History progress: ${completed}/${names.length} | ` +
+          `Success: ${successful} | Missing: ${missing} | ` +
+          `Empty: ${empty} | Failed: ${failed}`
+        );
+      }
+    }
+  }
+
+  await Promise.all(
+    Array.from(
+      { length: CONCURRENCY },
+      () => worker()
+    )
+  );
+
+  return {
+    players,
+    successful,
+    missing,
+    empty,
+    failed
+  };
+}
+
+/* =========================================
+   SAVE DATA
+========================================= */
+
+async function main() {
+  const started = Date.now();
+
+  console.log("=================================");
+  console.log("FTNS RANKINGS + STATS.WIN UPDATE");
+  console.log("=================================");
+
+  const {
+    rankings,
+    uniqueNames,
+    totalPlayers,
+    totalPages
+  } = await collectRankings();
+
+  const rankingTimestamp = new Date().toISOString();
 
   fs.writeFileSync(
     "data.json",
     JSON.stringify({
-      lastUpdated: timestamp,
-      totalPlayers: firstPage.totalPlayers,
+      lastUpdated: rankingTimestamp,
+      totalPlayers,
       totalPages,
       rankings
     }, null, 2)
   );
 
-  saveHistory(rankings, timestamp);
+  console.log("Official rankings saved.");
 
-  console.log(`Finished! Collected ${rankings.length} characters.`);
+  const result = await collectPlayerHistories(uniqueNames);
+
+  const historyOutput = {
+    lastUpdated: new Date().toISOString(),
+    source: "fantasiastats.win",
+    totalCharacters: uniqueNames.length,
+    successful: result.successful,
+    missing: result.missing,
+    empty: result.empty,
+    failed: result.failed,
+    periods: Object.keys(PERIODS),
+    players: result.players
+  };
+
+  fs.writeFileSync(
+    "player-history.json",
+    JSON.stringify(historyOutput)
+  );
+
+  const elapsedMinutes = (
+    (Date.now() - started) / 60000
+  ).toFixed(1);
+
+  console.log("=================================");
+  console.log("COLLECTION COMPLETE");
+  console.log("Characters:", uniqueNames.length);
+  console.log("Successful histories:", result.successful);
+  console.log("Missing profiles:", result.missing);
+  console.log("Empty histories:", result.empty);
+  console.log("Failed requests:", result.failed);
+  console.log("Time taken:", elapsedMinutes, "minutes");
+  console.log("Saved: data.json");
+  console.log("Saved: player-history.json");
+  console.log("=================================");
 }
 
 main().catch(error => {
-  console.error(error);
+  console.error("Collection failed:", error);
   process.exit(1);
 });
