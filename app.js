@@ -8,18 +8,22 @@ const DATA = "./data";
 const $ = (id) => document.getElementById(id);
 let activeProfileName = null;
 
-const number = (value) =>
-  Number(value || 0).toLocaleString("en-US");
+const number = (value) => {
+  const numeric = Number(value || 0);
+  const absolute = Math.abs(numeric);
+  const compact = (scaled, suffix) => {
+    const rounded = Math.round(scaled * 10) / 10;
+    return `${Number.isInteger(rounded) ? rounded.toFixed(0) : rounded.toFixed(1)}${suffix}`;
+  };
 
-const shortNumber = (value) => {
-  value = Number(value || 0);
-
-  if (value >= 1e9) return (value / 1e9).toFixed(1) + "B";
-  if (value >= 1e6) return (value / 1e6).toFixed(1) + "M";
-  if (value >= 1e3) return (value / 1e3).toFixed(1) + "K";
-
-  return number(value);
+  if (absolute >= 1e12) return compact(numeric / 1e12, "T");
+  if (absolute >= 1e9) return compact(numeric / 1e9, "B");
+  if (absolute >= 1e6) return compact(numeric / 1e6, "M");
+  if (absolute >= 1e3) return compact(numeric / 1e3, "K");
+  return numeric.toLocaleString("en-US", { maximumFractionDigits: 2 });
 };
+
+const shortNumber = number;
 
 const escapeHTML = (value) =>
   String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -213,8 +217,12 @@ function installRankingStickyStyles() {
     }
 
     #activity.dashboard-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1fr);
       gap: 18px;
+    }
+
+    .dashboard-grid.secondary-grid {
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .level-class-filters {
@@ -304,7 +312,8 @@ function installRankingStickyStyles() {
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    .job-player-gain { color: #35d4a0; font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; text-align: right; white-space: nowrap; }
+    .job-player-gain { display: grid; gap: 3px; color: #35d4a0; font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; text-align: right; white-space: nowrap; }
+    .job-player-exp { color: #36c9e8; font-size: 10px; }
     .job-player-empty { padding: 22px 4px; color: var(--muted, #8495b3); font-size: 11px; text-align: center; }
 
     @media (max-width: 1100px) {
@@ -772,7 +781,12 @@ function renderJobProgression() {
     const gained = getPlayerChange(player, "level", period);
     if (gained === null || gained === undefined || !Number.isFinite(Number(gained)) || Number(gained) <= 0) return;
     const current = getPlayerCurrent(player);
-    tiers[tier].push({ player, gained: Number(gained), level: Number(current.level || player.level || 0) });
+    tiers[tier].push({
+      player,
+      gained: Number(gained),
+      expGained: getExperienceGained(player, period),
+      level: Number(current.level || player.level || 0)
+    });
   });
 
   Object.entries(tiers).forEach(([tier, players]) => {
@@ -792,7 +806,10 @@ function renderJobProgression() {
           <span class="job-player-name">${escapeHTML(entry.player.name)}</span>
           <span class="job-player-meta">Lv.${number(entry.level)} ${escapeHTML(entry.player.job || "")}</span>
         </span>
-        <span class="job-player-gain">+${number(entry.gained)} LVL</span>
+        <span class="job-player-gain">
+          <span>+${number(entry.gained)} LVL</span>
+          ${entry.expGained === null || entry.expGained === 0 ? "" : `<span class="job-player-exp">+${shortNumber(entry.expGained)} EXP</span>`}
+        </span>
       </div>
     `).join("");
   });
@@ -942,7 +959,7 @@ function formatDelta(value, metric) {
   }
 
   if (delta === 0) {
-    return `<span class="ranking-delta neutral">0</span>`;
+    return "";
   }
 
   if (metric === "rank") {
@@ -1108,18 +1125,22 @@ function getFilteredRankings() {
    CREATE CHARACTER ROW
 ========================================= */
 
-function createRankingRow(player) {
+function createRankingRow(player, filteredIndex = 0) {
   const current = getPlayerCurrent(player);
   const expGained = getExperienceGained(player);
   const status = getRankingStatus(player);
 
   return `
     <tr data-player-name="${escapeHTML(player.name)}">
-      <td>${number(current.rank)}</td>
+      <td>${number(filteredIndex + 1)}</td>
       <td><strong>${escapeHTML(player.name)}</strong></td>
       <td>${escapeHTML(player.job)}</td>
       <td>${formatMetric(player, "level", current.level)}</td>
-      <td>${expGained === null ? "—" : shortNumber(expGained)}</td>
+      <td>${expGained === null
+        ? `<span class="ranking-delta neutral">—</span>`
+        : expGained === 0
+          ? ""
+          : `<span class="ranking-delta ${expGained > 0 ? "positive" : "negative"}">${expGained > 0 ? "+" : ""}${shortNumber(expGained)}</span>`}</td>
       <td>${formatMetric(player, "fame", current.fame)}</td>
       <td>${formatMetric(player, "quests", current.quests)}</td>
       <td>${formatMetric(player, "cards", current.cards)}</td>
@@ -1189,7 +1210,7 @@ function loadMoreRankings() {
 
   tbody.insertAdjacentHTML(
     "beforeend",
-    nextBatch.map(createRankingRow).join("")
+    nextBatch.map((player, index) => createRankingRow(player, visibleRankings + index)).join("")
   );
 
   visibleRankings += nextBatch.length;
