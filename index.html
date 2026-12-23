@@ -89,6 +89,22 @@
     </header>
 
     <div id="dashboard-view">
+      <section class="panel ranking-feed-panel" id="ranking-feed">
+        <div class="ranking-feed-heading">
+          <div>
+            <div class="panel-kicker">OFFICIAL RANKING SNAPSHOTS</div>
+            <h2>Ranking Activity Feed</h2>
+            <p class="panel-description">Rank movements, level ups and new entries since the previous official rankings update.</p>
+          </div>
+          <div>
+            <a class="ranking-feed-source" href="https://fantasia.ms/rankings" target="_blank" rel="noopener">OFFICIAL RANKINGS ↗</a>
+            <div class="ranking-feed-updated" id="ranking-feed-updated">Waiting for ranking update</div>
+          </div>
+        </div>
+        <div class="ranking-feed-list" id="ranking-feed-list">
+          <div class="ranking-feed-empty">Loading ranking activity...</div>
+        </div>
+      </section>
       <section class="stats-grid progression-stats">
         <article class="stat-card">
           <div class="stat-top"><span>New Players</span><span class="stat-icon blue">✦</span></div>
@@ -256,22 +272,6 @@
         </div>
       </section>
 
-      <section class="panel ranking-feed-panel" id="ranking-feed">
-        <div class="ranking-feed-heading">
-          <div>
-            <div class="panel-kicker">OFFICIAL RANKING SNAPSHOTS</div>
-            <h2>Ranking Activity Feed</h2>
-            <p class="panel-description">Rank movements, level ups and new entries since the previous official rankings update.</p>
-          </div>
-          <div>
-            <a class="ranking-feed-source" href="https://fantasia.ms/rankings" target="_blank" rel="noopener">OFFICIAL RANKINGS ↗</a>
-            <div class="ranking-feed-updated" id="ranking-feed-updated">Waiting for ranking update</div>
-          </div>
-        </div>
-        <div class="ranking-feed-list" id="ranking-feed-list">
-          <div class="ranking-feed-empty">Loading ranking activity...</div>
-        </div>
-      </section>
     </div>
 
     <section id="player-profile" hidden>

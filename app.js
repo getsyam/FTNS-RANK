@@ -597,14 +597,48 @@ function renderClassDistribution(data) {
     Pirate: "#ffaa55",
     Beginner: "#95a5a6"
   };
-  const classOrder = ["Beginner", "Warrior", "Magician", "Archer", "Thief", "Pirate"];
+  const classOrder = ["Warrior", "Magician", "Archer", "Thief", "Pirate"];
+  const tierNames = ["1st Job", "2nd Job", "3rd Job", "4th Job"];
+  const jobTier = new Map();
+
+  const addJobs = (tier, names) => names.forEach(name =>
+    jobTier.set(name.toLowerCase().replace(/[^a-z0-9]/g, ""), tier)
+  );
+
+  addJobs(0, ["Warrior", "Magician", "Archer", "Thief", "Pirate"]);
+  addJobs(1, [
+    "Fighter", "Page", "Spearman", "Fire Poison Wizard", "Fire/Poison Wizard",
+    "Ice Lightning Wizard", "Ice/Lightning Wizard", "Cleric", "Hunter", "Crossbowman",
+    "Assassin", "Bandit", "Brawler", "Gunslinger"
+  ]);
+  addJobs(2, [
+    "Crusader", "White Knight", "Dragon Knight", "Fire Poison Mage", "Fire/Poison Mage",
+    "Ice Lightning Mage", "Ice/Lightning Mage", "Priest", "Ranger", "Sniper",
+    "Hermit", "Chief Bandit", "Marauder", "Outlaw"
+  ]);
+  addJobs(3, [
+    "Hero", "Paladin", "Dark Knight", "Arch Mage (Fire Poison)", "Arch Mage (Ice Lightning)",
+    "Bishop", "Bowmaster", "Marksman", "Night Lord", "Shadower", "Buccaneer", "Corsair"
+  ]);
+
   const totals = {};
+  const tierTotals = {};
   classOrder.forEach(className => {
-    const jobs = data[className];
-    if (jobs) totals[className] = Object.values(jobs).reduce((sum, value) => sum + Number(value || 0), 0);
+    const jobs = data?.[className] || {};
+    const tiers = [0, 0, 0, 0];
+    Object.entries(jobs).forEach(([job, rawCount]) => {
+      const count = Number(rawCount || 0);
+      if (count <= 0) return;
+      const key = String(job).toLowerCase().replace(/[^a-z0-9]/g, "");
+      const tier = jobTier.has(key) ? jobTier.get(key) : 0;
+      tiers[tier] += count;
+    });
+    totals[className] = tiers.reduce((sum, value) => sum + value, 0);
+    tierTotals[className] = tiers;
   });
 
-  const total = Object.values(totals).reduce((sum, value) => sum + value, 0);
+  const beginnerCount = Object.values(data?.Beginner || {}).reduce((sum, value) => sum + Number(value || 0), 0);
+  const total = Object.values(totals).reduce((sum, value) => sum + value, 0) + beginnerCount;
   const chart = $("class-chart");
   if (!chart) return;
   if (!total) {
@@ -612,35 +646,39 @@ function renderClassDistribution(data) {
     return;
   }
 
-  chart.innerHTML = classOrder.filter(name => totals[name] > 0).map(className => {
-    const jobs = data[className] || {};
+  const familyRows = classOrder.filter(className => totals[className] > 0).map(className => {
     const classTotal = totals[className];
-    const classPercent = classTotal / total * 100;
-    const jobRows = Object.entries(jobs)
-      .filter(([, value]) => Number(value) > 0)
-      .sort((a, b) => Number(b[1]) - Number(a[1]))
-      .map(([job, value]) => {
-        const count = Number(value);
-        const share = count / total * 100;
-        const relative = count / classTotal * 100;
-        return `
-          <div class="distribution-job-row">
-            <span class="distribution-label">${escapeHTML(job)}</span>
-            <span class="distribution-track"><i class="distribution-fill" style="width:${relative}%;background:${colors[className]}"></i></span>
-            <strong class="distribution-value">${share.toFixed(1)}%</strong>
-          </div>
-        `;
-      }).join("");
-
+    const rows = tierTotals[className].map((count, index) => {
+      const share = count / total * 100;
+      return `
+        <div class="distribution-job-row">
+          <span class="distribution-label">${tierNames[index]}</span>
+          <span class="distribution-track"><i class="distribution-fill" style="width:${share}%;background:${colors[className]}"></i></span>
+          <strong class="distribution-value">${share.toFixed(1)}%</strong>
+        </div>
+      `;
+    }).join("");
     return `
       <div class="distribution-subgroup">
-        <div class="distribution-group-title"><span>${escapeHTML(className)} <span style="font-weight:400;color:var(--muted)">(${number(classTotal)})</span></span><span>${classPercent.toFixed(1)}%</span></div>
-        ${jobRows}
+        <div class="distribution-group-title"><span>${className} <span style="font-weight:400;color:var(--muted)">(${number(classTotal)})</span></span><span>${(classTotal / total * 100).toFixed(1)}%</span></div>
+        ${rows}
       </div>
     `;
   }).join("");
 
-  setText("class-note", `${number(total)} characters total. Each job percentage is its share of all characters; bars show its share within that class.`);
+  const beginnerRow = beginnerCount > 0 ? `
+    <div class="distribution-subgroup">
+      <div class="distribution-group-title"><span>Beginner <span style="font-weight:400;color:var(--muted)">(${number(beginnerCount)})</span></span><span>${(beginnerCount / total * 100).toFixed(1)}%</span></div>
+      <div class="distribution-job-row">
+        <span class="distribution-label">Beginner</span>
+        <span class="distribution-track"><i class="distribution-fill" style="width:${beginnerCount / total * 100}%;background:${colors.Beginner}"></i></span>
+        <strong class="distribution-value">${(beginnerCount / total * 100).toFixed(1)}%</strong>
+      </div>
+    </div>
+  ` : "";
+
+  chart.innerHTML = familyRows + beginnerRow;
+  setText("class-note", `${number(total)} characters total. Each job tier shows its percentage of all ranked characters.`);
 }
 
 /* =========================================
