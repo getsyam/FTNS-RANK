@@ -245,19 +245,32 @@ function calculatePlayerHistory(data) {
       );
     }
 
+    // If a character's history began inside the selected window, use the
+    // first available point rather than returning an empty comparison.
+    if (!previous && points[0].time > latest.time - (duration || 0)) {
+      previous = points[0];
+    }
+
     if (!previous) {
       changes[period] = null;
       continue;
     }
 
     const oldValues = extractValues(previous);
+    const expStartTime = duration === null ? -Infinity : previous.time;
+    const experience = points.reduce((sum, point) => {
+      if (point.time <= expStartTime || point.time > latest.time) return sum;
+      const gained = numericValue(point.exp_gained);
+      return sum + (gained !== null && gained > 0 ? gained : 0);
+    }, 0);
 
     changes[period] = {
       rank: calculateDifference(current.rank, oldValues.rank),
       level: calculateDifference(current.level, oldValues.level),
       fame: calculateDifference(current.fame, oldValues.fame),
       quests: calculateDifference(current.quests, oldValues.quests),
-      cards: calculateDifference(current.cards, oldValues.cards)
+      cards: calculateDifference(current.cards, oldValues.cards),
+      experience: Math.floor(experience)
     };
   }
 

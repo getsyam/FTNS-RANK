@@ -794,13 +794,14 @@ function renderJobProgression() {
   allRankings.forEach(player => {
     const tier = getJobTier(player);
     if (!tier) return;
-    const gained = getPlayerChange(player, "level", period);
-    if (gained === null || gained === undefined || !Number.isFinite(Number(gained)) || Number(gained) <= 0) return;
+    const expGained = getExperienceGained(player, period);
+    if (expGained === null || !Number.isFinite(Number(expGained)) || Number(expGained) <= 0) return;
     const current = getPlayerCurrent(player);
+    const levelChange = getPlayerChange(player, "level", period);
     tiers[tier].push({
       player,
-      gained: Number(gained),
-      expGained: getExperienceGained(player, period),
+      gained: Number(levelChange || 0),
+      expGained: Number(expGained),
       level: Number(current.level || player.level || 0)
     });
   });
@@ -808,10 +809,10 @@ function renderJobProgression() {
   Object.entries(tiers).forEach(([tier, players]) => {
     const container = $("job-tier-" + tier);
     if (!container) return;
-    players.sort((a, b) => b.gained - a.gained || b.level - a.level || a.player.name.localeCompare(b.player.name));
+    players.sort((a, b) => b.expGained - a.expGained || b.gained - a.gained || a.player.name.localeCompare(b.player.name));
     const top = players.slice(0, 10);
     if (!top.length) {
-      container.innerHTML = `<div class="job-player-empty">No level gains recorded for this period.</div>`;
+      container.innerHTML = `<div class="job-player-empty">No EXP gains recorded for this period.</div>`;
       return;
     }
     container.innerHTML = top.map((entry, index) => `
@@ -823,8 +824,8 @@ function renderJobProgression() {
           <span class="job-player-meta">Lv.${number(entry.level)} ${escapeHTML(entry.player.job || "")}</span>
         </span>
         <span class="job-player-gain">
-          <span>+${number(entry.gained)} LVL</span>
-          ${entry.expGained === null || entry.expGained === 0 ? "" : `<span class="job-player-exp">+${shortNumber(entry.expGained)} EXP</span>`}
+          <span class="job-player-exp">+${shortNumber(entry.expGained)} EXP</span>
+          ${entry.gained > 0 ? `<span>+${number(entry.gained)} LVL</span>` : ""}
         </span>
       </div>
     `).join("");
@@ -1015,20 +1016,44 @@ function formatMetric(player, metric, displayValue) {
 
 function getExperienceGained(player, period = getSelectedPeriod()) {
   const history = getHistoryRecord(player.name);
+  const storedPeriodExperience = history?.changes?.[period]?.experience;
+  if (storedPeriodExperience !== null && storedPeriodExperience !== undefined && Number.isFinite(Number(storedPeriodExperience))) {
+    return Number(storedPeriodExperience);
+  }
   const points = Array.isArray(history?.chartPoints) ? history.chartPoints : [];
   if (!points.length) return null;
-  const durations = { "12h": 12 * 3600000, "24h": 24 * 3600000, "7d": 7 * 86400000, "30d": 30 * 86400000, all: Infinity };
-  const cutoff = durations[period] === Infinity ? -Infinity : Date.now() - (durations[period] || durations["12h"]);
+
+  const durations = {
+    "12h": 12 * 3600000,
+    "24h": 24 * 3600000,
+    "7d": 7 * 86400000,
+    "30d": 30 * 86400000,
+    all: Infinity
+  };
+
+  // Anchor the comparison to the latest collected point, not the viewer's
+  // clock. This keeps 12h and 24h totals aligned with the data snapshot.
+  const latestTime = points.reduce((latest, point) => {
+    const time = Number(point[0]) * 1000;
+    return Number.isFinite(time) ? Math.max(latest, time) : latest;
+  }, -Infinity);
+
+  if (!Number.isFinite(latestTime)) return null;
+
+  const duration = durations[period] ?? durations["12h"];
+  const cutoff = duration === Infinity ? -Infinity : latestTime - duration;
   let total = 0;
   let found = false;
+
   points.forEach(point => {
     const time = Number(point[0]) * 1000;
     const exp = Number(point[2]);
-    if (Number.isFinite(time) && time >= cutoff && Number.isFinite(exp)) {
+    if (Number.isFinite(time) && time > cutoff && time <= latestTime && Number.isFinite(exp)) {
       total += exp;
       found = true;
     }
   });
+
   return found ? total : null;
 }
 
