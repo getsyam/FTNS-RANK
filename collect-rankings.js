@@ -207,21 +207,42 @@ function calculatePlayerHistory(data) {
   }
 
   const latest = points[points.length - 1];
-  const current = extractValues(latest);
 
-  // Current in-level EXP is the sum of recorded EXP gains since the
-  // latest observed level change. Use the full API history, not only
-  // the shortened chart window, so long level intervals are retained.
+  // The API's top level fields are its current snapshot. Historical points
+  // can lag behind this snapshot, so use the top level values for current
+  // level, rank, fame, quests and cards.
+  const current = {
+    rank: numericValue(data.rank) ?? numericValue(latest.rank),
+    level: numericValue(data.level) ?? numericValue(latest.level),
+    fame: numericValue(data.fame) ?? numericValue(latest.fame),
+    quests: numericValue(data.quests) ?? numericValue(latest.quests),
+    cards: numericValue(data.cards) ?? numericValue(latest.cards)
+  };
+
+  // FantasiaStats.win does not expose exact EXP within the current level.
+  // Estimate it by summing recorded gains since the latest observed level
+  // change. Keep the API's total_exp_gained separately as tracked lifetime
+  // EXP, rather than incorrectly using it as current in-level EXP.
   let levelStartIndex = points.length - 1;
-  while (levelStartIndex > 0 && Number(points[levelStartIndex - 1].level) === Number(latest.level)) {
+  while (
+    levelStartIndex > 0 &&
+    Number(points[levelStartIndex - 1].level) === Number(latest.level)
+  ) {
     levelStartIndex--;
   }
-  let currentLevelExp = 0;
-  for (let i = levelStartIndex; i < points.length; i++) {
-    const gained = numericValue(points[i].exp_gained);
-    if (gained !== null && gained > 0) currentLevelExp += gained;
+  let currentLevelExpEstimate = 0;
+  if (Number(latest.level) === Number(current.level)) {
+    for (let i = levelStartIndex; i < points.length; i++) {
+      const gained = numericValue(points[i].exp_gained);
+      if (gained !== null && gained > 0) currentLevelExpEstimate += gained;
+    }
+    current.exp = Math.floor(currentLevelExpEstimate);
+    current.expIsEstimate = true;
+  } else {
+    current.exp = null;
+    current.expIsEstimate = false;
   }
-  current.exp = Math.floor(currentLevelExp);
+  current.totalExpGained = numericValue(data.total_exp_gained);
 
   const changes = {};
 
@@ -296,7 +317,11 @@ function calculatePlayerHistory(data) {
   return {
     current,
     changes,
-    firstSeen: points[0].timestamp,
+    totalExpGained: numericValue(data.total_exp_gained),
+    avgExpPerDay: numericValue(data.avg_exp_per_day),
+    levelsGained: numericValue(data.levels_gained),
+    daysTracked: numericValue(data.days_tracked),
+    firstSeen: data.first_seen || points[0].timestamp,
     lastActive: data.last_active || null,
     lastHistoryPoint: latest.timestamp,
     historyPoints: points.length,

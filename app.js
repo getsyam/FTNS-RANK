@@ -719,7 +719,8 @@ function getPlayerCurrent(player) {
     fame: historicalCurrent.fame ?? player.fame ?? 0,
     quests: historicalCurrent.quests ?? player.quests ?? 0,
     cards: historicalCurrent.cards ?? player.cards ?? 0,
-    experience: historicalCurrent.exp ?? player.experience ?? player.exp ?? 0
+    experience: historicalCurrent.exp ?? player.experience ?? player.exp ?? 0,
+    totalExpGained: history?.totalExpGained ?? historicalCurrent.totalExpGained ?? null
   };
 }
 
@@ -1181,7 +1182,7 @@ function createRankingRow(player, filteredIndex = 0) {
         <div class="ranking-exp-cell">
           ${getCurrentLevelProgress(player) === null
             ? `<span class="ranking-exp-progress muted">—</span>`
-            : `<span class="ranking-exp-progress">${getCurrentLevelProgress(player).toFixed(1)}%</span>`}
+            : `<span class="ranking-exp-progress">~${getCurrentLevelProgress(player).toFixed(1)}%</span>`}
           ${expGained === null || expGained === 0
             ? ""
             : `<span class="ranking-delta ${expGained > 0 ? "positive" : "negative"}">${expGained > 0 ? "+" : ""}${shortNumber(expGained)} EXP</span>`}
@@ -1562,7 +1563,12 @@ function openPlayerProfile(name) {
 
   setText("profile-rank", number(current.rank));
   setText("profile-level", number(current.level));
-  setText("profile-exp", current.experience ? number(current.experience) : "—");
+  setText(
+    "profile-exp",
+    current.totalExpGained !== null && current.totalExpGained !== undefined
+      ? number(current.totalExpGained)
+      : "—"
+  );
 
   setText(
     "profile-average-exp",
