@@ -321,6 +321,25 @@ function installRankingStickyStyles() {
     .job-player-gain { display: grid; gap: 3px; color: #35d4a0; font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; text-align: right; white-space: nowrap; }
     .job-player-exp { color: #36c9e8; font-size: 10px; }
     .job-player-empty { padding: 22px 4px; color: var(--muted, #8495b3); font-size: 11px; text-align: center; }
+    .ranking-feed-panel { margin-top: 18px; padding: 17px; }
+    .ranking-feed-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 12px; }
+    .ranking-feed-source { color: var(--cyan, #22c7ed); font-size: 9px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+    .ranking-feed-source:hover { color: #fff; }
+    .ranking-feed-updated { color: var(--muted, #8495b3); font-size: 10px; text-align: right; margin-top: 5px; }
+    .ranking-feed-list { display: grid; }
+    .ranking-feed-item { display: grid; grid-template-columns: 9px minmax(0,1fr) auto; align-items: center; gap: 11px; padding: 10px 2px; border-bottom: 1px solid rgba(132,149,179,.12); }
+    .ranking-feed-item:last-child { border-bottom: 0; }
+    .ranking-feed-marker { width: 7px; height: 7px; border-radius: 50%; background: #8495b3; }
+    .ranking-feed-item.new .ranking-feed-marker, .ranking-feed-item.level .ranking-feed-marker, .ranking-feed-item.up .ranking-feed-marker { background: #35d4a0; box-shadow: 0 0 9px rgba(53,212,160,.35); }
+    .ranking-feed-item.down .ranking-feed-marker { background: #e47d88; }
+    .ranking-feed-copy { min-width: 0; }
+    .ranking-feed-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+    .ranking-feed-title strong { color: #e8f1ff; font-size: 11px; }
+    .ranking-feed-title span { color: var(--muted, #8495b3); font-size: 9px; }
+    .ranking-feed-description { margin-top: 3px; color: #9cacc6; font-size: 10px; line-height: 1.5; }
+    .ranking-feed-rank { color: #c8d7f0; font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .ranking-feed-empty { padding: 24px 8px; color: var(--muted, #8495b3); font-size: 11px; text-align: center; }
+    @media (max-width: 600px) { .ranking-feed-heading { flex-direction: column; } .ranking-feed-updated { text-align: left; } }
 
     @media (max-width: 1100px) {
       .progression-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -391,6 +410,9 @@ async function loadDashboard() {
     ]);
 
     renderOverview(activity, levels, classes, snapshot);
+
+    const feed = await fetchData("activity-feed.json").catch(() => null);
+    renderRankingFeed(feed);
 
   } catch (error) {
     console.error("Dashboard loading failed:", error);
@@ -545,17 +567,13 @@ function renderProgressionCards() {
       });
     }
 
-    // chartPoints store [Unix timestamp, level, EXP gained, rank].
-    // Sum the recorded EXP gains inside the selected comparison window.
-    const chartPoints = Array.isArray(record.chartPoints) ? record.chartPoints : [];
-    chartPoints.forEach(point => {
-      const timestamp = Number(point[0]) * 1000;
-      const exp = Number(point[2]);
-      if (Number.isFinite(timestamp) && timestamp >= cutoff && Number.isFinite(exp)) {
-        totals.exp += exp;
-        foundExpData = true;
-      }
-    });
+    // Use the collector's timestamp-anchored EXP window so this total,
+    // the job leaderboards and the comparison table all share one value.
+    const periodExperience = record.changes?.[period]?.experience;
+    if (periodExperience !== null && periodExperience !== undefined && Number.isFinite(Number(periodExperience))) {
+      totals.exp += Number(periodExperience);
+      foundExpData = true;
+    }
   });
 
   setText("progress-new-players", number(newPlayers));
@@ -670,6 +688,78 @@ function renderActivity(data) {
     "activity-note",
     `${points.length} activity snapshots recorded.`
   );
+}
+
+/* =========================================
+   OFFICIAL RANKING ACTIVITY FEED
+========================================= */
+
+function renderRankingFeed(data) {
+  const list = $("ranking-feed-list");
+  if (!list) return;
+
+  if (!data || !Array.isArray(data.events) || !data.events.length) {
+    list.innerHTML = `
+      <div class="ranking-feed-empty">
+        The feed will appear after the next successful rankings update.
+      </div>
+    `;
+    setText("ranking-feed-updated", data?.updatedAt
+      ? `Last checked ${new Date(data.updatedAt).toLocaleString("en-SG", { timeZone: "Asia/Singapore" })}`
+      : "Waiting for first comparison");
+    return;
+  }
+
+  const jobNames = typeof JOB_ID_NAMES !== "undefined" ? JOB_ID_NAMES : {};
+  const rows = data.events.slice(0, 40).map(event => {
+    const name = escapeHTML(event.name || "Unknown character");
+    const job = escapeHTML(jobNames[Number(event.job)] || event.jobName || "");
+    const oldRank = Number(event.oldRank || 0);
+    const newRank = Number(event.newRank || 0);
+    const levelChange = Number(event.levelChange || 0);
+    const rankChange = Number(event.rankChange || 0);
+    const details = [];
+    let type = "rank";
+
+    if (event.isNew) {
+      type = "new";
+      details.push(`entered the rankings at #${number(newRank)}`);
+    } else if (event.isRemoved) {
+      type = "down";
+      details.push(`left the official rankings (was #${number(oldRank)})`);
+    } else {
+      if (levelChange > 0) {
+        type = "level";
+        details.push(`reached Lv.${number(event.newLevel)} (+${number(levelChange)} level${levelChange === 1 ? "" : "s"})`);
+      }
+      if (rankChange > 0) {
+        if (type === "rank") type = "up";
+        details.push(`climbed ${number(rankChange)} place${rankChange === 1 ? "" : "s"} (#${number(oldRank)} → #${number(newRank)})`);
+      } else if (rankChange < 0) {
+        if (type === "rank") type = "down";
+        details.push(`moved down ${number(Math.abs(rankChange))} place${Math.abs(rankChange) === 1 ? "" : "s"} (#${number(oldRank)} → #${number(newRank)})`);
+      }
+      if (event.jobChanged) details.push(`advanced to ${escapeHTML(event.jobName || job || "a new job")}`);
+    }
+
+    if (!details.length) return "";
+    return `
+      <div class="ranking-feed-item ${type}">
+        <span class="ranking-feed-marker"></span>
+        <div class="ranking-feed-copy">
+          <div class="ranking-feed-title"><strong>${name}</strong>${job ? `<span>${job}</span>` : ""}</div>
+          <div class="ranking-feed-description">${details.join(" · ")}</div>
+        </div>
+        <div class="ranking-feed-rank">${newRank ? `#${number(newRank)}` : ""}</div>
+      </div>
+    `;
+  }).filter(Boolean);
+
+  list.innerHTML = rows.length ? rows.join("") : '<div class="ranking-feed-empty">No ranking changes in the latest snapshot.</div>';
+  const updated = data.updatedAt
+    ? new Date(data.updatedAt).toLocaleString("en-SG", { timeZone: "Asia/Singapore" })
+    : "Unknown";
+  setText("ranking-feed-updated", `${number(data.totalEvents || data.events.length)} changes · checked ${updated}`);
 }
 
 /* =========================================
@@ -810,7 +900,8 @@ function renderJobProgression() {
   Object.entries(tiers).forEach(([tier, players]) => {
     const container = $("job-tier-" + tier);
     if (!container) return;
-    players.sort((a, b) => b.expGained - a.expGained || b.gained - a.gained || a.player.name.localeCompare(b.player.name));
+    // EXP is the only ranking metric. Level gains are display-only.
+    players.sort((a, b) => b.expGained - a.expGained || a.player.name.localeCompare(b.player.name));
     const top = players.slice(0, 10);
     if (!top.length) {
       container.innerHTML = `<div class="job-player-empty">No EXP gains recorded for this period.</div>`;

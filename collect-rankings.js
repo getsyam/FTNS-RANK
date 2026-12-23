@@ -272,19 +272,32 @@ function calculatePlayerHistory(data) {
       previous = points[0];
     }
 
+    // EXP gain is measured independently from the stat baseline, using
+    // snapshot timestamps. A missing baseline must not remove EXP from the
+    // job leaderboards.
+    const expCutoff = duration === null ? -Infinity : latest.time - duration;
+    const recordedExperience = points.reduce((sum, point) => {
+      if (point.time <= expCutoff || point.time > latest.time) return sum;
+      const gained = numericValue(point.exp_gained);
+      return sum + (gained !== null && gained > 0 ? gained : 0);
+    }, 0);
+    const experience = duration === null
+      ? (numericValue(data.total_exp_gained) ?? recordedExperience)
+      : recordedExperience;
+
     if (!previous) {
-      changes[period] = null;
+      changes[period] = {
+        rank: null,
+        level: null,
+        fame: null,
+        quests: null,
+        cards: null,
+        experience: Math.floor(experience)
+      };
       continue;
     }
 
     const oldValues = extractValues(previous);
-    const expStartTime = duration === null ? -Infinity : previous.time;
-    const experience = points.reduce((sum, point) => {
-      if (point.time <= expStartTime || point.time > latest.time) return sum;
-      const gained = numericValue(point.exp_gained);
-      return sum + (gained !== null && gained > 0 ? gained : 0);
-    }, 0);
-
     changes[period] = {
       rank: calculateDifference(current.rank, oldValues.rank),
       level: calculateDifference(current.level, oldValues.level),
@@ -474,11 +487,130 @@ async function collectPlayerHistories(names) {
 }
 
 /* =========================================
+   OFFICIAL RANKING SNAPSHOT COMPARISON
+========================================= */
+
+function readPreviousRankings() {
+  try {
+    if (!fs.existsSync("data.json")) return null;
+    const previous = JSON.parse(fs.readFileSync("data.json", "utf8"));
+    if (!Array.isArray(previous.rankings) || !previous.rankings.length) return null;
+    return previous;
+  } catch (error) {
+    console.log("Previous ranking snapshot could not be read:", error.message);
+    return null;
+  }
+}
+
+function buildRankingActivity(previousSnapshot, currentRankings, updatedAt) {
+  if (!previousSnapshot || !Array.isArray(previousSnapshot.rankings)) {
+    return {
+      updatedAt,
+      previousUpdatedAt: null,
+      source: "fantasia.ms/rankings",
+      totalEvents: 0,
+      events: []
+    };
+  }
+
+  const previousByName = new Map(
+    previousSnapshot.rankings.map(player => [
+      String(player.name || "").trim().toLowerCase(), player
+    ]).filter(([name]) => name)
+  );
+  const events = [];
+  const currentNames = new Set(
+    currentRankings.map(player => String(player.name || "").trim().toLowerCase()).filter(Boolean)
+  );
+
+  for (const player of currentRankings) {
+    const name = String(player.name || "").trim();
+    if (!name) continue;
+
+    const previous = previousByName.get(name.toLowerCase());
+    const newRank = numericValue(player.rank);
+    const newLevel = numericValue(player.level);
+
+    if (!previous) {
+      events.push({
+        name,
+        job: player.job,
+        jobName: player.job_name || player.jobName || "",
+        isNew: true,
+        oldRank: null,
+        newRank,
+        oldLevel: null,
+        newLevel,
+        levelChange: 0,
+        rankChange: 0,
+        priority: 100000
+      });
+      continue;
+    }
+
+    const oldRank = numericValue(previous.rank);
+    const oldLevel = numericValue(previous.level);
+    const rankChange = oldRank !== null && newRank !== null ? oldRank - newRank : 0;
+    const levelChange = oldLevel !== null && newLevel !== null ? newLevel - oldLevel : 0;
+    const oldJob = previous.job ?? previous.job_id ?? null;
+    const newJob = player.job ?? player.job_id ?? null;
+    const jobChanged = oldJob !== null && newJob !== null && String(oldJob) !== String(newJob);
+
+    if (rankChange === 0 && levelChange <= 0 && !jobChanged) continue;
+
+    events.push({
+      name,
+      job: newJob,
+      jobName: player.job_name || player.jobName || "",
+      isNew: false,
+      oldRank,
+      newRank,
+      oldLevel,
+      newLevel,
+      levelChange: Math.max(0, levelChange),
+      rankChange,
+      jobChanged,
+      priority: (levelChange > 0 ? 10000 + levelChange * 100 : 0) + Math.abs(rankChange)
+    });
+  }
+
+  for (const previous of previousSnapshot.rankings) {
+    const name = String(previous.name || "").trim();
+    if (!name || currentNames.has(name.toLowerCase())) continue;
+    events.push({
+      name,
+      job: previous.job ?? previous.job_id ?? null,
+      jobName: previous.job_name || previous.jobName || "",
+      isNew: false,
+      isRemoved: true,
+      oldRank: numericValue(previous.rank),
+      newRank: null,
+      oldLevel: numericValue(previous.level),
+      newLevel: null,
+      levelChange: 0,
+      rankChange: 0,
+      priority: 50000
+    });
+  }
+
+  events.sort((a, b) => b.priority - a.priority || a.name.localeCompare(b.name));
+
+  return {
+    updatedAt,
+    previousUpdatedAt: previousSnapshot.lastUpdated || null,
+    source: "fantasia.ms/rankings",
+    totalEvents: events.length,
+    events: events.slice(0, 80)
+  };
+}
+
+/* =========================================
    SAVE DATA
 ========================================= */
 
 async function main() {
   const started = Date.now();
+  const previousRankingSnapshot = readPreviousRankings();
 
   console.log("=================================");
   console.log("FTNS RANKINGS + STATS.WIN UPDATE");
@@ -492,6 +624,20 @@ async function main() {
   } = await collectRankings();
 
   const rankingTimestamp = new Date().toISOString();
+  const rankingActivity = buildRankingActivity(
+    previousRankingSnapshot,
+    rankings,
+    rankingTimestamp
+  );
+
+  fs.writeFileSync(
+    "activity-feed.json",
+    JSON.stringify(rankingActivity, null, 2)
+  );
+
+  console.log(
+    `Official ranking changes detected: ${rankingActivity.totalEvents}`
+  );
 
   fs.writeFileSync(
     "data.json",
@@ -545,6 +691,7 @@ async function main() {
   console.log("Time taken:", elapsedMinutes, "minutes");
   console.log("Saved: data.json");
   console.log("Saved: player-history.json");
+  console.log("Saved: activity-feed.json");
   console.log("Chart history window: 30 days");
   console.log("=================================");
 }
